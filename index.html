@@ -4,43 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UDFFL — Ultimate Discord Fantasy Football League</title>
+<link rel="icon" type="image/png" href="UDFFL.png">
+<link rel="apple-touch-icon" href="UDFFL.png">
+<meta name="theme-color" content="#0EB049">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;1,700;1,900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--panel:#121b2e;--panel2:#18233a;--line:#24314d;--text:#e7ecf5;--muted:#8d9ab3;--accent:#f5b301;--win:#3ccf7a;--loss:#ef5b5b;--link:#7fb3ff}
+:root{--green:#0EB049;--green-d:#0a8a39;--blue:#0096FF;--black:#000;--bg:#0b0d0c;--panel:#141816;--panel2:#1b211e;--line:#28302c;--text:#f2f5f3;--muted:#93a199;--accent:var(--green);--win:#2fd46e;--loss:#ff5a5a;--link:#4db5ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:18px 16px 10px;background:linear-gradient(180deg,#16213a,#0b1220);border-bottom:1px solid var(--line)}
-header h1{margin:0;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
-header h1 span{color:var(--accent)}
-#status{color:var(--muted);font-size:12px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#status button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px}
-nav{position:sticky;top:0;z-index:5;background:#0d1526;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Saira,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.brand-font{font-family:Saira,system-ui,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+header{position:relative;background:var(--green);border-bottom:4px solid var(--black);overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.06) 46px 48px)}
+.hwrap{position:relative;max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:16px}
+.hwrap img{width:84px;height:84px;flex:0 0 84px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.titles{flex:1;min-width:0}
+.band{background:var(--blue);color:#fff;border-top:3px solid var(--black);border-bottom:3px solid var(--black);padding:1px 12px;font-size:12px;display:inline-block;transform:skewX(-12deg)}
+.band span{display:inline-block;transform:skewX(12deg)}
+.wordmark{background:#fff;color:#000;border:3px solid var(--black);display:inline-block;padding:0 14px;margin:4px 0;font-size:30px;line-height:1.15;transform:skewX(-12deg)}
+.wordmark span{display:inline-block;transform:skewX(12deg)}
+#status{color:#032b12;font-size:12px;font-weight:600;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#status button{background:var(--black);color:#fff;border:0;border-radius:4px;padding:4px 12px;cursor:pointer;font:inherit;font-style:italic;font-weight:700;text-transform:uppercase;font-size:11px}
+#status button:hover{background:var(--blue)}
+nav{position:sticky;top:0;z-index:5;background:var(--black);border-bottom:3px solid var(--blue);display:flex;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;background:none;border:0;color:var(--muted);padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-nav button.on{color:var(--text);border-bottom-color:var(--accent)}
+nav button{flex:0 0 auto;background:none;border:0;color:#b9c4be;padding:12px 14px;font:italic 700 13px Saira,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;white-space:nowrap}
+nav button:hover{color:#fff}
+nav button.on{color:#fff;background:var(--green);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 main{max-width:1100px;margin:0 auto;padding:16px}
-h2{font-size:16px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+h2{font:italic 900 17px Saira,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:24px 0 10px;color:#fff;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:18px;background:var(--green);transform:skewX(-12deg);box-shadow:5px 0 0 var(--blue)}
 h2:first-child{margin-top:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:12px;margin-bottom:14px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:14px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:7px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
-th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:0;cursor:pointer;user-select:none}
+th{background:var(--black);color:#fff;font:italic 700 11px Saira,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;cursor:pointer;user-select:none;border-bottom:2px solid var(--green)}
 th.ns{cursor:default}
 td.l,th.l{text-align:left}
 tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#1a2742}
+tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+tbody tr:hover{background:rgba(14,176,73,.12)}
 .pos{color:var(--win)}.neg{color:var(--loss)}.mut{color:var(--muted)}
 .tm{display:inline-flex;align-items:center;gap:8px}
-.logo{width:24px;height:24px;border-radius:50%;object-fit:cover;background:var(--panel2);flex:0 0 24px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted)}
-.logo.lg{width:44px;height:44px;flex-basis:44px;font-size:14px}
-.mu{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
-.mu .sc{font-weight:700;font-size:16px}
+.logo{width:24px;height:24px;border-radius:50%;object-fit:cover;background:var(--black);border:2px solid var(--green);flex:0 0 24px;display:inline-flex;align-items:center;justify-content:center;font:italic 900 9px Saira,system-ui,sans-serif;color:#fff}
+.logo.lg{width:46px;height:46px;flex-basis:46px;font-size:14px;border-width:3px}
+.mu{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-left-color:var(--blue)}
+.mu .sc{font:italic 900 18px Saira,system-ui,sans-serif}
 .mu .w{color:var(--win)}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-select,input{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:14px}
-.pill{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:11px;color:var(--muted)}
-.champ{color:var(--accent);font-weight:700}
+select,input{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+select:focus{outline:2px solid var(--blue)}
+.pill{display:inline-block;padding:0 8px;border-radius:3px;background:var(--blue);color:#fff;font:italic 700 10px Saira,system-ui,sans-serif;text-transform:uppercase;transform:skewX(-10deg)}
+.champ{color:var(--green);font-weight:700}
 .msg{padding:30px;text-align:center;color:var(--muted)}
 .err{color:var(--loss)}
 .note{color:var(--muted);font-size:12px;margin:-6px 0 14px}
@@ -48,18 +65,27 @@ select,input{background:var(--panel2);color:var(--text);border:1px solid var(--l
 .h2h td.l{text-align:left}
 .trade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .trade ul{margin:4px 0 0;padding-left:18px}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40px;border-top:3px solid var(--green);background:var(--black);margin-top:20px}
+footer img{width:44px;height:44px;display:block;margin:0 auto 8px;opacity:.9}
 a{color:var(--link)}
+@media (max-width:560px){.hwrap img{width:64px;height:64px;flex-basis:64px}.wordmark{font-size:22px}.band{font-size:10px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Ultimate Discord <span>Fantasy Football</span> League</h1>
-  <div id="status">Loading league data…</div>
+  <div class="hwrap">
+    <img src="UDFFL.png" alt="UDFFL logo">
+    <div class="titles">
+      <div class="band brand-font"><span>Ultimate Discord</span></div><br>
+      <div class="wordmark brand-font"><span>UDFFL</span></div><br>
+      <div class="band brand-font"><span>Fantasy Football League</span></div>
+      <div id="status">Loading league data…</div>
+    </div>
+  </div>
 </header>
 <nav id="nav"></nav>
 <main id="view"><div class="msg">Loading…</div></main>
-<footer>Live data from ESPN league <span id="lid"></span> · 2015–2018 history and rookie drafts from the league sheets</footer>
+<footer><img src="UDFFL.png" alt="">Live data from ESPN league <span id="lid"></span> · 2015–2018 history and rookie drafts from the league sheets</footer>
 
 <script>
 /* ================= CONFIG ================= */
