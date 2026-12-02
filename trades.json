@@ -1,0 +1,7002 @@
+{
+ "updated": "2026-12-02T19:18:56.656Z",
+ "source": "#trades",
+ "trades": [
+  {
+   "id": "1572744618758512641",
+   "date": "2026-11-18T22:45:37.294000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "LB Jordyn Brooks"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "2027 Kenny 3rd"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\n2027 Kenny 3rd\n\n@Peyton **Trades:**\nLB Jordyn Brooks",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1572744618758512641",
+   "images": []
+  },
+  {
+   "id": "1552863852906024992",
+   "date": "2026-09-25T02:06:33.348000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Christian Watson",
+      "2027 1st",
+      "2028 3rd"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "Kenneth Walker"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nKenneth Walker\n\n@KDot **Trades:**\nChristian Watson\n2027 1st\n2028 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1552863852906024992",
+   "images": []
+  },
+  {
+   "id": "1543777073527660687",
+   "date": "2026-08-31T00:18:56.320000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Vivek",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Vivek",
+     "label": "receives",
+     "items": [
+      "4.04",
+      "2027 3rd"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "3.02"
+     ]
+    }
+   ],
+   "text": "@Vivek **Trades:**\n3.02\n\n@Bk **Trades:**\n4.04\n2027 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1543777073527660687",
+   "images": []
+  },
+  {
+   "id": "1540873654634807456",
+   "date": "2026-08-23T00:01:47.313000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Toasty",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "QB Matthew Stafford",
+      "1.12",
+      "2027 4th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "2.11",
+      "2027 BK 3rd"
+     ]
+    }
+   ],
+   "text": "@Toasty **Trades:**\n1.05\n2.11\n2027 BK 3rd\n\n@Bk **Trades:**\nQB Matthew Stafford\n1.12\n2027 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1540873654634807456",
+   "images": []
+  },
+  {
+   "id": "1540864175734005810",
+   "date": "2026-08-22T23:24:07.367000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Qball",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "1.04",
+      "2.01"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.03",
+      "2.03"
+     ]
+    }
+   ],
+   "text": "@Qball **Trades:**\n1.03\n2.03\n\n@Bk **Trades:**\n1.04\n2.01",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1540864175734005810",
+   "images": []
+  },
+  {
+   "id": "1540855968626245683",
+   "date": "2026-08-22T22:51:30.640000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Rapid",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Jayden Higgins",
+      "2.05"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Matthew Golden",
+      "4.09"
+     ]
+    }
+   ],
+   "text": "@Rapid **Trades:**\nWR Matthew Golden\n4.09\n\n@Bk **Trades:**\nWR Jayden Higgins\n2.05",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1540855968626245683",
+   "images": []
+  },
+  {
+   "id": "1506697551523614913",
+   "date": "2026-05-20T16:38:09.370000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2027 1st",
+      "2027 3rd"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "WR AJ Brown"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nWR AJ Brown\n\n@Kenny **Trades:**\n2027 1st\n2027 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1506697551523614913",
+   "images": []
+  },
+  {
+   "id": "1505607742654775538",
+   "date": "2026-05-17T16:27:38.688000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.04",
+      "2.04"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "WR Josh Downs",
+      "LB Tremaine Edmunds"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nWR Josh Downs\nLB Tremaine Edmunds \n\n@Qball **Trades:**\n1.04\n2.04",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1505607742654775538",
+   "images": []
+  },
+  {
+   "id": "1504910726240796773",
+   "date": "2026-05-15T18:17:57.025000+00:00",
+   "author": "Peyton",
+   "teams": [
+    "Qball",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "1.03",
+      "2.03",
+      "3.01"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "1.01"
+     ]
+    }
+   ],
+   "text": "@Qball Trades:\n1.01\n\n@Peyton Trades:\n1.03\n2.03\n3.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1504910726240796773",
+   "images": []
+  },
+  {
+   "id": "1498464527111553155",
+   "date": "2026-04-27T23:23:03.388000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Ed 2027 1st",
+      "Ed 2026 4th",
+      "Rapid 2026 2nd",
+      "LB Jack Campbell"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "QB Trevor Lawrence",
+      "LB Cody Simon"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nQB Trevor Lawrence\nLB Cody Simon\n\n@Qball **Trades:**\nEd 2027 1st\nEd 2026 4th\nRapid 2026 2nd\nLB Jack Campbell",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1498464527111553155",
+   "images": []
+  },
+  {
+   "id": "1491308359532417166",
+   "date": "2026-04-08T05:27:00.082000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2027 Ed 4th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "TE Jake Ferguson"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nTE Jake Ferguson\n\n@Qball **Trades:**\n2027 Ed 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1491308359532417166",
+   "images": []
+  },
+  {
+   "id": "1446294959102758962",
+   "date": "2025-12-05T00:19:49.111000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Billiam",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "Dev 2027 1st",
+      "Dev 2027 5th",
+      "WR Ricky Pearsall",
+      "WR Isaac Teslaa"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "WR Drake London",
+      "RB Chuba Hubbard"
+     ]
+    }
+   ],
+   "text": "@Billiam **Trades:**\nWR Drake London\nRB Chuba Hubbard\n\n@Devaunte **Trades:**\nDev 2027 1st\nDev 2027 5th\nWR Ricky Pearsall\nWR Isaac Teslaa",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1446294959102758962",
+   "images": []
+  },
+  {
+   "id": "1446173293785907442",
+   "date": "2025-12-04T16:16:21.839000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Qball",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Rapid 2026 1st",
+      "Rapid 2026 2nd",
+      "Dev 2027 2nd",
+      "WR DJ Moore",
+      "DE TJ Watt"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "WR Nico Collins",
+      "TE Brock Bowers"
+     ]
+    }
+   ],
+   "text": "@Qball **Trades:**\nWR Nico Collins\nTE Brock Bowers\n\n@Devaunte **Trades:**\nRapid 2026 1st\nRapid 2026 2nd\nDev 2027 2nd\nWR DJ Moore\nDE TJ Watt",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1446173293785907442",
+   "images": []
+  },
+  {
+   "id": "1446153535560618006",
+   "date": "2025-12-04T14:57:51.111000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Billiam",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "Dev 2026 1st",
+      "Dev 2026 3rd",
+      "Rapid 2026 4th",
+      "QB Shedeur Sanders"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "RB Jonathan Taylor"
+     ]
+    }
+   ],
+   "text": "@Billiam **Trades:**\nRB Jonathan Taylor\n\n@Devaunte **Trades:**\nDev 2026 1st\nDev 2026 3rd\nRapid 2026 4th\nQB Shedeur Sanders",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1446153535560618006",
+   "images": []
+  },
+  {
+   "id": "1445499185800675419",
+   "date": "2025-12-02T19:37:41.971000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Terry McLaurin"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Jalen Coker",
+      "2026 Qball 3rd"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nWR Jalen Coker\n2026 Qball 3rd\n\n@Rapid **Trades:**\nWR Terry McLaurin",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1445499185800675419",
+   "images": []
+  },
+  {
+   "id": "1438817732421222492",
+   "date": "2025-11-14T09:07:59.350000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB Derrick Henry",
+      "2026 KDot 1st"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "RB JK Dobbins",
+      "LB Tyrel Dodson",
+      "S Derwin James",
+      "LB Akeem Davis-Gaither"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nRB JK Dobbins\nLB Tyrel Dodson\nS Derwin James\nLB Akeem Davis-Gaither\n\n@KDot **Trades:**\nRB Derrick Henry\n2026 KDot 1st",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1438817732421222492",
+   "images": []
+  },
+  {
+   "id": "1433902654370746380",
+   "date": "2025-10-31T19:37:13.425000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "RB Saquon Barkley"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Matthew Golden",
+      "DE Drake Thomas",
+      "2026 Kenny 1st",
+      "2026 Kenny 4th"
+     ]
+    }
+   ],
+   "text": "@Kenny **Trades:**\nWR Matthew Golden\nDE Drake Thomas\n2026 Kenny 1st\n2026 Kenny 4th\n\n@Rapid **Trades:**\nRB Saquon Barkley",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1433902654370746380",
+   "images": []
+  },
+  {
+   "id": "1431744793574375475",
+   "date": "2025-10-25T20:42:39.320000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "QB Matthew Stafford",
+      "2026 Ed 3rd"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "QB Geno Smith",
+      "WR Tory Horton",
+      "2026 Bk 2nd"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nQB Geno Smith\nWR Tory Horton\n2026 Bk 2nd\n\n@Qball **Trades:**\nQB Matthew Stafford\n2026 Ed 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1431744793574375475",
+   "images": []
+  },
+  {
+   "id": "1429651410785665104",
+   "date": "2025-10-20T02:04:17.970000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2026 Billy 2nd",
+      "2027 Billy 4th"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "TE Kyle Pitts"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nTE Kyle Pitts \n\n@Billiam **Trades:**\n2026 Billy 2nd\n2027 Billy 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1429651410785665104",
+   "images": []
+  },
+  {
+   "id": "1426030399586570310",
+   "date": "2025-10-10T02:15:41.625000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "LB Zach Baun",
+      "DE Bradley Chubb"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "WR AD Mitchell",
+      "2026 Peyton 2nd",
+      "2026 Ben 4th"
+     ]
+    }
+   ],
+   "text": "@Ben **Trades:**\nWR AD Mitchell\n2026 Peyton 2nd\n2026 Ben 4th \n\n@Peyton **Trades:**\nLB Zach Baun\nDE Bradley Chubb",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1426030399586570310",
+   "images": []
+  },
+  {
+   "id": "1424451438259736718",
+   "date": "2025-10-05T17:41:27.909000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "S Joshua Metellus",
+      "LB Noah Sewell",
+      "WR Dont'e Thornton Jr",
+      "RB Jonathon Brooks",
+      "WR Troy Franklin",
+      "2027 Bk 4th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Keenan Allen",
+      "S Derwin James Jr",
+      "LB Demario Davis",
+      "WR Jakobi Meyers"
+     ]
+    }
+   ],
+   "text": "@Peyton **Trades:**\nWR Keenan Allen\nS Derwin James Jr\nLB Demario Davis\nWR Jakobi Meyers\n\n@Bk **Trades:**\nS Joshua Metellus\nLB Noah Sewell\nWR Dont'e Thornton Jr\nRB Jonathon Brooks\nWR Troy Franklin\n2027 Bk 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1424451438259736718",
+   "images": []
+  },
+  {
+   "id": "1423800681428422759",
+   "date": "2025-10-03T22:35:35.390000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Malik Nabers",
+      "LB Ivan Pace Jr",
+      "TE Brenton Strange"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR AJ Brown",
+      "LB Tyrel Dodson",
+      "LB Tremaine edmunds",
+      "TE Jake Ferguson"
+     ]
+    }
+   ],
+   "text": "@Rapid **Trades:**\nWR AJ Brown\nLB Tyrel Dodson\nLB Tremaine edmunds\nTE Jake Ferguson\n\n@Bk **Trades:**\nWR Malik Nabers\nLB Ivan Pace Jr\nTE Brenton Strange",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1423800681428422759",
+   "images": []
+  },
+  {
+   "id": "1418693873550622821",
+   "date": "2025-09-19T20:22:57.512000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "QB Geno Smith"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "RB Kyle Monangai",
+      "BK 2027 3rd"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nRB Kyle Monangai\nBK 2027 3rd\n\n@Toasty **Trades:**\nQB Geno Smith",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1418693873550622821",
+   "images": []
+  },
+  {
+   "id": "1411920018337435780",
+   "date": "2025-09-01T03:46:04.577000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Rashod Bateman"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "TE Jake Ferguson",
+      "WR Jack Bech"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nTE Jake Ferguson\nWR Jack Bech\n\n@Rapid **Trade:**\nWR Rashod Bateman",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1411920018337435780",
+   "images": []
+  },
+  {
+   "id": "1372261685087305832",
+   "date": "2025-05-14T17:18:01.114000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "5.02"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "2026 Dev 5th"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\n2026 Dev 5th\n\n@Toasty **Trades:**\n5.02",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1372261685087305832",
+   "images": []
+  },
+  {
+   "id": "1369382320070725734",
+   "date": "2025-05-06T18:36:26.998000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2.11",
+      "3.01",
+      "4.11"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2027 Rapid 2nd",
+      "RB Isiah Pacheco"
+     ]
+    }
+   ],
+   "text": "@Rapid **Trades:**\n2027 Rapid 2nd\nRB Isiah Pacheco\n\n@Devaunte **Trades:**\n2.11\n3.01\n4.11",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1369382320070725734",
+   "images": []
+  },
+  {
+   "id": "1368785820625928233",
+   "date": "2025-05-05T03:06:10.448000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2.06"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "2.10",
+      "4.01"
+     ]
+    }
+   ],
+   "text": "@Ben **Trades:**\n2.10\n4.01\n\n@KDot **Trades:**\n2.06",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1368785820625928233",
+   "images": []
+  },
+  {
+   "id": "1368737770389897268",
+   "date": "2025-05-04T23:55:14.379000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2.09",
+      "RB Jordan Mason",
+      "2026 BK 4th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.04",
+      "2026 Dev 5th"
+     ]
+    }
+   ],
+   "text": "@Devaunte **Trades:**\n2.04\n2026 Dev 5th\n\n@Bk **Trades:**\n2.09\nRB Jordan Mason\n2026 BK 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1368737770389897268",
+   "images": []
+  },
+  {
+   "id": "1368455450302877796",
+   "date": "2025-05-04T05:13:24.025000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.09",
+      "RB Kenneth Walker"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "1.12",
+      "LB Logan Wilson",
+      "2026 Bk 5th"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\n1.12\nLB Logan Wilson\n2026 Bk 5th\n\n@Kenny **Trades:**\n2.09\nRB Kenneth Walker",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1368455450302877796",
+   "images": []
+  },
+  {
+   "id": "1368454741528674426",
+   "date": "2025-05-04T05:10:35.040000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.10",
+      "4.10"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "2.02",
+      "3.05"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\n2.02\n3.05\n\n@King **Trades:**\n1.10\n4.10",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1368454741528674426",
+   "images": []
+  },
+  {
+   "id": "1368337193843822713",
+   "date": "2025-05-03T21:23:29.488000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "1.07"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "2027 Rapid 1st",
+      "2026 Bk 3rd",
+      "2026 Rapid 3rd",
+      "RB Brian Robinson Jr"
+     ]
+    }
+   ],
+   "text": "@Rapid **Trades:**\n2027 Rapid 1st\n2026 Bk 3rd\n2026 Rapid 3rd\nRB Brian Robinson Jr\n\n@Peyton **Trades:**\n1.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1368337193843822713",
+   "images": []
+  },
+  {
+   "id": "1367974427115126834",
+   "date": "2025-05-02T21:21:59.160000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "QB Trevor Lawrence",
+      "1.02",
+      "2.02"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "RB Bijan Robinson",
+      "QB Geno Smith",
+      "S Deshon Elliot",
+      "1.05",
+      "2026 BK 1st"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nRB Bijan Robinson\nQB Geno Smith\nS Deshon Elliot\n1.05\n2026 BK 1st\n\n@Toasty **Trades:**\nQB Trevor Lawrence\n1.02\n2.02",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1367974427115126834",
+   "images": []
+  },
+  {
+   "id": "1367950701174718676",
+   "date": "2025-05-02T19:47:42.455000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "2.13 (toilet bowl)",
+      "3.05",
+      "LB Quincy Williams"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "WR Nico Collins",
+      "RB Rhamondre Stevenson",
+      "LB Ernest Jones"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nWR Nico Collins\nRB Rhamondre Stevenson\nLB Ernest Jones\n\n@Qball **Trades:**\n1.05\n2.13 (toilet bowl)\n3.05\nLB Quincy Williams",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1367950701174718676",
+   "images": []
+  },
+  {
+   "id": "1310424790112272464",
+   "date": "2024-11-25T02:00:16.478000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Josh Downs",
+      "RB Tyjae Spears",
+      "S Trevon Moehrig",
+      "2025 Billy 4th"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "WR Jaxon Smith-Njigba",
+      "S Amani Hooker",
+      "QB Trey Lance",
+      "2025 BK 6th"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nWR Jaxon Smith-Njigba\nS Amani Hooker\nQB Trey Lance\n2025 BK 6th\n\n**@Billiam Trades:**\nWR Josh Downs\nRB Tyjae Spears\nS Trevon Moehrig\n2025 Billy 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1310424790112272464",
+   "images": []
+  },
+  {
+   "id": "1310302654647369810",
+   "date": "2024-11-24T17:54:57.114000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB Tyrone Tracy",
+      "LB Ernest Jones IV",
+      "LB Diayan Henley",
+      "S Kyle Hamilton"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR AJ Brown",
+      "LB Tremaine Edmunds",
+      "LB Patrick Queen",
+      "S Reed Blankenship",
+      "RB Khalil Herbert",
+      "2025 BK 4th",
+      "2026 BK 3rd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nWR AJ Brown\nLB Tremaine Edmunds\nLB Patrick Queen\nS Reed Blankenship\nRB Khalil Herbert\n2025 BK 4th\n2026 BK 3rd\n\n**@Rapid Trade:**\nRB Tyrone Tracy\nLB Ernest Jones IV\nLB Diayan Henley\nS Kyle Hamilton",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1310302654647369810",
+   "images": []
+  },
+  {
+   "id": "1306334081981747241",
+   "date": "2024-11-13T19:05:15.658000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "2025 Toasty 7th"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "QB Mac Jones"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:**\nQB Mac Jones\n\n**@Toasty Trades:**\n2025 Toasty 7th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1306334081981747241",
+   "images": []
+  },
+  {
+   "id": "1306328713306050601",
+   "date": "2024-11-13T18:43:55.666000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Billiam",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "RB David Montgomery",
+      "RB Alvin Kamara"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "2026 Billy 1st",
+      "2026 Billy 5th",
+      "WR Dontayvion Wicks",
+      "WR Jameson Williams"
+     ]
+    }
+   ],
+   "text": "**@Billiam Trades:**\n2026 Billy 1st\n2026 Billy 5th\nWR Dontayvion Wicks \nWR Jameson Williams\n\n**@Toasty Trades:**\nRB David Montgomery\nRB Alvin Kamara",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1306328713306050601",
+   "images": []
+  },
+  {
+   "id": "1304235398519721984",
+   "date": "2024-11-08T00:05:50.529000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "QB Geno Smith"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "RB Travis Etienne"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades**\nRB Travis Etienne\n\n**@King Trades**\nQB Geno Smith",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1304235398519721984",
+   "images": []
+  },
+  {
+   "id": "1295789473082249226",
+   "date": "2024-10-15T16:44:44.987000+00:00",
+   "author": "Kenny",
+   "teams": [
+    "Kenny",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "George Kittle",
+      "Krys Barnes",
+      "2025 5th (Devaunte)"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "TJ Hockenson",
+      "2025 4th",
+      "2026 3rd"
+     ]
+    }
+   ],
+   "text": "@Kenny **Trades:**\nTJ Hockenson\n2025 4th\n2026 3rd\n\n@Toasty **Trades**\nGeorge Kittle\nKrys Barnes\n2025 5th (Devaunte)",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1295789473082249226",
+   "images": []
+  },
+  {
+   "id": "1295042048092798986",
+   "date": "2024-10-13T15:14:44.983000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Toasty",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "Quniton Johnston",
+      "Kenneth Murray",
+      "Dev 2025 first",
+      "Kenny 2025 third",
+      "Dev 2025 fifth"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "Ceedee Lamb",
+      "Breece Hall"
+     ]
+    }
+   ],
+   "text": "**@Toasty Trades:** \nCeedee Lamb\nBreece Hall\n\n**@Devaunte Trades:**\nQuniton Johnston\nKenneth Murray\nDev 2025 first\nKenny 2025 third\nDev 2025 fifth",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1295042048092798986",
+   "images": []
+  },
+  {
+   "id": "1291821997554405539",
+   "date": "2024-10-04T17:59:25.109000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2026 Kenny 2nd"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "LB Devin Lloyd"
+     ]
+    }
+   ],
+   "text": "**@Ben Trades:**\nLB Devin Lloyd\n\n**@Kenny Trades:**\n2026 Kenny 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1291821997554405539",
+   "images": []
+  },
+  {
+   "id": "1290867049542979698",
+   "date": "2024-10-02T02:44:47.761000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "S Derwin James",
+      "LB Azeez Al Shair"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "DE Travon Walker",
+      "S Javon Bullard",
+      "Peyton 2026 2nd"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:**\nDE Travon Walker\nS Javon Bullard\nPeyton 2026 2nd\n \n**@Ben Trades:**\nS Derwin James\nLB Azeez Al Shair",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1290867049542979698",
+   "images": []
+  },
+  {
+   "id": "1290857530100027393",
+   "date": "2024-10-02T02:06:58.149000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "LB Devin White",
+      "CB Jordan Fuller",
+      "2025 Ed 2nd",
+      "King 2026 4th",
+      "HC Zac Taylor"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "S Jessie Bates",
+      "DL Brian Burns",
+      "Ben 2025 5th",
+      "HC Kyle Shanahan"
+     ]
+    }
+   ],
+   "text": "**@Ben Trades:**\nS Jessie Bates\nDL Brian Burns\nBen 2025 5th \nHC Kyle Shanahan\n\n**@King Trades:**\nLB Devin White\nCB Jordan Fuller\n2025 Ed 2nd\nKing 2026 4th\nHC Zac Taylor",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1290857530100027393",
+   "images": []
+  },
+  {
+   "id": "1290851096528683060",
+   "date": "2024-10-02T01:41:24.266000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Billiam",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "RB JonathanTaylor"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "Billy 2025 1st"
+     ]
+    }
+   ],
+   "text": "**@Billiam Trades:**\nBilly 2025 1st\n\n**@Ben Trades:**\nRB JonathanTaylor",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1290851096528683060",
+   "images": []
+  },
+  {
+   "id": "1290850284310106143",
+   "date": "2024-10-02T01:38:10.618000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "sends",
+     "items": [
+      "WR Marquise Brown",
+      "LB Zaire Franklin",
+      "DE Kwity Paye",
+      "KDot 2025 3rd"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "",
+     "items": [
+      "RB Travis Etienne",
+      "LB Patrick Queen"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nWR Marquise Brown\nLB Zaire Franklin\nDE Kwity Paye\nKDot 2025 3rd\n\n**@Qball :**\nRB Travis Etienne\nLB Patrick Queen",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1290850284310106143",
+   "images": []
+  },
+  {
+   "id": "1240589503568154645",
+   "date": "2024-05-16T08:59:46.689000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "5.07"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2025 Bk 5th"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\n2025 Bk 5th\n\n**@Rapid Trades:**\n5.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1240589503568154645",
+   "images": []
+  },
+  {
+   "id": "1238668352659132427",
+   "date": "2024-05-11T01:45:48.619000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "3.12"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2025 KDot 3rd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\n2025 KDot 3rd\n\n**@Ben Trades:**\n3.12",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1238668352659132427",
+   "images": []
+  },
+  {
+   "id": "1238599110345363467",
+   "date": "2024-05-10T21:10:39.965000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2025 Billy 3rd",
+      "2026 Billy 4th"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "WR Tyler Lockett",
+      "TE Darren Waller"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\nWR Tyler Lockett\nTE Darren Waller\n\n**@Billiam Trades:**\n2025 Billy 3rd\n2026 Billy 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1238599110345363467",
+   "images": []
+  },
+  {
+   "id": "1238233409474658354",
+   "date": "2024-05-09T20:57:30.083000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.12"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "2025 Ed 2nd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\n2025 Ed 2nd\n\n**@King Trades:**\n2.12",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1238233409474658354",
+   "images": []
+  },
+  {
+   "id": "1238200056310534144",
+   "date": "2024-05-09T18:44:58.069000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2025 King 2nd"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "RB Jaylen Warren",
+      "5.06"
+     ]
+    }
+   ],
+   "text": "**@Ben Trades:**\nRB Jaylen Warren\n5.06\n\n**@King Trades:**\n2025 King 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1238200056310534144",
+   "images": []
+  },
+  {
+   "id": "1237948678765805620",
+   "date": "2024-05-09T02:06:04.992000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2.11",
+      "5.07"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "3.09",
+      "Worst of 2025 Ben 3rd or 2025 Rapid 3rd",
+      "2026 Rapid 4th"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\n3.09\nWorst of 2025 Ben 3rd or 2025 Rapid 3rd\n2026 Rapid 4th \n\n**@Devaunte Trades:**\n2.11\n5.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1237948678765805620",
+   "images": []
+  },
+  {
+   "id": "1237520601258659854",
+   "date": "2024-05-07T21:45:03.361000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "KDot",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "RB Derrick Henry"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2.11",
+      "KDot 2026 3rd"
+     ]
+    }
+   ],
+   "text": "**@KDot Trades:**\n2.11\nKDot 2026 3rd\n\n**@Devaunte Trades:**\nRB Derrick Henry",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1237520601258659854",
+   "images": []
+  },
+  {
+   "id": "1236866252509544508",
+   "date": "2024-05-06T02:24:54.462000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "1.07",
+      "WR Amari Cooper",
+      "4.01",
+      "2026 Dev 4th"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "WR DJ Moore",
+      "Best Of 2025 Ben 3rd or 2025 Rapid 3rd",
+      "2026 Rapid 1st",
+      "2026 Rapid 2nd",
+      "JK Dobbins"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\nWR DJ Moore\nBest Of 2025 Ben 3rd or 2025 Rapid 3rd\n2026 Rapid 1st\n2026 Rapid 2nd\nJK Dobbins\n\n**@Devaunte Trades:**\n1.07\nWR Amari Cooper\n4.01\n2026 Dev 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1236866252509544508",
+   "images": []
+  },
+  {
+   "id": "1236847675215712337",
+   "date": "2024-05-06T01:11:05.290000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "1.06",
+      "2025 Ben 3rd"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "TE Trey McBride",
+      "Rapid 2025 1st",
+      "3.05"
+     ]
+    }
+   ],
+   "text": "@Rapid Trade:\nTE Trey McBride\nRapid 2025 1st \n3.05\n\n**@Ben Trades:**\n1.06 \n2025 Ben 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1236847675215712337",
+   "images": []
+  },
+  {
+   "id": "1236833918829854823",
+   "date": "2024-05-06T00:16:25.512000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.04"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "QB Kyler Murray"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nQB Kyler Murray\n\n**@Billiam Trades:**\n1.04",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1236833918829854823",
+   "images": []
+  },
+  {
+   "id": "1236833133979238531",
+   "date": "2024-05-06T00:13:18.389000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Nico Collins",
+      "KDOT 2025 3rd"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "2.10",
+      "RB D'Andre Swift",
+      "WR Demario Douglas"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\n2.10\nRB D'Andre Swift\nWR Demario Douglas\n\n**@KDot Trades:**\nWR Nico Collins\nKDOT 2025 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1236833133979238531",
+   "images": []
+  },
+  {
+   "id": "1236511467227054130",
+   "date": "2024-05-05T02:55:07.059000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "KDot",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "1.02"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "1.04",
+      "S Jaquan Brisker"
+     ]
+    }
+   ],
+   "text": "**@KDot Trades:**\n1.04\nS Jaquan Brisker\n\n**@Billiam Trades:**\n1.02",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1236511467227054130",
+   "images": []
+  },
+  {
+   "id": "1236466682239782964",
+   "date": "2024-05-04T23:57:09.486000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.01"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "1.04",
+      "WR Stephon Diggs"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n1.04\nWR Stephon Diggs\n\n**@KDot Trades:**\n1.01",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1236466682239782964",
+   "images": []
+  },
+  {
+   "id": "1175702373373587506",
+   "date": "2023-11-19T07:41:29.306000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2nd latest of 2023",
+      "Dev/LL/Billy 3rd"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "QB Sam Howell"
+     ]
+    }
+   ],
+   "text": "@Rapid **Trades:**\nQB Sam Howell\n\n@Devaunte **Trades:**\n2nd latest of 2023, Dev/LL/Billy 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1175702373373587506",
+   "images": []
+  },
+  {
+   "id": "1168237389857177600",
+   "date": "2023-10-29T17:18:18.543000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "DE Odafe Oweh",
+      "Latest of 2023 Dev/LL/Ed/Billy 2nd"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "DE Danielle Hunter",
+      "2023 Rapid 3rd (Cancel condition on Pey/Ed 3rd)"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\nDE Danielle Hunter\n2023 Rapid 3rd (Cancel condition on Pey/Ed 3rd)\n\n**@Devaunte Trades:**\nDE Odafe Oweh\nLatest of 2023 Dev/LL/Ed/Billy 2nd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1168237389857177600",
+   "images": []
+  },
+  {
+   "id": "1168231407240351764",
+   "date": "2023-10-29T16:54:32.176000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Billiam",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "WR Tank Dell",
+      "Latest of his 2024 3rds"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "DE Myles Garrett"
+     ]
+    }
+   ],
+   "text": "@Billiam **Trades:**\nDE Myles Garrett\n\n@Devaunte **Trades:**\nWR Tank Dell\nLatest of his 2024 3rds",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1168231407240351764",
+   "images": []
+  },
+  {
+   "id": "1166831083749384302",
+   "date": "2023-10-25T20:10:09.039000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "WR Cooper Kupp",
+      "RB Raheem Mostert"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "WR Michael Pittman Jr.",
+      "WR Cedric Tillman",
+      "Peyton 2024 2nd"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:**\nWR Michael Pittman Jr.\nWR Cedric Tillman\nPeyton 2024 2nd\n\n**@KDot Trades:**\nWR Cooper Kupp\nRB Raheem Mostert",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1166831083749384302",
+   "images": []
+  },
+  {
+   "id": "1165358357541027850",
+   "date": "2023-10-21T18:38:03.749000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "TE Kyle Pitts",
+      "CB Josh Metellus"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "LB Micah Parsons",
+      "RB Jaylen Warren",
+      "BK 2025 2nd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nLB Micah Parsons\nRB Jaylen Warren\nBK 2025 2nd\n\n**@Ben Trades:**\nTE Kyle Pitts\nCB Josh Metellus",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1165358357541027850",
+   "images": []
+  },
+  {
+   "id": "1151913273415979008",
+   "date": "2023-09-14T16:12:05.896000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Ed 2025 2nd"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "TE Jelani Woods"
+     ]
+    }
+   ],
+   "text": "**@Bk trades:**\nTE Jelani Woods\n\n**@Qball Trades:**\nEd 2025 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1151913273415979008",
+   "images": []
+  },
+  {
+   "id": "1112956926360297502",
+   "date": "2023-05-30T04:13:28.984000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Billiam",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "Conditional 2024 7th (returned to Peyton if player taken is not on roster at the end of 2023 season"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "7.03"
+     ]
+    }
+   ],
+   "text": "@Billiam **Trades:**\n7.03\n\n@Peyton **Trades:**\nConditional 2024 7th (returned to Peyton if player taken is not on roster at the end of 2023 season",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1112956926360297502",
+   "images": []
+  },
+  {
+   "id": "1107168728434606172",
+   "date": "2023-05-14T04:53:15.059000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "CB Byron Murphy"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "7.07"
+     ]
+    }
+   ],
+   "text": "**@Kenny Trades:**\n7.07 \n\n**@Toasty Trades:**\nCB Byron Murphy",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1107168728434606172",
+   "images": []
+  },
+  {
+   "id": "1106992697643913306",
+   "date": "2023-05-13T17:13:46.048000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2024 Billy 2nd",
+      "2025 Billy 5th"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "3.01",
+      "4.04"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n3.01\n4.04\n\n**@Billiam Trades:**\n 2024 Billy 2nd\n2025 Billy 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1106992697643913306",
+   "images": []
+  },
+  {
+   "id": "1106390692642701443",
+   "date": "2023-05-12T01:21:36.871000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "3.07",
+      "2025 Kenny 3rd"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "2.11",
+      "2025 Dev 6th"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n2.11\n2025 Dev 6th \n\n**@Kenny Trades:**\n 3.07\n2025 Kenny 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1106390692642701443",
+   "images": []
+  },
+  {
+   "id": "1106019791120117790",
+   "date": "2023-05-11T00:47:47.057000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB D'Andre Swift"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "DE Will Anderson",
+      "2024 Bk 7th"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nDE Will Anderson\n2024 Bk 7th \n\n**@Kenny Trades:**\nRB D'Andre Swift",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1106019791120117790",
+   "images": []
+  },
+  {
+   "id": "1105685163729494126",
+   "date": "2023-05-10T02:38:05.670000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.05"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR DeAndre Hopkins"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nWR DeAndre Hopkins\n\n**@Rapid Trades:**\n2.05",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1105685163729494126",
+   "images": []
+  },
+  {
+   "id": "1105685062411894834",
+   "date": "2023-05-10T02:37:41.514000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2.04",
+      "WR Terry McLaurin",
+      "Worse of 2024 Dev/KDot 4th"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2024 Rapid 1st",
+      "Best of 2024 Peyton/Rapid 3rd",
+      "2025 Rapid 2nd",
+      "TE Pat Freiermuth"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\n2024 Rapid 1st\nBest of 2024 Peyton/Rapid 3rd\n2025 Rapid 2nd\nTE Pat Freiermuth\n\n**@Devaunte Trades:**\n2.04\nWR Terry McLaurin\nWorse of 2024 Dev/KDot 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1105685062411894834",
+   "images": []
+  },
+  {
+   "id": "1105349627017957426",
+   "date": "2023-05-09T04:24:47.484000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "3.01",
+      "2024 Ed 2nd"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "2.02"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n2.02 \n\n**@Qball Trades:**\n3.01\n2024 Ed 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1105349627017957426",
+   "images": []
+  },
+  {
+   "id": "1105348278062686259",
+   "date": "2023-05-09T04:19:25.868000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Toasty",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "2.03",
+      "6.11"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.12"
+     ]
+    }
+   ],
+   "text": "**@Toasty Trades:**\n1.12\n\n**@Devaunte Trades:**\n2.03\n6.11",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1105348278062686259",
+   "images": []
+  },
+  {
+   "id": "1105335140122628116",
+   "date": "2023-05-09T03:27:13.539000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2.03",
+      "3.03",
+      "2024 Billy 3rd"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "1.11"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n1.11\n\n**@Billiam Trades:**\n2.03\n3.03\n2024 Billy 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1105335140122628116",
+   "images": []
+  },
+  {
+   "id": "1105315357964636231",
+   "date": "2023-05-09T02:08:37.105000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "KDot",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "1.10"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2.05",
+      "3.09",
+      "2024 Peyton 3rd"
+     ]
+    }
+   ],
+   "text": "**@KDot Trades:**\n2.05\n3.09\n2024 Peyton 3rd\n\n**@Rapid Trades:**\n1.10",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1105315357964636231",
+   "images": []
+  },
+  {
+   "id": "1104912527613243464",
+   "date": "2023-05-07T23:27:54.865000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.08",
+      "2024 KDot 4th"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "1.07",
+      "2024 Dev 6th"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n1.07\n2024 Dev 6th\n\n**@KDot Trades:**\n1.08\n2024 KDot 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1104912527613243464",
+   "images": []
+  },
+  {
+   "id": "1104872743972900999",
+   "date": "2023-05-07T20:49:49.706000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.11",
+      "2.02",
+      "2024 Kenny 3rd"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.05"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n1.05\n\n**@Bk Trades:**\n1.11\n2.02\n2024 Kenny 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1104872743972900999",
+   "images": []
+  },
+  {
+   "id": "1104606907945193534",
+   "date": "2023-05-07T03:13:29.458000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "QB Jordan Love",
+      "5.04"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.05"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:**\n1.05\n \n**@Devaunte Trades:**\nQB Jordan Love\n5.04",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1104606907945193534",
+   "images": []
+  },
+  {
+   "id": "1104590276670001245",
+   "date": "2023-05-07T02:07:24.253000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "KDot",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "1.08",
+      "3.08",
+      "2024 Peyton 3rd"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "4.05"
+     ]
+    }
+   ],
+   "text": "**@KDot Trades:**\n1.05\n4.05\n\n**@Peyton Trades:**\n1.08\n3.08\n2024 Peyton 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1104590276670001245",
+   "images": []
+  },
+  {
+   "id": "1104477821499347066",
+   "date": "2023-05-06T18:40:32.851000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "1.04"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.07",
+      "2.11",
+      "2024 Kenny 2nd"
+     ]
+    }
+   ],
+   "text": "**@Kenny Trades:**\n1.07\n2.11\n2024 Kenny 2nd \n\n**@Devaunte Trades:**\n1.04",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1104477821499347066",
+   "images": []
+  },
+  {
+   "id": "1104255443867549766",
+   "date": "2023-05-06T03:56:53.892000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Vivek"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.02",
+      "2.02"
+     ]
+    },
+    {
+     "team": "Vivek",
+     "label": "receives",
+     "items": [
+      "RB Christian McCaffrey",
+      "2.09",
+      "2024 Bk 3rd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nRB Christian McCaffrey\n2.09\n2024 Bk 3rd\n\n**@Vivek Trades:**\n1.02\n2.02",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1104255443867549766",
+   "images": []
+  },
+  {
+   "id": "1103357109543903312",
+   "date": "2023-05-03T16:27:14.299000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Davis Bell",
+      "2024 Kenny 3rd"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "LB CJ Mosley"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nLB CJ Mosley\n\n**@Kenny Trades:**\nWR Davis Bell\n2024 Kenny 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1103357109543903312",
+   "images": []
+  },
+  {
+   "id": "1092599143274385438",
+   "date": "2023-04-03T23:58:55.267000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Marquise Brown"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "RB Joe Mixon",
+      "TE Dalton Schultz"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:** \nRB Joe Mixon \nTE Dalton Schultz \n\n**@King Trades:**\nWR Marquise Brown",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1092599143274385438",
+   "images": []
+  },
+  {
+   "id": "1078501332610187364",
+   "date": "2023-02-24T02:19:15.280000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "QB Kyler Murray"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "RB Khalil Herbert",
+      "QB Ryan Tannehill",
+      "2023 1.10"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nRB Khalil Herbert\nQB Ryan Tannehill\n2023 1.10\n\n**@Rapid Trades:**\nQB Kyler Murray",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1078501332610187364",
+   "images": []
+  },
+  {
+   "id": "1045962865435217970",
+   "date": "2022-11-26T07:23:00.170000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR DeAndre Hopkins",
+      "DE Maxx Crosby"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "WR Cooper Kupp",
+      "DE Aidan Hutchinson"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nWR Cooper Kupp\nDE Aidan Hutchinson\n\n@KDot **Trades:**\nWR DeAndre Hopkins\nDE Maxx Crosby",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1045962865435217970",
+   "images": []
+  },
+  {
+   "id": "1034942015789596762",
+   "date": "2022-10-26T21:30:04.857000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Cooper Kupp"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "RB Dameon Pierce",
+      "2023 Bk 1st"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nRB Dameon Pierce\n2023 Bk 1st\n\n**@Billiam Trades:**\nWR Cooper Kupp",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1034942015789596762",
+   "images": []
+  },
+  {
+   "id": "1032350561078611978",
+   "date": "2022-10-19T17:52:33.907000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Kenny",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "RB Kyren Williams"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Josh Reynolds"
+     ]
+    }
+   ],
+   "text": "@Kenny **Trades:**\nWR Josh Reynolds\n\n@Bk **Trades:**\nRB Kyren Williams",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1032350561078611978",
+   "images": []
+  },
+  {
+   "id": "1029039497050083409",
+   "date": "2022-10-10T14:35:34.726000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "RB Devin Singletary"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "WR Rondale Moore",
+      "2023 Peyton 4th"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:**\nWR Rondale Moore\n2023 Peyton 4th \n\n**@Qball Trades:**\nRB Devin Singletary",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1029039497050083409",
+   "images": []
+  },
+  {
+   "id": "1027355188316610644",
+   "date": "2022-10-05T23:02:44.231000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR DJ Moore",
+      "DE Hassan Reddick",
+      "RB Tyrion Davis-Price"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "WR Calvin Ridley",
+      "RB Tyler Allgeier",
+      "DE Josh Sweat",
+      "2023 King 4th"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\nWR Calvin Ridley\nRB Tyler Allgeier\nDE Josh Sweat\n2023 King 4th\n\n**@Billiam Trades:**\nWR DJ Moore\nDE Hassan Reddick\nRB Tyrion Davis-Price",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1027355188316610644",
+   "images": []
+  },
+  {
+   "id": "1026856261855232120",
+   "date": "2022-10-04T14:00:10.893000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Michael Gallup",
+      "2024 Ed 3rd"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "WR Devin Duvernay",
+      "LB Patrick Queen",
+      "2023 Ed 4th",
+      "2024 Rapid 2nd"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\nWR Devin Duvernay\nLB Patrick Queen\n2023 Ed 4th\n2024 Rapid 2nd\n\n**@Qball Trades:**\nWR Michael Gallup\n2024 Ed 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1026856261855232120",
+   "images": []
+  },
+  {
+   "id": "1022715713527496745",
+   "date": "2022-09-23T03:47:07.244000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Ed 2023 1st",
+      "LB Germaine Pratt"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Clyde Edwards-Helaire",
+      "Ed 2023 2nd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nRB Clyde Edwards-Helaire\nEd 2023 2nd \n\n**@Qball Trades:**\nEd 2023 1st\nLB Germaine Pratt",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1022715713527496745",
+   "images": []
+  },
+  {
+   "id": "1017557603456397413",
+   "date": "2022-09-08T22:10:37.970000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "TE Hayden Hurst",
+      "King 2024 3rd"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "TE Tyler Higbee",
+      "Ben 2024 6th"
+     ]
+    }
+   ],
+   "text": "**@Ben Trades:**\nTE Tyler Higbee\nBen 2024 6th\n\n**@King Trades:**\nTE Hayden Hurst\nKing 2024 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1017557603456397413",
+   "images": []
+  },
+  {
+   "id": "1015132524172820581",
+   "date": "2022-09-02T05:34:14.013000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "TE Dawson Knox"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Allen Lazard",
+      "2023 King 4th"
+     ]
+    }
+   ],
+   "text": "**@Qball Trades**\nWR Allen Lazard\n2023 King 4th\n\n**@Rapid Trades:**\nTE Dawson Knox",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1015132524172820581",
+   "images": []
+  },
+  {
+   "id": "974405760635248640",
+   "date": "2022-05-12T20:20:36.919000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "3.01"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "4.05",
+      "4.06",
+      "4.09"
+     ]
+    }
+   ],
+   "text": "**@Qball Trades:**\n4.05\n4.06\n4.09\n\n**@Toasty Trades:**\n3.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/974405760635248640",
+   "images": []
+  },
+  {
+   "id": "973710923397230622",
+   "date": "2022-05-10T22:19:34.812000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2.09",
+      "Ben 2023 3rd"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.04"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n2.04\n\n**@Bk Trades:**\n2.09\nBen 2023 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/973710923397230622",
+   "images": []
+  },
+  {
+   "id": "973584904971489310",
+   "date": "2022-05-10T13:58:49.678000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.09"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "LB Lavonte David"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nLB Lavonte David\n\n**@Qball Trades:**\n2.09",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/973584904971489310",
+   "images": []
+  },
+  {
+   "id": "973079624001138748",
+   "date": "2022-05-09T04:31:01.307000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "KDot",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "2.01",
+      "4.01",
+      "Toasty 2023 4th"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "LB Deion Jones"
+     ]
+    }
+   ],
+   "text": "**@KDot Trades:**\nLB Deion Jones \n\n** @Toasty Trades:**\n2.01\n4.01\nToasty 2023 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/973079624001138748",
+   "images": []
+  },
+  {
+   "id": "972746566668517406",
+   "date": "2022-05-08T06:27:34.251000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB Christian McCaffrey"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "WR Chris Godwin",
+      "1.09",
+      "3.12",
+      "Bk 2023 3rd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nWR Chris Godwin\n1.09\n3.12\nBk 2023 3rd\n\n**@KDot Traded:**\nRB Christian McCaffrey",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/972746566668517406",
+   "images": []
+  },
+  {
+   "id": "972680855355011143",
+   "date": "2022-05-08T02:06:27.453000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.09",
+      "2.08",
+      "Rapid 2023 1st",
+      "Ed 2023 2nd"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Austin Ekeler",
+      "LB Christian Kirksey"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nRB Austin Ekeler\nLB Christian Kirksey\n\n**@Qball Trades:**\n1.09\n2.08\nRapid 2023 1st\nEd 2023 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/972680855355011143",
+   "images": []
+  },
+  {
+   "id": "972670868671053854",
+   "date": "2022-05-08T01:26:46.442000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "KDot",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "1.08"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Keenan Allen",
+      "2.10",
+      "2.07"
+     ]
+    }
+   ],
+   "text": "**@KDot Trades:**\nKeenan Allen\n2.10\n2.07\n\n**@Qball Trades:**\n 1.08",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/972670868671053854",
+   "images": []
+  },
+  {
+   "id": "915316600427647026",
+   "date": "2021-11-30T19:01:23.302000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "CB L'Jarius Sneed"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Donovan Peoples-Jones"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nWR Donovan Peoples-Jones\n\n**@Rapid Trades:**\nCB L'Jarius Sneed",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/915316600427647026",
+   "images": []
+  },
+  {
+   "id": "915045834935132240",
+   "date": "2021-11-30T01:05:27.778000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Myles Gaskin"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB Sony Michel",
+      "Ben 2023 3rd"
+     ]
+    }
+   ],
+   "text": "**@Qball Trades:**\nRB Sony Michel\nBen 2023 3rd\n\n**@Bk Trades:**\nRB Myles Gaskin",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/915045834935132240",
+   "images": []
+  },
+  {
+   "id": "911086541982531584",
+   "date": "2021-11-19T02:52:38.778000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Billiam",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "LB Jerome Baker",
+      "WR JuJu Smith-Schuster",
+      "Ed 2022 3rd"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "WR Brandin Cooks",
+      "LB Denzel Perryman"
+     ]
+    }
+   ],
+   "text": "**@Billiam Trades:**\nWR Brandin Cooks\nLB Denzel Perryman\n\n**@Ben Trades:**\nLB Jerome Baker\nWR JuJu Smith-Schuster\nEd 2022 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/911086541982531584",
+   "images": []
+  },
+  {
+   "id": "910235657379659797",
+   "date": "2021-11-16T18:31:32.080000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB Austin Ekeler"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "RB JK Dobbins",
+      "LB Ernest Jones",
+      "Bk 2022 1st"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nRB JK Dobbins\nLB Ernest Jones\nBk 2022 1st\n\n**@Rapid Trades:**\nRB Austin Ekeler",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/910235657379659797",
+   "images": []
+  },
+  {
+   "id": "904791336400588830",
+   "date": "2021-11-01T17:57:44.808000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "RB James Conner"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Mike Davis",
+      "2022 Peyton 4th"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:**\nRB Mike Davis\n2022 Peyton 4th\n\n**@Qball Trades:**\nRB James Conner",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/904791336400588830",
+   "images": []
+  },
+  {
+   "id": "903483968559656961",
+   "date": "2021-10-29T03:22:44.025000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "KDot"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "QB Ben Roethlisberger"
+     ]
+    },
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "2022 Rapid 7th"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\n2022 Rapid 7th\n\n**@KDot Trades:**\nQB Ben Roethlisberger",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/903483968559656961",
+   "images": []
+  },
+  {
+   "id": "902569120766259210",
+   "date": "2021-10-26T14:47:27.314000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "KDot",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "KDot",
+     "label": "receives",
+     "items": [
+      "TE Dallas Goedert"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "KDot 2022 1st"
+     ]
+    }
+   ],
+   "text": "**@KDot Trades:**\nKDot 2022 1st\n\n**@Billiam Trades:**\nTE Dallas Goedert",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/902569120766259210",
+   "images": []
+  },
+  {
+   "id": "901973438607032351",
+   "date": "2021-10-24T23:20:25.620000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "BK 2022 3rd"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "DE Cameron Jordan",
+      "King 2022 4th"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nDE Cameron Jordan\nKing 2022 4th\n\n**@King Trades:**\nBK 2022 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/901973438607032351",
+   "images": []
+  },
+  {
+   "id": "897885257108430858",
+   "date": "2021-10-13T16:35:27.196000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "TE Dawson Knox",
+      "Kenny 2023 6th"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "Rapid 2023 2nd",
+      "WR Will Fuller"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\nRapid 2023 2nd\nWR Will Fuller\n\n**@Kenny Trades:**\nTE Dawson Knox\nKenny 2023 6th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/897885257108430858",
+   "images": []
+  },
+  {
+   "id": "897525106367160330",
+   "date": "2021-10-12T16:44:20.568000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Vivek"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "DE Danielle Hunter"
+     ]
+    },
+    {
+     "team": "Vivek",
+     "label": "receives",
+     "items": [
+      "DE Jaelan Phillips",
+      "BK 2021 2nd"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\nDE Jaelan Phillips\nBK 2021 2nd\n\n**@Vivek Trades:**\nDE Danielle Hunter",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/897525106367160330",
+   "images": []
+  },
+  {
+   "id": "894951191014940682",
+   "date": "2021-10-05T14:16:31.327000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "LB Darius Leonard",
+      "RB Jamaal Williams",
+      "DE Gregory Rousseau",
+      "Ed 2023 4th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "LB Alex Singleton",
+      "S Justin Reid",
+      "DE Romeo Okwara",
+      "Rapid 2022 1st",
+      "Rapid 2023 1st",
+      "Rapid 2022 2nd"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\nLB Alex Singleton\nS Justin Reid\nDE Romeo Okwara\nRapid 2022 1st\nRapid 2023 1st\nRapid 2022 2nd \n\n**@Qball Trades**\nLB Darius Leonard\nRB Jamaal Williams\nDE Gregory Rousseau\nEd 2023 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/894951191014940682",
+   "images": []
+  },
+  {
+   "id": "894803231190966294",
+   "date": "2021-10-05T04:28:34.956000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Devaunte",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "Stefon Diggs",
+      "Kareem Hunt"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Michael Gallup",
+      "Tony Pollard",
+      "Devin Singletary",
+      "Dev 2022 1st",
+      "Dev 2022 2nd",
+      "Dev 2022 4th",
+      "Ed 2022 4th"
+     ]
+    }
+   ],
+   "text": "@Devaunte **Trades**\nMichael Gallup\nTony Pollard\nDevin Singletary\nDev 2022 1st\nDev 2022 2nd\nDev 2022 4th\nEd 2022 4th\n\n@Qball **Trades**\nStefon Diggs\nKareem Hunt",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/894803231190966294",
+   "images": []
+  },
+  {
+   "id": "882712804140941352",
+   "date": "2021-09-01T19:45:32.518000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Kareem Hunt",
+      "2023 King 4th"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "LB Blake Martinez",
+      "2022 Ed 2nd"
+     ]
+    }
+   ],
+   "text": "**@Qball Trades:**\nLB Blake Martinez\n2022 Ed 2nd\n\n**@King Trades:**\nRB Kareem Hunt\n2023 King 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/882712804140941352",
+   "images": []
+  },
+  {
+   "id": "882660965898944563",
+   "date": "2021-09-01T16:19:33.318000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "TE Logan Thomas",
+      "2022 Billy 4th"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "RB Chase Edmonds"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\nRB Chase Edmonds\n\n**@Billiam Trades:**\nTE Logan Thomas\n2022 Billy 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/882660965898944563",
+   "images": []
+  },
+  {
+   "id": "850829089018740766",
+   "date": "2021-06-05T20:11:02.462000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid"
+   ],
+   "sides": null,
+   "text": "**@Rapid Trades:**\n6.11\n\n**@grinchforalivin Trades:**\n2022 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/850829089018740766",
+   "images": []
+  },
+  {
+   "id": "849700075341217843",
+   "date": "2021-06-02T17:24:44.625000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2022 Bk 5th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "5.10",
+      "7.08"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n5.10\n7.08\n\n**@Bk Trades:**\n2022 Bk 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/849700075341217843",
+   "images": []
+  },
+  {
+   "id": "848657948473557032",
+   "date": "2021-05-30T20:23:42.218000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "4.01"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "DE Chase Winovich"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:**\nDE Chase Winovich\n\n**@Toasty Trades:**\n4.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/848657948473557032",
+   "images": []
+  },
+  {
+   "id": "847544737896071199",
+   "date": "2021-05-27T18:40:12.134000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2.08"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2.06",
+      "2023 3rd",
+      "2023 6th"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\n2.06\n2023 3rd\n2023 6th\n\n**@Devaunte Trades:**\n2.08",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/847544737896071199",
+   "images": []
+  },
+  {
+   "id": "847152624239247360",
+   "date": "2021-05-26T16:42:04.953000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2.02",
+      "6.08",
+      "2022 5th"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2.11",
+      "5.10",
+      "2022 3rd",
+      "2022 4th"
+     ]
+    }
+   ],
+   "text": "**@Rapid Trades:**\n2.11\n5.10\n2022 3rd\n2022 4th\n\n**@Devaunte Trades:**\n2.02\n6.08\n2022 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/847152624239247360",
+   "images": []
+  },
+  {
+   "id": "846944752501784576",
+   "date": "2021-05-26T02:56:04.469000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "2.01"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "2.09",
+      "4.09"
+     ]
+    }
+   ],
+   "text": "**@Peyton Trades:** \n2.09\n4.09\n\n**@Toasty Trades:**\n2.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/846944752501784576",
+   "images": []
+  },
+  {
+   "id": "846943562037198878",
+   "date": "2021-05-26T02:51:20.640000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.11"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2.08",
+      "2022 2nd"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades:**\n2.08\n2022 2nd\n\n**@Rapid Trades:**\n1.11",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/846943562037198878",
+   "images": []
+  },
+  {
+   "id": "846930561741094922",
+   "date": "2021-05-26T01:59:41.128000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Jacob"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2.02",
+      "2022 2nd"
+     ]
+    },
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "1.09",
+      "5.07"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n1.09\n5.07\n\n**@Jacob Trades:**\n2.02\n2022 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/846930561741094922",
+   "images": []
+  },
+  {
+   "id": "846930384414572606",
+   "date": "2021-05-26T01:58:58.850000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.09",
+      "3.09"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "1.08"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades:**\n1.08\n\n**@Peyton Trades:**\n1.09\n3.09",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/846930384414572606",
+   "images": []
+  },
+  {
+   "id": "846640648751939594",
+   "date": "2021-05-25T06:47:40.485000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "1.06",
+      "5.08",
+      "WR Tee Higgins",
+      "TE Mark Andrews",
+      "LB Jayon Brown",
+      "2023 Devaunte 3rd (Condition: If Henry is a top 3 RB in 2022",
+      "or a Top 5 RB in 2023",
+      "becomes a 2nd)"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "RB Derrick Henry",
+      "CB Jeff Okudah"
+     ]
+    }
+   ],
+   "text": "**@Qball Trades:**\nRB Derrick Henry\nCB Jeff Okudah\n\n**@Devaunte Trades:**\n1.06\n5.08\nWR Tee Higgins\nTE Mark Andrews\nLB Jayon Brown\n2023 Devaunte 3rd (Condition: If Henry is a top 3 RB in 2022, or a Top 5 RB in 2023, becomes a 2nd)",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/846640648751939594",
+   "images": []
+  },
+  {
+   "id": "843932131243196426",
+   "date": "2021-05-17T19:24:59.589000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.04",
+      "2.10",
+      "3.04",
+      "2022 King 3rd"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "WR Tyreek Hill",
+      "2.12"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nWR Tyreek Hill\n2.12\n\n@King **Trades:**\n1.04\n2.10\n3.04\n2022 King 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/843932131243196426",
+   "images": []
+  },
+  {
+   "id": "837734153327214613",
+   "date": "2021-04-30T16:56:26.501000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben"
+   ],
+   "sides": null,
+   "text": "**@Ben Trades:**\n2.05\n4.05\n2022 2nd\nWR Darius Slayton\nWR Tyler Boyd\n\n**@grinchforalivin Trades:**\n1.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/837734153327214613",
+   "images": []
+  },
+  {
+   "id": "793669860293869618",
+   "date": "2020-12-30T02:40:40.367000+00:00",
+   "author": "Qball",
+   "teams": [
+    "Qball",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Jared Goff",
+      "Sam Hubbard",
+      "David Johnson"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "1.10",
+      "DJ Chark",
+      "2022 3rd"
+     ]
+    }
+   ],
+   "text": "@Qball **sends**:\n 1.10\nDJ Chark \n2022 3rd\n\n@Ben **sends**:\nJared Goff \nSam Hubbard\nDavid Johnson",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/793669860293869618",
+   "images": []
+  },
+  {
+   "id": "774669841105420366",
+   "date": "2020-11-07T16:21:22.789000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "DT Daron Payne",
+      "2021 2nd"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Kenyan Drake"
+     ]
+    }
+   ],
+   "text": "@Bk **sends:**\nRB Kenyan Drake\n\n@Qball **sends:**\nDT Daron Payne\n2021 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/774669841105420366",
+   "images": []
+  },
+  {
+   "id": "758399544043372575",
+   "date": "2020-09-23T18:49:01.682000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "QB Ryan Tannehill"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "QB Dwayne Haskins",
+      "WR Marquez Valdes-Scantling",
+      "King 2021 4th"
+     ]
+    }
+   ],
+   "text": "@Bk **sends:**\nQB Dwayne Haskins\nWR Marquez Valdes-Scantling\nKing 2021 4th\n\n@Billiam **sends:**\nQB Ryan Tannehill",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/758399544043372575",
+   "images": []
+  },
+  {
+   "id": "758133317387681832",
+   "date": "2020-09-23T01:11:08.301000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton"
+   ],
+   "sides": null,
+   "text": "@Peyton **trades:**\nRB James Robinson \n\n@Deleted User **trades:**\nLB Ja’Whaun Bentley\n2021 Ryan 3rd\n2021 Ryan 6th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/758133317387681832",
+   "images": []
+  },
+  {
+   "id": "750172392680063017",
+   "date": "2020-09-01T01:57:15.944000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2022 4th",
+      "Austin Seibert"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Tyrod Taylor"
+     ]
+    }
+   ],
+   "text": "**BK Trades:** Tyrod Taylor\n**Ed Trades:** 2022 4th, Austin Seibert",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/750172392680063017",
+   "images": []
+  },
+  {
+   "id": "713585496663785536",
+   "date": "2020-05-23T02:54:00.182000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "Teddy Bridgewater",
+      "2022 3rd"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Diontae Johnson",
+      "Vonn Bell"
+     ]
+    }
+   ],
+   "text": "@King **sends:** \nDiontae Johnson, Vonn Bell\n\n@Bk **sends:**\nTeddy Bridgewater, 2022 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/713585496663785536",
+   "images": []
+  },
+  {
+   "id": "713573096203747433",
+   "date": "2020-05-23T02:04:43.682000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Ben"
+   ],
+   "sides": null,
+   "text": "@Deleted User **Sends:** \nDwayne Haskins, 2021 2nd\n\n@Bk **Sends:** \nKerryon Johnson, Taylor Rapp, Ben Roethlisberger, 2021 6th, 2021 6th(ryan's)",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/713573096203747433",
+   "images": []
+  },
+  {
+   "id": "712052054356394124",
+   "date": "2020-05-18T21:20:39.046000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Bk",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Teddy Bridgewater",
+      "2021 Dev 2nd"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "Mark Andrews",
+      "2021 BK 4th"
+     ]
+    }
+   ],
+   "text": "**@Bk Trades**\nMark Andrews\n2021 BK 4th\n\n**@Devaunte Trades**\nTeddy Bridgewater\n2021 Dev 2nd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/712052054356394124",
+   "images": []
+  },
+  {
+   "id": "712000259542351952",
+   "date": "2020-05-18T17:54:50.200000+00:00",
+   "author": "Kenny",
+   "teams": [
+    "Kenny",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "6.08"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "2021 5th"
+     ]
+    }
+   ],
+   "text": "@Kenny trades:\n2021 5th\n\n@Rapid trades:\n6.08",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/712000259542351952",
+   "images": []
+  },
+  {
+   "id": "711678529267564685",
+   "date": "2020-05-17T20:36:23.725000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Devaunte",
+    "Billiam"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2021 5th"
+     ]
+    },
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "Jonathan Allen"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades**\nJonathan Allen\n\n**@Billiam Trades**\n2021 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711678529267564685",
+   "images": []
+  },
+  {
+   "id": "711655725524320297",
+   "date": "2020-05-17T19:05:46.889000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "6.06",
+      "6.08",
+      "2021 5th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "5.03",
+      "2021 Ryan 6th"
+     ]
+    }
+   ],
+   "text": "@Rapid Trades:\n5.03 + 2021 Ryan 6th\n\n@Bk Trades:\n6.06, 6.08 + 2021 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711655725524320297",
+   "images": []
+  },
+  {
+   "id": "711628330176348170",
+   "date": "2020-05-17T17:16:55.329000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "WR Diontae Johnson"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "4.05",
+      "2021 5th (3rd if Johnson hits 1k yards)"
+     ]
+    }
+   ],
+   "text": "@King Trades:\n4.05\n2021 5th (3rd if Johnson hits 1k yards)\n\n@Rapid Trades:\nWR Diontae Johnson",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711628330176348170",
+   "images": []
+  },
+  {
+   "id": "711394659569631254",
+   "date": "2020-05-17T01:48:23.915000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Devaunte"
+   ],
+   "sides": null,
+   "text": "**@Deleted User Trades**\nNasir Adderley\n4.01\n2021 5th (becomes a 3rd if Chinn finishes top 20 or Nasir does NOT finish top 60)\n\n**@Devaunte Trades**\nChinn\n5.11\n6.11\n7.03",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711394659569631254",
+   "images": []
+  },
+  {
+   "id": "711314323972161706",
+   "date": "2020-05-16T20:29:10.416000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "Austin Ekeler",
+      "N'Keal Harry",
+      "2021 4th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Adam Theilen",
+      "James Conner",
+      "2021 3nd* (2nd if Harry hits 1k yards)"
+     ]
+    }
+   ],
+   "text": "@Rapid Trades:\nAdam Theilen, James Conner, 2021 3nd* (2nd if Harry hits 1k yards)\n\n@Qball Trades:\nAustin Ekeler + N'Keal Harry + 2021 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711314323972161706",
+   "images": []
+  },
+  {
+   "id": "711313485887176797",
+   "date": "2020-05-16T20:25:50.601000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Jacob"
+   ],
+   "sides": null,
+   "text": "@Jacob Trades:\nRB Derrius Guice\n\n@Deleted User Trades: \nRB Sony Michel\nDE Montez Sweat\n7.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711313485887176797",
+   "images": []
+  },
+  {
+   "id": "711280596743094358",
+   "date": "2020-05-16T18:15:09.218000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball"
+   ],
+   "sides": null,
+   "text": "@Deleted User trades:\nQB Phillip Rivers\nWR Hunter Renfrow\n2021 4th\n\n@Qball trades:\n4.01\nMaxx Crosby",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711280596743094358",
+   "images": []
+  },
+  {
+   "id": "711026435007184907",
+   "date": "2020-05-16T01:25:12.338000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.07",
+      "3.03"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2.01",
+      "5.08",
+      "7.01",
+      "7.09"
+     ]
+    }
+   ],
+   "text": "@Bk trades:\n2.01, 5.08, 7.01, 7.09\n\n@Ben trades:\n2.07, 3.03",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/711026435007184907",
+   "images": []
+  },
+  {
+   "id": "710994324602748988",
+   "date": "2020-05-15T23:17:36.621000+00:00",
+   "author": "Ben",
+   "teams": [
+    "Ben",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2.07"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "2.12",
+      "4.08",
+      "4.11"
+     ]
+    }
+   ],
+   "text": "Ben Trades:\n2.12\n4.08\n4.11\n\nToasty Trades:\n2.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/710994324602748988",
+   "images": []
+  },
+  {
+   "id": "710993319739523123",
+   "date": "2020-05-15T23:13:37.043000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Devaunte",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2021 1st",
+      "2021 2nd",
+      "2.09",
+      "3.12",
+      "5.09",
+      "6.12",
+      "Nick Vigil"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "1.08"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades**\n1.08\n\n**@Kenny Trades**\n2021 1st\n2021 2nd \n2.09\n3.12\n5.09\n6.12\nNick Vigil",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/710993319739523123",
+   "images": []
+  },
+  {
+   "id": "710702118994051195",
+   "date": "2020-05-15T03:56:29.375000+00:00",
+   "author": "Ben",
+   "teams": [
+    "Ben"
+   ],
+   "sides": null,
+   "text": "Ben Trades:\nRB Matt Breida\n5.05\n\nRyan Trades:\nTyler Higbee",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/710702118994051195",
+   "images": []
+  },
+  {
+   "id": "710702045342203975",
+   "date": "2020-05-15T03:56:11.815000+00:00",
+   "author": "Ben",
+   "teams": [
+    "Ben"
+   ],
+   "sides": null,
+   "text": "Ben Trades:\nWR Keenan Allen\n\nRyan Trades:\n1.12\n2.12\n3.01\nLB Bernardrick Mckinney",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/710702045342203975",
+   "images": []
+  },
+  {
+   "id": "710669413459820545",
+   "date": "2020-05-15T01:46:31.768000+00:00",
+   "author": "Ben",
+   "teams": [
+    "Ben",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "1.03",
+      "3.01",
+      "5.05"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.06",
+      "2.01"
+     ]
+    }
+   ],
+   "text": "Ben Trades:\n1.06\n2.01\n\nBK Trades:\n1.03\n3.01\n5.05",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/710669413459820545",
+   "images": []
+  },
+  {
+   "id": "710543677235134616",
+   "date": "2020-05-14T17:26:53.916000+00:00",
+   "author": "Kenny",
+   "teams": [
+    "Kenny",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "3.12",
+      "Earl Thomas"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "1.09",
+      "2.06",
+      "Justin Simmons",
+      "2021 3rd"
+     ]
+    }
+   ],
+   "text": "Kenny trades: \n1.09\n2.06\n Justin Simmons\n2021 3rd\n\nKing trades:\n1.05\n3.12\nEarl Thomas",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/710543677235134616",
+   "images": []
+  },
+  {
+   "id": "708166065342906495",
+   "date": "2020-05-08T03:59:07.067000+00:00",
+   "author": "Ben",
+   "teams": [
+    "Ben",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2021 1st",
+      "2021 4th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "WR Stefon Diggs",
+      "2021 3rd (becomes 2nd if Diggs records less than 700 yards)",
+      "4.01"
+     ]
+    }
+   ],
+   "text": "Ben Trades:\nWR Stefon Diggs\n2021 3rd (becomes 2nd if Diggs records less than 700 yards)\n4.01\n\nEd Trades:\n2021 1st\n2021 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/708166065342906495",
+   "images": []
+  },
+  {
+   "id": "708007707315142667",
+   "date": "2020-05-07T17:29:51.571000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Billiam",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Billiam",
+     "label": "receives",
+     "items": [
+      "Dalvin Cook",
+      "Alexander Mattison",
+      "Corey Davis",
+      "Kwon Alexander"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.02",
+      "1.03",
+      "3.03",
+      "Jordan Reed"
+     ]
+    }
+   ],
+   "text": "Billy Sends: 1.02, 1.03, 3.03, Jordan Reed\n\nBK Sends: Dalvin Cook, Alexander Mattison, Corey Davis, Kwon Alexander",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/708007707315142667",
+   "images": []
+  },
+  {
+   "id": "696822892243189810",
+   "date": "2020-04-06T20:45:23.854000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid"
+   ],
+   "sides": null,
+   "text": "@Rapid **Trades**\nRB Benny Snell\n\n@Deleted User **Trades**\n7.05\n2021 Ryan 6th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/696822892243189810",
+   "images": []
+  },
+  {
+   "id": "689561822419746874",
+   "date": "2020-03-17T19:52:29.904000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Pick 1.01",
+      "Pick 3.01"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Derrick Henry",
+      "LB Blake Martinez",
+      "S John Johnson III",
+      "2021 1st",
+      "Pick 4.12"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades**\nRB Derrick Henry\nLB Blake Martinez\nS John Johnson III\n2021 1st\nPick 4.12 \n\n@Qball **Trades**\nPick 1.01\nPick 3.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/689561822419746874",
+   "images": []
+  },
+  {
+   "id": "686658132025671761",
+   "date": "2020-03-09T19:34:16.166000+00:00",
+   "author": "Devaunte",
+   "teams": [
+    "Devaunte",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "TE OJ Howard",
+      "WR Terry McLaurin",
+      "Pick 2.10"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "WR Keenan Allen",
+      "WR Darius Slayton",
+      "Pick 4.11"
+     ]
+    }
+   ],
+   "text": "**@Devaunte Trades**\nWR Keenan Allen\nWR Darius Slayton\nPick 4.11\n\n**@Ben Trades**\nTE OJ Howard\nWR Terry McLaurin\nPick 2.10",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/686658132025671761",
+   "images": []
+  },
+  {
+   "id": "632397747831439370",
+   "date": "2019-10-12T02:02:52.465000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "LB Jordan Hicks",
+      "Rapid 2020 4th"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Calvin Ridley",
+      "Peyton 2020 3rd"
+     ]
+    }
+   ],
+   "text": "@Peyton **trades**\nWR Calvin Ridley\nPeyton 2020 3rd\n@Rapid **trades**\nLB Jordan Hicks\nRapid 2020 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/632397747831439370",
+   "images": []
+  },
+  {
+   "id": "621514806905798675",
+   "date": "2019-09-12T01:17:57.153000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton"
+   ],
+   "sides": null,
+   "text": "@Peyton **trades**\nS HaHa Clinton-Dix\n@deviousdevil **trades**\nDab 2021 fifth",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/621514806905798675",
+   "images": []
+  },
+  {
+   "id": "621455476454064128",
+   "date": "2019-09-11T21:22:11.671000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "WR Emmanuel Sanders",
+      "WR DJ Chark"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "TE Eric Ebron",
+      "WR Mecole Hardman",
+      "Ryan 2020 3rd"
+     ]
+    }
+   ],
+   "text": "@Qball **trades**\nTE Eric Ebron\nWR Mecole Hardman\nRyan 2020 3rd\n@King **trades**\nWR Emmanuel Sanders\nWR DJ Chark",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/621455476454064128",
+   "images": []
+  },
+  {
+   "id": "588551155097927692",
+   "date": "2019-06-13T02:12:10.127000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "2020 Rapid 7th"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "7.05",
+      "7.06"
+     ]
+    }
+   ],
+   "text": "@Devaunte **trades:**\n7.05\n7.06\n@Rapid **trades:**\n2020 Rapid 7th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/588551155097927692",
+   "images": []
+  },
+  {
+   "id": "588412036946591745",
+   "date": "2019-06-12T16:59:21.775000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Jacob"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "7.10"
+     ]
+    },
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "QB Ben Roethlisberger"
+     ]
+    }
+   ],
+   "text": "@Kenny **trades:**\nQB Ben Roethlisberger\n@Jacob **trades:**\n7.10",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/588412036946591745",
+   "images": []
+  },
+  {
+   "id": "588411805387194401-2",
+   "date": "2019-06-12T16:58:26.567000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King"
+   ],
+   "sides": null,
+   "text": "@Deleted User **trades:**\n7.03 \n@King trades:\nKing 2020 7th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/588411805387194401",
+   "images": []
+  },
+  {
+   "id": "588411805387194401-3",
+   "date": "2019-06-12T16:58:26.567000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@Deleted User **trades:**\n7.12 \n@Kenny **trades:**\nLL 2021 7th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/588411805387194401",
+   "images": []
+  },
+  {
+   "id": "588208090537787422",
+   "date": "2019-06-12T03:28:57.162000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "5.11"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2020 Ed 7th"
+     ]
+    }
+   ],
+   "text": "@Peyton **trades:**\n2020 Ed 7th\n@Bk **trades:**\n5.11",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/588208090537787422",
+   "images": []
+  },
+  {
+   "id": "586806294044737536",
+   "date": "2019-06-08T06:38:42.834000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "2.03"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "2.08",
+      "4.08"
+     ]
+    }
+   ],
+   "text": "@Peyton **trades:**\n2.08\n4.08\n@Qball **trades:**\n2.03",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/586806294044737536",
+   "images": []
+  },
+  {
+   "id": "586592464794812417",
+   "date": "2019-06-07T16:29:01.968000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte"
+   ],
+   "sides": null,
+   "text": "@ZTO333🇺🇸#6051 **trades:**\nWR Amari Cooper\nS Malcolm Jenkins\n\n@Devaunte **trades:**\nWR Nelson Agholor\nRB Derrick Henry\nWR Cooper Kupp",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/586592464794812417",
+   "images": []
+  },
+  {
+   "id": "586297402743324672",
+   "date": "2019-06-06T20:56:33.693000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "WR Keenan Allen",
+      "4.09"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "2.05",
+      "RB Tarik Cohen"
+     ]
+    }
+   ],
+   "text": "@Devaunte **sends:**\n2.05\nRB Tarik Cohen\n\n@King **sends:**\nWR Keenan Allen\n4.09",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/586297402743324672",
+   "images": []
+  },
+  {
+   "id": "585855127525523477",
+   "date": "2019-06-05T15:39:07.064000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "5.07",
+      "bk 2020 6th"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "DT Damon Harrison"
+     ]
+    }
+   ],
+   "text": "@Bk **trades:**\nDT Damon Harrison\n\n@Kenny **trades:**\n5.07\nbk 2020 6th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/585855127525523477",
+   "images": []
+  },
+  {
+   "id": "585854977084358656",
+   "date": "2019-06-05T15:38:31.196000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Devaunte"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "1.11"
+     ]
+    },
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "TE Trey Burton",
+      "1.12"
+     ]
+    }
+   ],
+   "text": "@Kenny **sends:**\nTE Trey Burton\n1.12\n\n@Devaunte **sends**\n1.11",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/585854977084358656",
+   "images": []
+  },
+  {
+   "id": "585433174998253568",
+   "date": "2019-06-04T11:42:25.742000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "1.02",
+      "1.12"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "WR Corey Davis"
+     ]
+    }
+   ],
+   "text": "@Kenny **sends:**\n1.05\nWR Corey Davis\n@Bk **sends:**\n1.02\n1.12",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/585433174998253568",
+   "images": []
+  },
+  {
+   "id": "550042065480843314",
+   "date": "2019-02-26T19:50:47.698000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "WR Dante Pettis"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Will Fuller IV",
+      "Toilet Bowl Pick (2.13/3.00)"
+     ]
+    }
+   ],
+   "text": "@Ben trades:\nWR Will Fuller IV\nToilet Bowl Pick (2.13/3.00)\n\n@Rapid trades:\nWR Dante Pettis",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/550042065480843314",
+   "images": []
+  },
+  {
+   "id": "550041798509199381",
+   "date": "2019-02-26T19:49:44.047000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@Kenny sends:\nRBTheo Riddick\nLL 6th rd \n2020 LL 3rd \n@Deleted User sends:\nRB Jay Ajayi",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/550041798509199381",
+   "images": []
+  },
+  {
+   "id": "550024652425265176",
+   "date": "2019-02-26T18:41:36.102000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.06"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "TE Eric Ebron",
+      "4.11"
+     ]
+    }
+   ],
+   "text": "@Bk sends: \nTE Eric Ebron\n4.11\n\n@Qball sends:\n2.06",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/550024652425265176",
+   "images": []
+  },
+  {
+   "id": "550013987975069697",
+   "date": "2019-02-26T17:59:13.499000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@Bk Sends: \nWR Brandin Cooks\n5.02\n~~Unban zto in HT~~\n\n@ZTO333 Sends: \n1.02",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/550013987975069697",
+   "images": []
+  },
+  {
+   "id": "517395236616404992",
+   "date": "2018-11-28T17:43:57.148000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "TE Trey Burton",
+      "2019 Peyton's 3rd (becomes Zack's 3rd if BK wins league championship)"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "TE Eric Ebron"
+     ]
+    }
+   ],
+   "text": "@Kenny sends: \nTE Eric Ebron\n@Bk sends: \nTE Trey Burton\n2019 Peyton's 3rd (becomes Zack's 3rd if BK wins league championship)",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/517395236616404992",
+   "images": []
+  },
+  {
+   "id": "514147223823581189",
+   "date": "2018-11-19T18:37:30.553000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben"
+   ],
+   "sides": null,
+   "text": "@Ben trades:\nS Shawn Williams \nBen 2020 7th\n@Deleted User trades:\nRyan 2020 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/514147223823581189",
+   "images": []
+  },
+  {
+   "id": "514097096127676418",
+   "date": "2018-11-19T15:18:19.179000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "DE Jabaal Sheard",
+      "Ed 2020 6th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "LB Jordan Evans",
+      "Rapid 2019 4th"
+     ]
+    }
+   ],
+   "text": "@Rapid trades:\nLB Jordan Evans\nRapid 2019 4th\n@Qball trades:\nDE Jabaal Sheard\nEd 2020 6th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/514097096127676418",
+   "images": []
+  },
+  {
+   "id": "513960531556696064",
+   "date": "2018-11-19T06:15:39.648000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "S Antoine Bethea",
+      "Ben 2020 6th"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "BK 2020 4th"
+     ]
+    }
+   ],
+   "text": "@Bk trades:\nBK 2020 4th\n@Ben trades:\nS Antoine Bethea\nBen 2020 6th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/513960531556696064",
+   "images": []
+  },
+  {
+   "id": "512752293683396609",
+   "date": "2018-11-15T22:14:33.291000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "DT Larry Oguniobi",
+      "2019 Ben 6th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "DT Damon Harrison"
+     ]
+    }
+   ],
+   "text": "@Qball trades:\nDT Damon Harrison\n@Bk trades: \nDT Larry Oguniobi\n2019 Ben 6th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/512752293683396609",
+   "images": []
+  },
+  {
+   "id": "512105416000405508",
+   "date": "2018-11-14T03:24:05.633000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton"
+   ],
+   "sides": null,
+   "text": "@Peyton trades:\nWR Tyrell Williams\n@SomeRandomPleb trades:\nWR Demaryius Thomas",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/512105416000405508",
+   "images": []
+  },
+  {
+   "id": "511992244035780618",
+   "date": "2018-11-13T19:54:23.334000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "RB Nick Chubb",
+      "BK 2020 2nd"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "LB Jamie Collins",
+      "Kenny 2019 1st"
+     ]
+    }
+   ],
+   "text": "@Ben trades:\nLB Jamie Collins\nKenny 2019 1st\n@Bk trades:\nRB Nick Chubb\nBK 2020 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/511992244035780618",
+   "images": []
+  },
+  {
+   "id": "511991183942090754",
+   "date": "2018-11-13T19:50:10.588000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@Deleted User trades:\nQB Aaron Rodgers\nWR Corey Davis\nRyan 2020 6th\n@Kenny trades:\nWR Golden Tate\nDE Mario Addison\nKenny 2019 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/511991183942090754",
+   "images": []
+  },
+  {
+   "id": "511990792282177536",
+   "date": "2018-11-13T19:48:37.209000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "King"
+   ],
+   "sides": null,
+   "text": "@Rapid trades:\nWR Amari Cooper\nS Budda Baker\nCB Desmond King\nRapid 2019 2nd\nRapid2020 1st\nRapid 2020 3rd\n@ZTO333 trades \nRB James Connor\nCB Janoris Jenkins",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/511990792282177536",
+   "images": []
+  },
+  {
+   "id": "508751905481031711",
+   "date": "2018-11-04T21:18:26.420000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben"
+   ],
+   "sides": null,
+   "text": "@Ben trades\n2020 7th \n@ZTO333 trades\nS Antoine Bethea",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/508751905481031711",
+   "images": []
+  },
+  {
+   "id": "502119942234308609",
+   "date": "2018-10-17T14:05:23.166000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "S Tryann Mathieu",
+      "Ben 5th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Austin Eckler",
+      "DE Trent Murphy"
+     ]
+    }
+   ],
+   "text": "@Rapid trades:\nRB Austin Eckler\nDE Trent Murphy\n@Qball trades:\nS Tryann Mathieu \nBen 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/502119942234308609",
+   "images": []
+  },
+  {
+   "id": "501033891159605257",
+   "date": "2018-10-14T14:09:48.412000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Jacob",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "LB Darron Lee",
+      "WR AJ Green",
+      "DE Carl Lawson",
+      "Rapid 2019 1st",
+      "Bk 2019 2nd"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "WR Adam Thielen",
+      "DE Chandler Jones"
+     ]
+    }
+   ],
+   "text": "@Jacob trades:\nWR Adam Thielen\nDE Chandler Jones\n@Rapid trades:\nLB Darron Lee\nWR AJ Green\nDE Carl Lawson\nRapid 2019 1st\nBk 2019 2nd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/501033891159605257",
+   "images": []
+  },
+  {
+   "id": "500939351757422592",
+   "date": "2018-10-14T07:54:08.462000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "LB Avery Williamson"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB Kenyan Drake",
+      "Peyton 2019 3rd"
+     ]
+    }
+   ],
+   "text": "@Peyton trades: \nRB Kenyan Drake\nPeyton 2019 3rd\n@Bk trades:\nLB Avery Williamson",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/500939351757422592",
+   "images": []
+  },
+  {
+   "id": "500799801034801152",
+   "date": "2018-10-13T22:39:36.977000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "Keenan Allen"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "Juju-Smith Schuster",
+      "Nyheim Hines",
+      "King 2019 5th"
+     ]
+    }
+   ],
+   "text": "@King Receives:\nKeenan Allen\n\n@Ben Receives:\nJuju-Smith Schuster\nNyheim Hines\nKing 2019 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/500799801034801152",
+   "images": []
+  },
+  {
+   "id": "500799517822681089",
+   "date": "2018-10-13T22:38:29.454000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Jacob"
+   ],
+   "sides": null,
+   "text": "@Jacob trade: Julio + Duke + 2019 6th\n@Deleted User trades Sammy Watkins + Phillip Lindsay + 2020 7th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/500799517822681089",
+   "images": []
+  },
+  {
+   "id": "500799177719152650",
+   "date": "2018-10-13T22:37:08.367000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Jacob"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "Emmanuel Ogbah"
+     ]
+    },
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "Mayowa",
+      "Pascal",
+      "2020 4th"
+     ]
+    }
+   ],
+   "text": "@Peyton gets: Emmanuel Ogbah\n@Jacob Gets: Mayowa + Pascal + 2020 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/500799177719152650",
+   "images": []
+  },
+  {
+   "id": "484945000401207296",
+   "date": "2018-08-31T04:38:17.938000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "2020 7th",
+      "Jeremy Hill"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Traded Gio Bernard"
+     ]
+    }
+   ],
+   "text": "@Peyton trades\nTraded Gio Bernard\n@Qball trades\n2020 7th\nJeremy Hill",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/484945000401207296",
+   "images": []
+  },
+  {
+   "id": "465967463159562240",
+   "date": "2018-07-09T19:48:20.474000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "a kiss"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "7.10"
+     ]
+    }
+   ],
+   "text": "@Qball trades\n7.10\n@King trades\na kiss",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/465967463159562240",
+   "images": []
+  },
+  {
+   "id": "463071463650361354",
+   "date": "2018-07-01T20:00:40.386000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Jacob",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "2019 7th (if 6.12 stays on team 1/2 of season)"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "6.12"
+     ]
+    }
+   ],
+   "text": "@Jacob trades\n6.12\n@Rapid trades\n2019 7th (if 6.12 stays on team 1/2 of season)",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/463071463650361354",
+   "images": []
+  },
+  {
+   "id": "462780858906968064",
+   "date": "2018-07-01T00:45:54.816000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton"
+   ],
+   "sides": null,
+   "text": "@Deleted User trades\n6.02\n@Peyton \n7th (Null if John Ross not #1 WR)",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/462780858906968064",
+   "images": []
+  },
+  {
+   "id": "461306365441343488",
+   "date": "2018-06-26T23:06:48.179000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Peyton"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "3.11"
+     ]
+    },
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "2019 6th",
+      "4.06"
+     ]
+    }
+   ],
+   "text": "@Rapid Trades:\n2019 6th\n4.06\n@Peyton Trades:\n3.11",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/461306365441343488",
+   "images": []
+  },
+  {
+   "id": "461277255667154944",
+   "date": "2018-06-26T21:11:07.868000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": null,
+   "text": "BK trades: 3.08, Ed's 2019 7th (with condition that if it becomes a 5th, BK gets it back and it's replaced with a 2020 7th)\n\nZTO trades: 2019 3rd, 2019 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/461277255667154944",
+   "images": []
+  },
+  {
+   "id": "460983471238807553",
+   "date": "2018-06-26T01:43:44.202000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": null,
+   "text": "@Bk sends:\n2.06\nEd's 2019 6th\n\n@Deleted User sends: \n2.05",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/460983471238807553",
+   "images": []
+  },
+  {
+   "id": "460981850584645633",
+   "date": "2018-06-26T01:37:17.808000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@Kenny Trades\nMicah Hyde\n3.09\n2019 3rd\n@Deleted User Trades\n2.04",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/460981850584645633",
+   "images": []
+  },
+  {
+   "id": "460975007980322818",
+   "date": "2018-06-26T01:10:06.404000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2.01"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Mariota",
+      "4.12",
+      "2019 2nd"
+     ]
+    }
+   ],
+   "text": "@Ben Trades:\nMariota\n4.12\n2019 2nd\n@Qball Trades:\n2.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/460975007980322818",
+   "images": []
+  },
+  {
+   "id": "460955924526268426",
+   "date": "2018-06-25T23:54:16.554000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@SomeRandomPleb SENDS:\n1.08\n2019 3rd\n\n@Bk SENDS:\n2.09\nking's 2019 1st",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/460955924526268426",
+   "images": []
+  },
+  {
+   "id": "460954002868142080",
+   "date": "2018-06-25T23:46:38.395000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "6.05",
+      "2019 3rd",
+      "2019 6th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "2.02",
+      "3.06",
+      "2019 1st"
+     ]
+    }
+   ],
+   "text": "@King **Trades**\n2.02\n3.06\n2019 1st\n\n@Bk **Trades**\n1.05\n6.05\n2019 3rd\n2019 6th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/460954002868142080",
+   "images": []
+  },
+  {
+   "id": "460953720675500032",
+   "date": "2018-06-25T23:45:31.115000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben"
+   ],
+   "sides": null,
+   "text": "@Ben **Trades:**\n Reshad Jones\ncondition I don’t take Ryan’s guy\n@Deleted User **Trades:**\n2.07\n4.12",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/460953720675500032",
+   "images": []
+  },
+  {
+   "id": "460953460511080449",
+   "date": "2018-06-25T23:44:29.087000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "6.05"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "RB Aaron Jones"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nRB Aaron Jones \n\n@King **Trades:**\n6.05",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/460953460511080449",
+   "images": []
+  },
+  {
+   "id": "435941144795545611",
+   "date": "2018-04-17T23:14:28.314000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@Deleted User **Trades**\n2.06\n2.08\nQB Andrew Luck\n@Bk **Trades**\nQB Cam Newton\nWR Paul Richardson",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/435941144795545611",
+   "images": []
+  },
+  {
+   "id": "432692236602441737",
+   "date": "2018-04-09T00:04:28.239000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "RB Jeremey Hill",
+      "BK 2019 7th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Ed 2019 6th"
+     ]
+    }
+   ],
+   "text": "@Qball **trades**\nEd 2019 6th\n@Bk **trades**\nRB Jeremey Hill\nBK 2019 7th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/432692236602441737",
+   "images": []
+  },
+  {
+   "id": "426147081951117324",
+   "date": "2018-03-21T22:36:21.767000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "TE Austin Hooper",
+      "7.10",
+      "7.11"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "RB Giovani Bernard",
+      "2019 BK 7th (5th if Hooper is a top 5 TE)"
+     ]
+    }
+   ],
+   "text": "@Qball **gets:**\nTE Austin Hooper\n7.10\n7.11\n@Bk **gets:**\nRB Giovani Bernard\n2019 BK 7th (5th if Hooper is a top 5 TE)",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/426147081951117324",
+   "images": []
+  },
+  {
+   "id": "425810526237491221",
+   "date": "2018-03-21T00:19:00.632000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "6.08",
+      "2019 Ed 5th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "2.01",
+      "3.08",
+      "RB Alex Collins"
+     ]
+    }
+   ],
+   "text": "@Ben **trades:**\n2.01\n3.08\nRB Alex Collins\n@Qball **trades:**\n1.05\n6.08\n2019 Ed 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425810526237491221",
+   "images": []
+  },
+  {
+   "id": "425511442695847937",
+   "date": "2018-03-20T04:30:33.559000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "RB Jerick McKinnon"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Paul Richardson",
+      "2.09",
+      "5.02"
+     ]
+    }
+   ],
+   "text": "@Ben **trades**\nWR Paul Richardson\n2.09\n5.02\n@Bk **trades**\nRB Jerick McKinnon",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425511442695847937",
+   "images": []
+  },
+  {
+   "id": "425508534785015838",
+   "date": "2018-03-20T04:19:00.259000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "RB EZEKIEL ELLIOTT",
+      "LB MYLES JACK",
+      "3.03",
+      "BK 2019 1ST",
+      "WR CHRIS GODWIN",
+      "THE RIGHT TO SWAP 1STS WITH BK IN 2020"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.01",
+      "LB TELVIN SMITH"
+     ]
+    }
+   ],
+   "text": "@Devaunte **trades:**\n1.01\nLB TELVIN SMITH\n\n@Bk **trades** \nRB EZEKIEL ELLIOTT\nLB MYLES JACK\n3.03\nBK 2019 1ST\nWR CHRIS GODWIN\nTHE RIGHT TO SWAP 1STS WITH BK IN 2020",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425508534785015838",
+   "images": []
+  },
+  {
+   "id": "425507711862702100",
+   "date": "2018-03-20T04:15:44.059000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Rapid"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.06",
+      "LB Kwon Alexander",
+      "LB Deion Jones",
+      "WR Corey Davis"
+     ]
+    },
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "1.01",
+      "LB Alec Ogletree",
+      "2019 2nd",
+      "WR Corey Coleman"
+     ]
+    }
+   ],
+   "text": "@Bk **trades**\n1.01\nLB Alec Ogletree\n2019 2nd\nWR Corey Coleman\n@Rapid **trades**\n1.06\nLB Kwon Alexander\nLB Deion Jones\nWR Corey Davis",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425507711862702100",
+   "images": []
+  },
+  {
+   "id": "425507360618840064",
+   "date": "2018-03-20T04:14:20.316000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "LB Blake Martinez",
+      "DE Solomon Thomas"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "RB Carlos Hyde",
+      "LB Preston Brown",
+      "5.05"
+     ]
+    }
+   ],
+   "text": "@King **trades**\nRB Carlos Hyde\nLB Preston Brown\n5.05\n@Kenny **trades**\nLB Blake Martinez\nDE Solomon Thomas",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425507360618840064",
+   "images": []
+  },
+  {
+   "id": "425506985073704971",
+   "date": "2018-03-20T04:12:50.779000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "2.02",
+      "3.04",
+      "Qball 2019 3rd",
+      "LB Preston Brown",
+      "(if Brown is top 10",
+      "Qball swaps their 2019 7th to King for their 2019 6th)"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "1.05",
+      "S Eddie Jackson",
+      "RB Theo Riddick"
+     ]
+    }
+   ],
+   "text": "@King **trades**\n1.05\nS Eddie Jackson\nRB Theo Riddick\n@Qball **trades** \n2.02\n3.04\nQball 2019 3rd\nLB Preston Brown\n(if Brown is top 10, Qball swaps their 2019 7th to King for their 2019 6th)",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425506985073704971",
+   "images": []
+  },
+  {
+   "id": "425506341176606720",
+   "date": "2018-03-20T04:10:17.262000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.08"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "CB TJ Carrie",
+      "2.02",
+      "4.09",
+      "7.03 (and a 2019 5th IF Carrie is not a top 24 CB)"
+     ]
+    }
+   ],
+   "text": "@Bk **trades:**\nCB TJ Carrie\n2.02\n4.09\n7.03 (and a 2019 5th IF Carrie is not a top 24 CB)\n@Qball **trades:**\n1.08",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425506341176606720",
+   "images": []
+  },
+  {
+   "id": "425505920680722434",
+   "date": "2018-03-20T04:08:37.008000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@Bk **trades:**\nS Tony Jefferson\n1.08\n2.03\n2019 3rd\n@SomeRandomPleb **trades:**\n1.03\n4.04",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/425505920680722434",
+   "images": []
+  },
+  {
+   "id": "417014290541838347",
+   "date": "2018-02-24T17:45:54.616000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@Bk **trades**\nTE Eric Ebron\n\n@Kenny @Kenny **trades** \n4.09",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/417014290541838347",
+   "images": []
+  },
+  {
+   "id": "405406070413197324",
+   "date": "2018-01-23T16:58:59.267000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "S Vonn Bell"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "DT Jaball Sheard",
+      "S Byron Jones",
+      "peyton 3rd"
+     ]
+    }
+   ],
+   "text": "@King **trades**\nDT Jaball Sheard\nS Byron Jones\npeyton 3rd\n@Qball **trades**\nS Vonn Bell",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/405406070413197324",
+   "images": []
+  },
+  {
+   "id": "405391812610621450",
+   "date": "2018-01-23T16:02:19.942000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "1.08",
+      "QB Matt Stafford",
+      "DT Anthony Hitchens"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "LB Bobby Wagner",
+      "QB Alex Smith",
+      "4.02"
+     ]
+    }
+   ],
+   "text": "@Qball **trades**\nLB Bobby Wagner\nQB Alex Smith\n4.02\n@King **trades**\n1.08\nQB Matt Stafford\nDT Anthony Hitchens",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/405391812610621450",
+   "images": []
+  },
+  {
+   "id": "402198914792554496",
+   "date": "2018-01-14T20:34:53.781000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Tevin Coleman",
+      "Unchanted 2019 4th IF Josh Gordon finishes top 10"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "Josh Gordon",
+      "6.03"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades**\nJosh Gordon\n6.03\n@Ben **Trades**\nTevin Coleman \nUnchanted 2019 4th IF Josh Gordon finishes top 10",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/402198914792554496",
+   "images": []
+  },
+  {
+   "id": "402198383277637656",
+   "date": "2018-01-14T20:32:47.058000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "Bobby Wagner",
+      "4.01"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "Davante Adams",
+      "5.07"
+     ]
+    }
+   ],
+   "text": "@Qball **Trades**\nDavante Adams \n5.07\n@Ben **Trades**\nBobby Wagner \n4.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/402198383277637656",
+   "images": []
+  },
+  {
+   "id": "402198086094553098",
+   "date": "2018-01-14T20:31:36.204000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "S Karl Joseph",
+      "4.02",
+      "5.07"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "DE Deforest Buckner",
+      "Ed’s 6th"
+     ]
+    }
+   ],
+   "text": "@Qball **Trades**\nDE Deforest Buckner\nEd’s 6th\n@Ben **Trades**\nS Karl Joseph\n4.02\n5.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/402198086094553098",
+   "images": []
+  },
+  {
+   "id": "401457684613693460",
+   "date": "2018-01-12T19:29:30.735000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Jacob",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "WR Adam Thielen",
+      "5.06"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "LB Lavonte David",
+      "7.10"
+     ]
+    }
+   ],
+   "text": "@Jacob **Trades**\nLB Lavonte David\n7.10\n@Bk **Trades**\nWR Adam Thielen\n5.06",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/401457684613693460",
+   "images": []
+  },
+  {
+   "id": "401455058060967936",
+   "date": "2018-01-12T19:19:04.516000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King"
+   ],
+   "sides": null,
+   "text": "@King **Trades**\nQB Patrick Mahomes\nWR John Ross\nToilet Bowl pick (3.01) \n@ArjuTheParju **Trades**\n DE Frank Clark\nQB Deshone Kizer\nUnchanted’s 3rd (3.03)",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/401455058060967936",
+   "images": []
+  },
+  {
+   "id": "399732927467880461",
+   "date": "2018-01-08T01:15:56.587000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "WR Kelvin Benjamin",
+      "TE Greg Olsen"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "RB Carlos Hyde",
+      "King 5th"
+     ]
+    }
+   ],
+   "text": "@Qball **Trades:**\nRB Carlos Hyde\nKing 5th\n@King **Trades:**\nWR Kelvin Benjamin\nTE Greg Olsen",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/399732927467880461",
+   "images": []
+  },
+  {
+   "id": "399460784549396481",
+   "date": "2018-01-07T07:14:32.659000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte",
+    "Ben"
+   ],
+   "sides": [
+    {
+     "team": "Devaunte",
+     "label": "receives",
+     "items": [
+      "1.02",
+      "2019 BK 3rd",
+      "2019 Unchanted 7th"
+     ]
+    },
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "2.01",
+      "4.01",
+      "LB Christian Kirksey",
+      "2019 Dev 1st"
+     ]
+    }
+   ],
+   "text": "@Devaunte **Trades**\n2.01\n4.01\nLB Christian Kirksey\n2019 Dev 1st\n@Ben **Trades**\n1.02\n2019 BK 3rd\n2019 Unchanted 7th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/399460784549396481",
+   "images": []
+  },
+  {
+   "id": "399459755237572609",
+   "date": "2018-01-07T07:10:27.252000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "RB Lamar Miller",
+      "2.09"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "WR Alshon Jeffrey",
+      "7.02"
+     ]
+    }
+   ],
+   "text": "@Ben **Trades**\nWR Alshon Jeffrey\n7.02\n@Kenny **Trades**\nRB Lamar Miller \n2.09",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/399459755237572609",
+   "images": []
+  },
+  {
+   "id": "399459544092377099",
+   "date": "2018-01-07T07:09:36.911000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@Bk **Trades:**\nRB Le'Veon Bell\nDE Everson Griffen\n@SomeRandomPleb **Trades**\nMichael Thomas\n2.03",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/399459544092377099",
+   "images": []
+  },
+  {
+   "id": "389615099838726156",
+   "date": "2017-12-11T03:11:18.500000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@Peyton **Trades**\nLB Wesley Woodyard \n@SomeRandomPleb **Trades**\n 2018 BK 3rd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/389615099838726156",
+   "images": []
+  },
+  {
+   "id": "386570463398199297",
+   "date": "2017-12-02T17:33:00.606000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "S Reshad Jones",
+      "WR Kenny Stills",
+      "King 2019 2nd"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "WR Jarvis Landry"
+     ]
+    }
+   ],
+   "text": "@Ben **Trades**\nWR Jarvis Landry\n@King **Trades:**\nS Reshad Jones\nWR Kenny Stills\nKing 2019 2nd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/386570463398199297",
+   "images": []
+  },
+  {
+   "id": "386570082962374659",
+   "date": "2017-12-02T17:31:29.903000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Ben",
+     "label": "receives",
+     "items": [
+      "WR Stefon Diggs",
+      "LB Jamie Collins",
+      "BK 2019 3rd"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "WR Adam Thielen"
+     ]
+    }
+   ],
+   "text": "@Ben **Trades:**\nWR Adam Thielen\n@Bk **Trades**\nWR Stefon Diggs\nLB Jamie Collins \nBK 2019 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/386570082962374659",
+   "images": []
+  },
+  {
+   "id": "377797635727294464",
+   "date": "2017-11-08T12:32:55.498000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "DT Geno Atkins"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "Rapid 2018 5th"
+     ]
+    }
+   ],
+   "text": "@Rapid **Trades:**\nRapid 2018 5th\n@Bk **Trades:**\nDT Geno Atkins",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/377797635727294464",
+   "images": []
+  },
+  {
+   "id": "377604240605970443",
+   "date": "2017-11-07T23:44:26.508000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Ben"
+   ],
+   "sides": null,
+   "text": "@Ben **Trades**\nDE Calais Campbell\n@SomeRandomPleb **Trades**\nRB Isaiah Crowell\nPrince 2019 2nd",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/377604240605970443",
+   "images": []
+  },
+  {
+   "id": "377598392853069825",
+   "date": "2017-11-07T23:21:12.295000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "DE Jason Pierre-Paul"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "WR JuJu Smith-Schuster",
+      "Peyton 2018 conditional 3rd (turns into 2nd if Pierre-Paul averages over twelve PPG)"
+     ]
+    }
+   ],
+   "text": "@Peyton **Trades**\nWR JuJu Smith-Schuster\nPeyton 2018 conditional 3rd (turns into 2nd if Pierre-Paul averages over twelve PPG)\n@King **Trades**\nDE Jason Pierre-Paul",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/377598392853069825",
+   "images": []
+  },
+  {
+   "id": "377597620622983178",
+   "date": "2017-11-07T23:18:08.181000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@NotAVegetarian#2353 **Trades**:\nEverson Griffen DE MIN\n@Bk **Trades:**\nZto's 5th\nTakk McKinley ATL DE\nHaason Reddick LB ARI",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/377597620622983178",
+   "images": []
+  },
+  {
+   "id": "372208868698357760",
+   "date": "2017-10-24T02:25:09.604000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball"
+   ],
+   "sides": null,
+   "text": "@Qball **Trades:**\nQB Jameis Winston\n@ArjuTheParju **Trades:**\nLB Kendell Beckwith\nRB Gio Bernard\nArju 2018 4th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/372208868698357760",
+   "images": []
+  },
+  {
+   "id": "372206585990217759",
+   "date": "2017-10-24T02:16:05.364000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball",
+    "King"
+   ],
+   "sides": [
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "QB Alex Smith",
+      "LB Shaq Griffin",
+      "King 2018 4th"
+     ]
+    },
+    {
+     "team": "King",
+     "label": "receives",
+     "items": [
+      "Qball 2018 1st",
+      "LB Nick Perry"
+     ]
+    }
+   ],
+   "text": "@Qball **Trades:**\nQball 2018 1st\nLB Nick Perry\n@King **Trades:**\nQB Alex Smith\nLB Shaq Griffin\nKing 2018 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/372206585990217759",
+   "images": []
+  },
+  {
+   "id": "370757267294912512",
+   "date": "2017-10-20T02:17:00.860000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "P Brad Wing",
+      "2018 Ed 5th"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "P Rigoberto Sanchez",
+      "2018 Peyton 6th"
+     ]
+    }
+   ],
+   "text": "@Peyton **Trades:**\nP Rigoberto Sanchez\n2018 Peyton 6th\n@Qball **Trades:**\nP Brad Wing\n2018 Ed 5th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/370757267294912512",
+   "images": []
+  },
+  {
+   "id": "370042812596486144",
+   "date": "2017-10-18T02:58:01.586000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball"
+   ],
+   "sides": null,
+   "text": "@SomeRandomPleb **receives:**\nQball 2018 4th\n@ArjuTheParju **receives:**\nS Jabrill Peppers",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/370042812596486144",
+   "images": []
+  },
+  {
+   "id": "368448340704362533",
+   "date": "2017-10-13T17:22:09.863000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@Bk get:\nDE Cameron Jordan\nPrince 2018 3rd\n@SomeRandomPleb gets:\nCB Terrance Mitchell\nBk 2018 1st",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/368448340704362533",
+   "images": []
+  },
+  {
+   "id": "367498900392771584",
+   "date": "2017-10-11T02:29:25.653000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton"
+   ],
+   "sides": null,
+   "text": "@Peyton **receives:**\nDT Michael Brockers \n2018 Arju 6th \n@ArjuTheParju **receives:**\n 2018 Peyton 4th\nAlso drops the condition on Sims, meaning the draft pick is just a 5th round pick",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/367498900392771584",
+   "images": []
+  },
+  {
+   "id": "362810366960599052",
+   "date": "2017-09-28T03:58:52.174000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Jacob"
+   ],
+   "sides": null,
+   "text": "@ZTO333 **Trades:** LB Bobby Wagner\n@Bk **Trades:**\nRB Mike Gillislee\nLB Mark Barron\nJacob 2018 4th rounder",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/362810366960599052",
+   "images": []
+  },
+  {
+   "id": "359551533714636801",
+   "date": "2017-09-19T04:09:25.782000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@Kenny **Trades:**\nS Micah Hyde + 5th \n@ArjuTheParju **Trades:**\nS Tyvon Branch\nArju 2018 7th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/359551533714636801",
+   "images": []
+  },
+  {
+   "id": "359435517558915084",
+   "date": "2017-09-18T20:28:25.375000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@ArjuTheParju **Trades:** \nS Kenny Vaccaro\n@Seth **Trades: **\nCB Eli Apple\nVeg 2018 6th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/359435517558915084",
+   "images": []
+  },
+  {
+   "id": "357487089329373184",
+   "date": "2017-09-13T11:26:03.885000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk"
+   ],
+   "sides": null,
+   "text": "@Bk **Trades:**\n2018 2nd \nRB Kerwynn Williams \n@SomeRandomPleb **Trades:**\n2018 7th\nStefon Diggs",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/357487089329373184",
+   "images": []
+  },
+  {
+   "id": "348656181570699264",
+   "date": "2017-08-20T02:35:11.405000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte"
+   ],
+   "sides": null,
+   "text": "@ZTO333 **Trades**\n2018 7th\n@Devaunte **Trades:**\n7.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348656181570699264",
+   "images": []
+  },
+  {
+   "id": "348592313796263936",
+   "date": "2017-08-19T22:21:24.141000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "RB Rex Burkhead"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "6.07"
+     ]
+    }
+   ],
+   "text": "@Kenny ** Trades:**\n6.07\n@Bk **Trades:**\nRB Rex Burkhead",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348592313796263936",
+   "images": []
+  },
+  {
+   "id": "348576589170343946",
+   "date": "2017-08-19T21:18:55.098000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "7.01",
+      "2018 6th"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "6.01"
+     ]
+    }
+   ],
+   "text": "@Peyton **Trades:**\n 6.01\n@Bk **Trades:**\n 7.01\n2018 6th",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348576589170343946",
+   "images": []
+  },
+  {
+   "id": "348539104188694530",
+   "date": "2017-08-19T18:49:57.982000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Jacob",
+    "Kenny"
+   ],
+   "sides": [
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "5.05"
+     ]
+    },
+    {
+     "team": "Kenny",
+     "label": "receives",
+     "items": [
+      "6.02",
+      "6.04"
+     ]
+    }
+   ],
+   "text": "@Jacob **Trades:**\n6.02\n6.04\n@Kenny **Trades:**\n5.05",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348539104188694530",
+   "images": []
+  },
+  {
+   "id": "348518658563112970",
+   "date": "2017-08-19T17:28:43.365000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Qball"
+   ],
+   "sides": null,
+   "text": "@ArjuTheParju **Trades:**\n6.11\n@Qball **Trades:**\n7.04\n7.11",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348518658563112970",
+   "images": []
+  },
+  {
+   "id": "348312599110221824",
+   "date": "2017-08-19T03:49:54.963000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Devaunte"
+   ],
+   "sides": null,
+   "text": "@Devaunte **Trades:**\n4.04\n@ZTO333 **Trades:**\n2018 4th\n7.07",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348312599110221824",
+   "images": []
+  },
+  {
+   "id": "348271592570224642",
+   "date": "2017-08-19T01:06:58.242000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid"
+   ],
+   "sides": null,
+   "text": "@Rapid **Trades:**\n4.06\n6.11\n@ArjuTheParju **Trades**\n4.03",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348271592570224642",
+   "images": []
+  },
+  {
+   "id": "348269117108912128",
+   "date": "2017-08-19T00:57:08.046000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid",
+    "Qball"
+   ],
+   "sides": [
+    {
+     "team": "Rapid",
+     "label": "receives",
+     "items": [
+      "5.09"
+     ]
+    },
+    {
+     "team": "Qball",
+     "label": "receives",
+     "items": [
+      "5.11",
+      "7.11"
+     ]
+    }
+   ],
+   "text": "@Rapid **Trades:**\n5.11\n7.11\n@Qball **Trades:**\n5.09",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/348269117108912128",
+   "images": []
+  },
+  {
+   "id": "347930665553100821",
+   "date": "2017-08-18T02:32:14.907000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Peyton"
+   ],
+   "sides": null,
+   "text": "@Peyton **Trades:**\n 2.10\n3.09\n@SomeRandomPleb **Trades:**\n2.02\n6.12",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/347930665553100821",
+   "images": []
+  },
+  {
+   "id": "347925367916462083",
+   "date": "2017-08-18T02:11:11.852000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Rapid"
+   ],
+   "sides": null,
+   "text": "@Rapid **Trades:**\n1.11\n3.11\n2018 2nd\n@ArjuTheParju **Trades:**\n1.10\n4.06\n2018 3rd",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/347925367916462083",
+   "images": []
+  },
+  {
+   "id": "347921056142589952",
+   "date": "2017-08-18T01:54:03.845000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Kenny"
+   ],
+   "sides": null,
+   "text": "@ArjuTheParju **Trades: **\n2.03 + 5.05\n@Kenny / @Kenny **Trades: **\n2.01",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/347921056142589952",
+   "images": []
+  },
+  {
+   "id": "347919482540523521",
+   "date": "2017-08-18T01:47:48.669000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "Bk",
+    "Jacob"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "1.08",
+      "2018 4th"
+     ]
+    },
+    {
+     "team": "Jacob",
+     "label": "receives",
+     "items": [
+      "1.07"
+     ]
+    }
+   ],
+   "text": "** @Bk Trades: **\n1.07 **\n@Jacob Trades:** \n1.08\n2018 4th",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/347919482540523521",
+   "images": []
+  },
+  {
+   "id": "347116180965949440",
+   "date": "2017-08-15T20:35:46.649000+00:00",
+   "author": "Rapid",
+   "teams": [
+    "King"
+   ],
+   "sides": null,
+   "text": "@ZTO333 🇺🇸#6051 **Trades:**\nTE GregOlsen\n** @King Trades:**\n4.11\n4.12\n2.07",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/347116180965949440",
+   "images": []
+  }
+ ]
+}
