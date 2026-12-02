@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UDFFL — Ultimate Discord Fantasy Football League</title>
+<style>
+:root{--bg:#0b1220;--panel:#121b2e;--panel2:#18233a;--line:#24314d;--text:#e7ecf5;--muted:#8d9ab3;--accent:#f5b301;--win:#3ccf7a;--loss:#ef5b5b;--link:#7fb3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 16px 10px;background:linear-gradient(180deg,#16213a,#0b1220);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+header h1 span{color:var(--accent)}
+#status{color:var(--muted);font-size:12px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#status button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px}
+nav{position:sticky;top:0;z-index:5;background:#0d1526;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;color:var(--muted);padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--text);border-bottom-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h2{font-size:16px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+h2:first-child{margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:0;cursor:pointer;user-select:none}
+th.ns{cursor:default}
+td.l,th.l{text-align:left}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#1a2742}
+.pos{color:var(--win)}.neg{color:var(--loss)}.mut{color:var(--muted)}
+.tm{display:inline-flex;align-items:center;gap:8px}
+.logo{width:24px;height:24px;border-radius:50%;object-fit:cover;background:var(--panel2);flex:0 0 24px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted)}
+.logo.lg{width:44px;height:44px;flex-basis:44px;font-size:14px}
+.mu{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.mu .sc{font-weight:700;font-size:16px}
+.mu .w{color:var(--win)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+select,input{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:14px}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:11px;color:var(--muted)}
+.champ{color:var(--accent);font-weight:700}
+.msg{padding:30px;text-align:center;color:var(--muted)}
+.err{color:var(--loss)}
+.note{color:var(--muted);font-size:12px;margin:-6px 0 14px}
+.h2h td{text-align:center;font-size:12px}
+.h2h td.l{text-align:left}
+.trade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trade ul{margin:4px 0 0;padding-left:18px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40px}
+a{color:var(--link)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ultimate Discord <span>Fantasy Football</span> League</h1>
+  <div id="status">Loading league data…</div>
+</header>
+<nav id="nav"></nav>
+<main id="view"><div class="msg">Loading…</div></main>
+<footer>Live data from ESPN league <span id="lid"></span> · 2015–2018 history and rookie drafts from the league sheets</footer>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  leagueId: 161299,
+  espnFrom: 2019,              // first season readable from ESPN's API
+  historySheet: '1VUg5wRn9pWS5aXEMHifTTlrr6ro4csibEN7HWKzBBmA',  // UDFFL History Sheet (2015-2018 archive + rookie drafts through 2023)
+  trackerSheet: '1FGpZj6rPAtLf8AGEFgA998XrbU-3rJVWC10cPBaDxoA',  // Draft Pick Tracker (future picks + "YYYY Draft Order" tabs)
+  sheetDraftsThrough: 2023,    // RAW Drafts tab covers up to this year; later years read "YYYY Draft Order" tabs
+  refreshSeconds: 60
+};
+
+/* ESPN owner ID (first 8 chars) -> league nickname. Add new owners here. */
+const OWNERS = {
+  '35BD79EE':'Rapid','6D0AD6B9':'Bk','3219FE62':'Bk','07F0A5DD':'Jacob','367E3547':'Vivek',
+  '33601E18':'Billiam','4E245774':'Qball','0543B680':'Kenny','9DFA3510':'Kenny','338DF902':'Toasty',
+  '01818475':'Ben','6529F264':'Devaunte','D1A7C4CD':'King','BBDB5120':'Peyton','BF4CA430':'Ryan',
+  '8422E27F':'Ryan','244FBA79':'KDot'
+};
+/* Mid-season ownership changes ESPN doesn't record: season -> teamId -> weeks <= upTo belong to nick */
+const OWNER_OVERRIDES = { 2021: { 3:{upTo:4,nick:'Jacob'}, 12:{upTo:1,nick:'Afam'} } };
+
+/* Franchise list from the Teams tab */
+const TEAMS = [
+  ['Team Canada','Bk','2015-Present','',1],['Rapid Eagles','Rapid','2015-Present','',1],
+  ['Qball Squad','Qball','2016-Present','Carolina Crushers',1],['Peyton Empire','Peyton','2016-Present','Marshmello Floozeys',1],
+  ['Washington Cherry Pickens','King','2017-Present','Asian Persuasion',1],['D4K Dynasty','Devaunte','2017-Present','C Dat',1],
+  ['Lights, Camera, Ashton!','Ben','2017-Present','Arizona Gamecocks',1],['Double L Squad','Kenny','2017-Present','Jamacian Super Hipos',1],
+  ['Mac Jones League Winner','Toasty','2019-Present','New Zealand Plebians',1],['Take Me To The London','Billiam','2019-Present','Philadelphia Pudus',1],
+  ['Addison Anonymous','KDot','2021-Present','Made in the Trenches',1],['Team Takitaki','Vivek','2021-Present','Shiny Bald Head',1],
+  ['Shiny Bald Head','Jacob','2015-2021','',0],['Made in the Trenches','Afam','2021-2021','Made in Findia',0],
+  ['Made in Findia','Ryan','2018-2021','Made in India',0],['Philadelphia Pudus','ZTO','2015-2018','',0],
+  ['New Zealand Plebians','Prince','2017-2018','Team Woobier',0],['Made in India','Arju','2015-2017','',0],
+  ['Jamacian Super Hipos','Hippo','2015-2016','',0],['Arizona Gamecocks','DMachine','2015-2016','',0],
+  ['C Dat','CDat','2016-2016',"Blue's Bluenessness",0],['Asian Persuasion','Jmei','2016-2016',"Falcoholic's Falcons",0],
+  ['Team Woobier','Woobier','2016-2016','Team SnEaKy',0],["Blue's Bluenessness",'Blue','2015-2015','',0],
+  ["Falcoholic's Falcons",'Falcaholic','2015-2015','',0],['Marshmello Floozeys','Ryan','2015-2015','',0],
+  ['Carolina Crushers','MN','2015-2015','',0],['Team SnEaKy','Sneaky','2015-2015','',0]
+].map(([name,nick,years,former,current])=>({name,nick,years,former,current:!!current}));
+
+/* 2015-2018 playoff games (RAW Playoff Data). r: 1=Round 1, 2=Round 2, 3=Championship */
+const ARCHIVE_PLAYOFFS = [
+  [2015,1,'Hippo',184.5,'Arju',142.5],[2015,1,'ZTO',201.8,'Ryan',175.8],[2015,2,'ZTO',214.5,'Rapid',204.4],[2015,2,'Hippo',269.9,'Bk',226.4],[2015,3,'ZTO',205.3,'Hippo',200.7],
+  [2016,1,'Rapid',214.8,'Arju',190.5],[2016,1,'Qball',183.8,'Jacob',150.5],[2016,2,'Bk',227.1,'Qball',196],[2016,2,'Rapid',248.9,'King',233.3],[2016,3,'Bk',249.6,'Rapid',240.7],
+  [2017,1,'Kenny',240.9,'Arju',223.7],[2017,1,'Jacob',198.4,'ZTO',194.3],[2017,2,'Peyton',298.2,'Kenny',157.5],[2017,2,'Bk',237.4,'Jacob',187.7],[2017,3,'Peyton',302.8,'Bk',199.4],
+  [2018,1,'Ryan',229.5,'Peyton',215.4],[2018,1,'King',233.6,'Kenny',209.1],[2018,2,'Ryan',258.4,'Rapid',215.2],[2018,2,'Bk',248,'King',171.8],[2018,3,'Ryan',268.9,'Bk',234.2]
+].map(([y,r,w,ws,l,ls])=>({y,r,w,ws,l,ls}));
+
+/* Transaction Log tab (pre-ESPN trades) */
+const ARCHIVE_TRADES = [
+  {date:'8/15/2017',a:'ZTO',b:'King',aSends:['TE Greg Olsen'],bSends:['4.11','4.12','2.07']},
+  {date:'8/17/2017',a:'Bk',b:'Jacob',aSends:['1.07'],bSends:['1.08','2018 Jacob 4th']},
+  {date:'8/17/2017',a:'Arju',b:'Kenny',aSends:['2.03','5.05'],bSends:['2.01']}
+];
+
+const POS = {1:'QB',2:'RB',3:'WR',4:'TE',5:'K',7:'P',8:'DL',9:'DT',10:'DE',11:'LB',12:'CB',13:'S',14:'HC',15:'DB',16:'D/ST'};
+const PRO = {0:'FA',1:'ATL',2:'BUF',3:'CHI',4:'CIN',5:'CLE',6:'DAL',7:'DEN',8:'DET',9:'GB',10:'TEN',11:'IND',12:'KC',13:'LV',14:'LAR',15:'MIA',16:'MIN',17:'NE',18:'NO',19:'NYG',20:'NYJ',21:'PHI',22:'ARI',23:'PIT',24:'LAC',25:'SF',26:'SEA',27:'TB',28:'WSH',29:'CAR',30:'JAX',33:'BAL',34:'HOU'};
+
+/* ================= UTIL ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1 = n => (Math.round(n*10)/10).toFixed(1);
+const pct = (w,l,t=0) => (w+l+t) ? ((w+t/2)/(w+l+t)).toFixed(3).replace(/^0/,'') : '.000';
+const sgn = n => `<span class="${n>0?'pos':n<0?'neg':''}">${n>0?'+':''}${f1(n)}</span>`;
+const norm = s => String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const CANON = ['Bk','Rapid','Peyton','King','Kenny','Devaunte','Qball','Ben','Toasty','Ryan','Jacob','Billiam','KDot','ZTO','Arju','Vivek','Hippo','DMachine','Jmei','Falcaholic','CDat','Prince','Blue','MN','Woobier','Sneaky','Afam'];
+const NICK_ALIAS = Object.fromEntries(CANON.map(n=>[norm(n),n]));
+Object.assign(NICK_ALIAS,{falcoholic:'Falcaholic',billy:'Billiam',bill:'Billiam',pey:'Peyton',dev:'Devaunte',ed:'Qball',ll:'Kenny'});
+const nickOf = s => NICK_ALIAS[norm(s)] || String(s||'').trim();
+const NAME2NICK = {};
+TEAMS.forEach(t=>{NAME2NICK[norm(t.name)]=t.nick; if(t.former) NAME2NICK[norm(t.former)] = NAME2NICK[norm(t.former)] || TEAMS.find(x=>x.name===t.former)?.nick;});
+Object.assign(NAME2NICK,{dhopscotch:'KDot',teambillam:'Billiam',kittlebells:'Toasty',thedreamteam:'Ben',teamdevaunte:'Devaunte',washingtoncherrypickers:'King'});
+
+function parseCSV(text){
+  const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+    else if(c==='"') q=true; else if(c===','){row.push(cell);cell='';}
+    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';} else if(c!=='\r') cell+=c;}
+  if(cell!==''||row.length){row.push(cell);rows.push(row);}
+  return rows;
+}
+const store = {
+  get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+
+/* ================= DATA ================= */
+const API = 'https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/';
+async function espn(year, views, extra='', headers){
+  const q = views.map(v=>'view='+v).join('&');
+  const r = await fetch(`${API}${year}/segments/0/leagues/${CONFIG.leagueId}?${q}${extra}`, headers?{headers}:undefined);
+  if(!r.ok) throw new Error(`ESPN ${year}: HTTP ${r.status}`);
+  return r.json();
+}
+async function sheet(id, tab){
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(tab)}`);
+  if(!r.ok) throw new Error('Sheet '+tab+': HTTP '+r.status);
+  return parseCSV(await r.text());
+}
+
+const DB = { cur:null, status:null, seasons:{}, archive:null, logos:{}, teamNames:{} };
+
+function ownerNick(season, team, week){
+  const ov = OWNER_OVERRIDES[season]?.[team.id];
+  if(ov && week && week<=ov.upTo) return ov.nick;
+  const ids = [team.primaryOwner, ...(team.owners||[])].filter(Boolean);
+  for(const id of ids){ const n = OWNERS[id.replace(/[{}]/g,'').slice(0,8).toUpperCase()]; if(n) return n; }
+  return team.abbrev || ('Team '+team.id);
+}
+
+function normalizeSeason(j){
+  const ss = j.settings.scheduleSettings;
+  const reg = ss.matchupPeriodCount;
+  const teams = {};
+  for(const t of j.teams){
+    const name = (t.name || `${t.location||''} ${t.nickname||''}`).replace(/\s+/g,' ').trim();
+    teams[t.id] = { id:t.id, name, abbrev:t.abbrev, logo:t.logo||'', div:t.divisionId, seed:t.playoffSeed, final:t.rankCalculatedFinal||0,
+      primaryOwner:t.primaryOwner, owners:t.owners, nick:null, rec:t.record?.overall };
+    teams[t.id].nick = ownerNick(j.seasonId, teams[t.id]);
+  }
+  const games = (j.schedule||[]).map(m=>{
+    const type = m.playoffTierType==='NONE' ? 'reg' : m.playoffTierType==='WINNERS_BRACKET' ? 'po' : 'cons';
+    const side = s => s ? { tid:s.teamId, pts:s.totalPoints||0, live:s.totalPointsLive } : null;
+    return { week:m.matchupPeriodId, type, round: type==='reg'?0:m.matchupPeriodId-reg, home:side(m.home), away:side(m.away), winner:m.winner };
+  });
+  const maxRound = Math.max(0,...games.filter(g=>g.type==='po'&&g.away).map(g=>g.round));
+  games.forEach(g=>{ if(g.type==='po') g.stage = maxRound - g.round; }); // 0 = final, 1 = semis (R2), 2 = R1
+  return { year:j.seasonId, reg, playoffTeams:ss.playoffTeamCount, divisions:ss.divisions||[], teams, games,
+    complete: Object.values(teams).some(t=>t.final>0), status:j.status };
+}
+
+async function loadSeason(y, force){
+  const key = 'udffl:v2:season:'+y;
+  if(!force && y < DB.cur){ const c = store.get(key); if(c){ DB.seasons[y]=c; return c; } }
+  const j = await espn(y, ['mTeam','mMatchupScore','mSettings','mStatus']);
+  const s = normalizeSeason(j);
+  DB.seasons[y] = s;
+  if(s.complete && y < DB.cur) store.set(key, s);
+  return s;
+}
+
+async function detectCurrent(){
+  const now = new Date(), y = now.getFullYear();
+  for(const c of [y, y-1]){
+    try { const j = await espn(c, ['mStatus']); DB.status = j.status; return c; } catch(e){}
+  }
+  throw new Error('Could not reach ESPN for this league.');
+}
+
+async function loadLive(){
+  const s = DB.seasons[DB.cur]; if(!s) return;
+  const mp = s.status?.currentMatchupPeriod, sp = s.status?.latestScoringPeriod;
+  if(!mp) return;
+  try{
+    const j = await espn(DB.cur, ['mMatchupScore','mScoreboard'], '&scoringPeriodId='+sp);
+    const live = (j.schedule||[]).filter(m=>m.matchupPeriodId===mp);
+    for(const m of live){
+      const g = s.games.find(g=>g.week===mp && g.home?.tid===m.home?.teamId);
+      if(!g) continue;
+      g.winner = m.winner;
+      g.home.live = m.home.totalPointsLive ?? m.home.totalPoints;
+      if(g.away && m.away) g.away.live = m.away.totalPointsLive ?? m.away.totalPoints;
+    }
+  }catch(e){ console.warn(e); }
+}
+
+async function loadArchive(){
+  const cached = store.get('udffl:v2:archive');
+  if(cached && Date.now()-cached.t < 864e5) return (DB.archive = cached.d);
+  const [st, wk] = await Promise.all([ sheet(CONFIG.historySheet,'Standings by Year'), sheet(CONFIG.historySheet,'RAW Weekly Scores') ]);
+  const standings=[]; let year=null;
+  for(const r of st){
+    if(/^\d{4}$/.test((r[0]||'').trim()) && !r[1]){ year=+r[0]; continue; }
+    if(year && year < CONFIG.espnFrom && r[1] && r[2]!=='' && !isNaN(+r[2]))
+      standings.push({y:year, rank:+r[0], nick:nickOf(r[1]), w:+r[2], l:+r[3], pf:+r[5], pa:+r[6]});
+  }
+  const weekly=[];
+  for(const r of wk){
+    const y=+r[3], pts=parseFloat(r[1]);
+    if(y && y < CONFIG.espnFrom && !isNaN(pts) && r[0]) weekly.push({y, week:+String(r[2]).replace(/\D/g,''), nick:nickOf(r[0]), pts});
+  }
+  const d = {standings, weekly};
+  store.set('udffl:v2:archive',{t:Date.now(),d});
+  return (DB.archive = d);
+}
+
+async function loadAll(force){
+  setStatus('Loading league data…');
+  if(!DB.cur) DB.cur = await detectCurrent();
+  const years=[]; for(let y=CONFIG.espnFrom;y<=DB.cur;y++) years.push(y);
+  const results = await Promise.allSettled([ ...years.map(y=>loadSeason(y, force && y===DB.cur ? true : force)), loadArchive() ]);
+  results.forEach(r=>{ if(r.status==='rejected') console.warn(r.reason); });
+  await loadLive();
+  // latest logo / team name per owner
+  for(const y of years){ const s=DB.seasons[y]; if(!s) continue;
+    for(const t of Object.values(s.teams)){ if(t.logo) DB.logos[t.nick]=t.logo; DB.teamNames[t.nick]=t.name; NAME2NICK[norm(t.name)]=t.nick; } }
+  DB.loadedAt = new Date();
+  setStatus();
+}
+
+/* ================= DERIVED ================= */
+function allGames(){ // every ESPN game, with owner nicks resolved per week
+  const out=[];
+  for(const s of Object.values(DB.seasons)){
+    for(const g of s.games){
+      if(!g.home) continue;
+      const hn = ownerNick(s.year, s.teams[g.home.tid], g.week), an = g.away ? ownerNick(s.year, s.teams[g.away.tid], g.week) : null;
+      out.push({...g, y:s.year, hn, an, done: g.winner && g.winner!=='UNDECIDED'});
+    }
+  }
+  return out;
+}
+function standingsFor(y){
+  if(y < CONFIG.espnFrom){
+    return (DB.archive?.standings||[]).filter(r=>r.y===y).map(r=>({...r, t:0, name:TEAMS.find(t=>t.nick===r.nick)?.name||'', g:r.w+r.l}));
+  }
+  const s = DB.seasons[y]; if(!s) return [];
+  const rows = {};
+  for(const t of Object.values(s.teams)) rows[t.id] = {tid:t.id, nick:t.nick, name:t.name, logo:t.logo, div:t.div, w:0,l:0,t:0,pf:0,pa:0, rank: s.complete? t.final : t.seed};
+  for(const g of s.games){
+    if(g.type!=='reg' || !g.away || !g.winner || g.winner==='UNDECIDED') continue;
+    const h=rows[g.home.tid], a=rows[g.away.tid];
+    h.pf+=g.home.pts; h.pa+=g.away.pts; a.pf+=g.away.pts; a.pa+=g.home.pts;
+    if(g.winner==='HOME'){h.w++;a.l++} else if(g.winner==='AWAY'){a.w++;h.l++} else {h.t++;a.t++}
+  }
+  return Object.values(rows).map(r=>({...r,g:r.w+r.l+r.t})).sort((a,b)=>(a.rank||99)-(b.rank||99));
+}
+function seasonsList(){ const out=[]; for(let y=DB.cur;y>=2015;y--) out.push(y); return out; }
+
+function allTime(){
+  const reg={}, po={};
+  const R = n => reg[n] ??= {nick:n,g:0,w:0,l:0,t:0,pf:0,pa:0,seasons:new Set()};
+  const P = n => po[n] ??= {nick:n,g:0,w:0,l:0,pf:0,pa:0,cw:0,cl:0,r2w:0,r2l:0,r1w:0,r1l:0};
+  for(const r of DB.archive?.standings||[]){ const x=R(r.nick); x.g+=r.w+r.l; x.w+=r.w; x.l+=r.l; x.pf+=r.pf; x.pa+=r.pa; x.seasons.add(r.y); }
+  const addPo = (w,ws,l,ls,stage)=>{ const a=P(w), b=P(l); a.g++;b.g++;a.w++;b.l++;a.pf+=ws;a.pa+=ls;b.pf+=ls;b.pa+=ws;
+    const k = stage===0?'c':stage===1?'r2':'r1'; a[k+'w']++; b[k+'l']++; };
+  for(const g of ARCHIVE_PLAYOFFS) addPo(g.w,g.ws,g.l,g.ls,3-g.r);
+  for(const g of allGames()){
+    if(!g.away || !g.done) continue;
+    if(g.type==='reg'){
+      const h=R(g.hn), a=R(g.an); h.g++;a.g++; h.pf+=g.home.pts;h.pa+=g.away.pts;a.pf+=g.away.pts;a.pa+=g.home.pts; h.seasons.add(g.y); a.seasons.add(g.y);
+      if(g.winner==='HOME'){h.w++;a.l++} else if(g.winner==='AWAY'){a.w++;h.l++} else {h.t++;a.t++}
+    } else if(g.type==='po'){
+      if(g.winner==='HOME') addPo(g.hn,g.home.pts,g.an,g.away.pts,g.stage); else if(g.winner==='AWAY') addPo(g.an,g.away.pts,g.hn,g.home.pts,g.stage);
+    }
+  }
+  return {reg:Object.values(reg), po:Object.values(po)};
+}
+function champions(){
+  const out=[];
+  for(const g of ARCHIVE_PLAYOFFS.filter(g=>g.r===3)) out.push({y:g.y, champ:g.w, cs:g.ws, ru:g.l, rs:g.ls});
+  for(const g of allGames().filter(g=>g.type==='po'&&g.stage===0&&g.away&&g.done)){
+    const hw = g.winner==='HOME';
+    out.push({y:g.y, champ:hw?g.hn:g.an, cs:hw?g.home.pts:g.away.pts, ru:hw?g.an:g.hn, rs:hw?g.away.pts:g.home.pts});
+  }
+  return out.sort((a,b)=>b.y-a.y);
+}
+function weeklyScores(){
+  const out = (DB.archive?.weekly||[]).map(r=>({...r}));
+  for(const g of allGames()){
+    if(!g.away || !g.done) continue;
+    out.push({y:g.y, week:g.week, nick:g.hn, pts:g.home.pts, opp:g.an, oppPts:g.away.pts, type:g.type});
+    out.push({y:g.y, week:g.week, nick:g.an, pts:g.away.pts, opp:g.hn, oppPts:g.home.pts, type:g.type});
+  }
+  const avg={}; for(const r of out){ (avg[r.y] ??= [0,0]); avg[r.y][0]+=r.pts; avg[r.y][1]++; }
+  out.forEach(r=>r.vsAvg = (r.pts/(avg[r.y][0]/avg[r.y][1]) - 1)*100);
+  return {rows:out, avg:Object.fromEntries(Object.entries(avg).map(([y,[s,n]])=>[y,s/n]))};
+}
+
+/* ================= RENDER HELPERS ================= */
+function logo(nick, cls=''){
+  const src = DB.logos[nick];
+  const init = esc(String(nick).slice(0,2).toUpperCase());
+  return src ? `<img class="logo ${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;logo ${cls}&quot;>${init}</span>'">` : `<span class="logo ${cls}">${init}</span>`;
+}
+const team = (nick, sub) => `<span class="tm">${logo(nick)}<span>${esc(nick)}${sub?` <span class="mut">${esc(sub)}</span>`:''}</span></span>`;
+
+/* sortable table: cols = [{k,label,l?,fmt?,ns?}], rows = objects */
+function table(id, cols, rows, sortK, desc=true){
+  const st = TABLES[id] ??= {k:sortK, d:desc};
+  const sorted = st.k ? [...rows].sort((a,b)=>{ const x=a[st.k], y=b[st.k]; const c = (typeof x==='number'&&typeof y==='number')? x-y : String(x??'').localeCompare(String(y??'')); return st.d?-c:c; }) : rows;
+  return `<div class="tw"><table data-id="${id}"><thead><tr>${cols.map(c=>`<th class="${c.l?'l':''} ${c.ns?'ns':''}" data-k="${c.ns?'':c.k}">${esc(c.label)}${st.k===c.k?(st.d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead><tbody>${
+    sorted.map((r,i)=>`<tr>${cols.map(c=>`<td class="${c.l?'l':''}">${c.fmt?c.fmt(r[c.k],r,i):esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const TABLES = {};
+document.addEventListener('click', e=>{
+  const th = e.target.closest('th[data-k]'); if(!th || !th.dataset.k) return;
+  const id = th.closest('table').dataset.id, k = th.dataset.k, st = TABLES[id];
+  if(st.k===k) st.d=!st.d; else { st.k=k; st.d=true; }
+  render();
+});
+
+/* ================= VIEWS ================= */
+const VIEWS = {
+  home:{label:'Home', fn:viewHome}, standings:{label:'Standings', fn:viewStandings}, records:{label:'All-Time Records', fn:viewRecords},
+  scores:{label:'Top Scores', fn:viewScores}, h2h:{label:'Head-to-Head', fn:viewH2H}, champs:{label:'Champions', fn:viewChamps},
+  drafts:{label:'Drafts', fn:viewDrafts}, picks:{label:'Draft Picks', fn:viewPicks}, trades:{label:'Trades', fn:viewTrades}, teams:{label:'Teams', fn:viewTeams}
+};
+let STATE = { view:'home', year:null, scoreYear:'all', scoreOwner:'all', scoreSort:'high', scoreType:'all', draftYear:null, tradeYear:null };
+
+function viewHome(){
+  const s = DB.seasons[DB.cur];
+  if(!s) return `<div class="msg err">Couldn't load the ${DB.cur} season from ESPN.</div>`;
+  const mp = s.status?.currentMatchupPeriod;
+  const played = s.games.some(g=>g.winner && g.winner!=='UNDECIDED');
+  let html='';
+  if(!played){
+    const last = champions().find(c=>c.y===DB.cur-1);
+    html += `<div class="card">The ${DB.cur} season hasn't kicked off yet.${last?` Defending champion: <b class="champ">${esc(last.champ)}</b>.`:''}</div>`;
+  }
+  // matchups this week
+  const games = s.games.filter(g=>g.week===mp && g.home && g.away);
+  if(games.length){
+    const label = games[0].type==='reg' ? `Week ${mp}` : games[0].type==='po' ? ['Championship','Semifinals','Round 1'][games[0].stage]||`Playoffs Week ${mp}` : `Week ${mp}`;
+    html += `<h2>${label} Matchups</h2><div class="grid">${s.games.filter(g=>g.week===mp&&g.home&&g.away).map(g=>{
+      const ht=s.teams[g.home.tid], at=s.teams[g.away.tid];
+      const hp = g.home.live ?? g.home.pts, ap = g.away.live ?? g.away.pts;
+      const done = g.winner && g.winner!=='UNDECIDED';
+      const tag = g.type==='po'?'<span class="pill">Playoff</span>':g.type==='cons'?'<span class="pill">Consolation</span>':'';
+      return `<div class="card mu"><span>${team(ht.nick, ht.name)}</span><span class="sc ${done&&g.winner==='HOME'?'w':''}">${f1(hp)}</span>
+        <span>${team(at.nick, at.name)}</span><span class="sc ${done&&g.winner==='AWAY'?'w':''}">${f1(ap)}</span>
+        <span class="mut" style="font-size:12px">${done?'Final':'Live / upcoming'} ${tag}</span></div>`; }).join('')}</div>`;
+  }
+  // standings by division
+  const st = standingsFor(DB.cur);
+  const divs = s.divisions.length ? s.divisions : [{id:null,name:'League'}];
+  html += `<h2>${DB.cur} Standings</h2><p class="note">Seed = ESPN playoff seed (top ${s.playoffTeams} make the playoffs).</p>`;
+  for(const d of divs){
+    const rows = st.filter(r=>d.id===null || r.div===d.id).sort((a,b)=>(a.rank||99)-(b.rank||99));
+    html += `<div class="mut" style="margin:6px 0">${esc(d.name)}</div>` + table('home-'+d.id, [
+      {k:'rank',label:s.complete?'Finish':'Seed'},{k:'name',label:'Team',l:1,fmt:(v,r)=>team(r.nick,r.name)},
+      {k:'w',label:'W'},{k:'l',label:'L'},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},{k:'dif',label:'DIF',fmt:sgn}
+    ], rows.map(r=>({...r,dif:r.pf-r.pa})), 'rank', false);
+  }
+  const ch = champions().slice(0,5);
+  if(ch.length) html += `<h2>Recent Champions</h2><div class="card">${ch.map(c=>`<div style="margin:4px 0"><b>${c.y}</b> — <span class="champ">${esc(c.champ)}</span> <span class="mut">def. ${esc(c.ru)} ${f1(c.cs)}–${f1(c.rs)}</span></div>`).join('')}</div>`;
+  return html;
+}
+
+function yearSelect(key, years, extra=''){
+  return `<select data-state="${key}">${extra}${years.map(y=>`<option value="${y}" ${String(STATE[key])===String(y)?'selected':''}>${y}</option>`).join('')}</select>`;
+}
+document.addEventListener('change', e=>{ const k=e.target.dataset.state; if(k){ STATE[k]=e.target.value; render(); } });
+
+function viewStandings(){
+  STATE.year ??= DB.cur;
+  const y = +STATE.year, rows = standingsFor(y);
+  const s = DB.seasons[y];
+  let html = `<div class="controls">${yearSelect('year', seasonsList())}</div>`;
+  if(!rows.length) return html + `<div class="msg">No data for ${y}.</div>`;
+  html += `<p class="note">${y<CONFIG.espnFrom?'From the league history sheet (ESPN no longer serves pre-2019 seasons). ':''}Rank is final finish${s&&!s.complete?' (season in progress: ESPN playoff seed)':''}.</p>`;
+  html += table('standings', [
+    {k:'rank',label:'RK'},{k:'nick',label:'Team',l:1,fmt:(v,r)=>team(r.nick,r.name)},{k:'w',label:'W'},{k:'l',label:'L'},
+    {k:'p',label:'%',fmt:(v,r)=>pct(r.w,r.l,r.t)},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},
+    {k:'pfg',label:'PF/G',fmt:f1},{k:'pag',label:'PA/G',fmt:f1},{k:'dif',label:'DIF',fmt:sgn}
+  ], rows.map(r=>({...r,p:(r.w+(r.t||0)/2)/(r.g||1),pfg:r.pf/(r.g||1),pag:r.pa/(r.g||1),dif:r.pf-r.pa})), 'rank', false);
+  // playoff bracket results
+  const po = y<CONFIG.espnFrom ? ARCHIVE_PLAYOFFS.filter(g=>g.y===y).map(g=>({stage:3-g.r,w:g.w,ws:g.ws,l:g.l,ls:g.ls}))
+    : allGames().filter(g=>g.y===y&&g.type==='po'&&g.away&&g.done).map(g=>{const hw=g.winner==='HOME';return {stage:g.stage,w:hw?g.hn:g.an,ws:hw?g.home.pts:g.away.pts,l:hw?g.an:g.hn,ls:hw?g.away.pts:g.home.pts}});
+  if(po.length){
+    html += `<h2>${y} Playoffs</h2><div class="card">${[2,1,0].map(st=>{const gs=po.filter(g=>g.stage===st); if(!gs.length) return '';
+      return `<div style="margin:6px 0"><span class="pill">${['Championship','Round 2','Round 1'][st]}</span> ${gs.map(g=>`<b class="${st===0?'champ':''}">${esc(g.w)}</b> ${f1(g.ws)} – ${f1(g.ls)} ${esc(g.l)}`).join(' · ')}</div>`}).join('')}</div>`;
+  }
+  return html;
+}
+
+function viewRecords(){
+  const {reg, po} = allTime();
+  let html = `<h2>Regular Season</h2><p class="note">All seasons 2015–${DB.cur}, including completed games of the current season.</p>`;
+  html += table('rec-reg', [
+    {k:'rk',label:'RK',ns:1,fmt:(v,r,i)=>i+1},{k:'nick',label:'Owner',l:1,fmt:v=>team(v)},{k:'ns',label:'Yrs'},{k:'g',label:'G'},{k:'w',label:'W'},{k:'l',label:'L'},
+    {k:'p',label:'%',fmt:v=>v.toFixed(3).replace(/^0/,'')},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},{k:'pfg',label:'PF/G',fmt:f1},{k:'pag',label:'PA/G',fmt:f1},{k:'dif',label:'DIF',fmt:sgn}
+  ], reg.map(r=>({...r,ns:r.seasons.size,p:(r.w+r.t/2)/(r.g||1),pfg:r.pf/(r.g||1),pag:r.pa/(r.g||1),dif:r.pf-r.pa})), 'w');
+  html += `<h2>Playoffs</h2><p class="note">Winners bracket only. Champ / R2 / R1 columns are W-L in that round.</p>`;
+  html += table('rec-po', [
+    {k:'rk',label:'RK',ns:1,fmt:(v,r,i)=>i+1},{k:'nick',label:'Owner',l:1,fmt:v=>team(v)},{k:'cw',label:'Titles',fmt:v=>v?`<span class="champ">${v}</span>`:'0'},{k:'g',label:'G'},{k:'w',label:'W'},{k:'l',label:'L'},
+    {k:'p',label:'%',fmt:v=>v.toFixed(3).replace(/^0/,'')},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},{k:'pfg',label:'PF/G',fmt:f1},{k:'dif',label:'DIF',fmt:sgn},
+    {k:'c',label:'Champ',ns:1},{k:'r2',label:'R2',ns:1},{k:'r1',label:'R1',ns:1}
+  ], po.map(r=>({...r,p:r.w/(r.g||1),pfg:r.pf/(r.g||1),dif:r.pf-r.pa,c:`${r.cw}-${r.cl}`,r2:`${r.r2w}-${r.r2l}`,r1:`${r.r1w}-${r.r1l}`})), 'cw');
+  return html;
+}
+
+function viewScores(){
+  const {rows, avg} = weeklyScores();
+  const owners = [...new Set(rows.map(r=>r.nick))].sort();
+  let f = rows;
+  if(STATE.scoreYear!=='all') f = f.filter(r=>r.y===+STATE.scoreYear);
+  if(STATE.scoreOwner!=='all') f = f.filter(r=>r.nick===STATE.scoreOwner);
+  f = [...f].sort((a,b)=> STATE.scoreSort==='high' ? b.pts-a.pts : STATE.scoreSort==='low' ? a.pts-b.pts : b.vsAvg-a.vsAvg).slice(0,100);
+  let rk=0, prev=null; f.forEach((r,i)=>{ const key=STATE.scoreSort==='avg'?r.vsAvg:r.pts; if(key!==prev){rk=i+1;prev=key;} r.rk=rk; });
+  let html = `<div class="controls">
+    <select data-state="scoreSort"><option value="high" ${STATE.scoreSort==='high'?'selected':''}>Highest scores</option><option value="low" ${STATE.scoreSort==='low'?'selected':''}>Lowest scores</option><option value="avg" ${STATE.scoreSort==='avg'?'selected':''}>Best vs. season average</option></select>
+    ${yearSelect('scoreYear', seasonsList(), '<option value="all">All seasons</option>')}
+    <select data-state="scoreOwner"><option value="all">All owners</option>${owners.map(o=>`<option ${STATE.scoreOwner===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>
+    <p class="note">Every weekly score (top 100 shown). "% vs avg" compares to that season's average score${STATE.scoreYear!=='all'&&avg[STATE.scoreYear]?` (${f1(avg[STATE.scoreYear])} in ${STATE.scoreYear})`:''}.</p>`;
+  delete TABLES.scores;
+  html += table('scores', [
+    {k:'rk',label:'RK',ns:1},{k:'nick',label:'Owner',l:1,ns:1,fmt:v=>team(v)},{k:'pts',label:'Score',ns:1,fmt:v=>`<b>${f1(v)}</b>`},
+    {k:'week',label:'Week',ns:1,fmt:(v,r)=>`Wk ${v}${r.type==='po'?' <span class="pill">PO</span>':''}`},{k:'y',label:'Season',ns:1},
+    {k:'opp',label:'Opponent',l:1,ns:1,fmt:(v,r)=>v?`${esc(v)} <span class="mut">${f1(r.oppPts)}</span>`:'<span class="mut">—</span>'},
+    {k:'vsAvg',label:'% vs avg',ns:1,fmt:v=>`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(2)}%</span>`}
+  ], f, null);
+  return html;
+}
+
+function viewH2H(){
+  const rec = {}; const nicks=new Set();
+  for(const g of allGames()){
+    if(!g.away || !g.done || g.type==='cons') continue;
+    nicks.add(g.hn); nicks.add(g.an);
+    const k1=g.hn+'|'+g.an, k2=g.an+'|'+g.hn;
+    rec[k1] ??= [0,0,0]; rec[k2] ??= [0,0,0];
+    if(g.winner==='HOME'){rec[k1][0]++;rec[k2][1]++} else if(g.winner==='AWAY'){rec[k1][1]++;rec[k2][0]++} else {rec[k1][2]++;rec[k2][2]++}
+  }
+  const cur = new Set(Object.values(DB.seasons[DB.cur]?.teams||{}).map(t=>t.nick));
+  const list = [...nicks].sort((a,b)=>(cur.has(b)-cur.has(a))||a.localeCompare(b));
+  let html = `<p class="note">Row owner's record against column owner, regular season + playoffs, ${CONFIG.espnFrom}–${DB.cur} (the pre-2019 sheet has no opponent data).</p>`;
+  html += `<div class="tw"><table class="h2h"><thead><tr><th class="l ns">vs.</th>${list.map(n=>`<th class="ns">${esc(n)}</th>`).join('')}</tr></thead><tbody>${
+    list.map(a=>`<tr><td class="l">${team(a)}</td>${list.map(b=>{ if(a===b) return '<td class="mut">—</td>'; const r=rec[a+'|'+b]; if(!r) return '<td class="mut">·</td>';
+      return `<td class="${r[0]>r[1]?'pos':r[0]<r[1]?'neg':''}">${r[0]}-${r[1]}${r[2]?'-'+r[2]:''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return html;
+}
+
+function viewChamps(){
+  const ch = champions();
+  const count = {}; ch.forEach(c=>count[c.champ]=(count[c.champ]||0)+1);
+  let html = `<h2>Title Count</h2><div class="card">${Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<span style="margin-right:16px;display:inline-block">${team(n)} <b class="champ">×${c}</b></span>`).join('')}</div>`;
+  html += table('champs', [
+    {k:'y',label:'Season'},{k:'champ',label:'Champion',l:1,fmt:v=>`<span class="champ">${team(v)}</span>`},{k:'cs',label:'Score',fmt:f1},
+    {k:'ru',label:'Runner-up',l:1,fmt:v=>team(v)},{k:'rs',label:'Score',fmt:f1}
+  ], ch, 'y');
+  return html;
+}
+
+/* ---- Drafts (rookie drafts from the sheets) ---- */
+const DRAFTS = { loaded:false, byYear:{} , err:null };
+async function loadDrafts(){
+  if(DRAFTS.loaded) return;
+  try{
+    const raw = await sheet(CONFIG.historySheet, 'RAW Drafts');
+    for(const r of raw){ const y=+r[0]; if(!y || y>CONFIG.sheetDraftsThrough || !r[3]) continue;
+      (DRAFTS.byYear[y] ??= []).push({pick:r[1], nick:nickOf(r[2]), player:r[3], pos:(r[4]||'').trim(), nfl:(r[5]||'').trim()}); }
+    const years=[]; for(let y=CONFIG.sheetDraftsThrough+1; y<=DB.cur+1; y++) years.push(y);
+    await Promise.all(years.map(async y=>{
+      try{
+        const rows = await sheet(CONFIG.trackerSheet, `${y} Draft Order`);
+        const picks=[]; let round=1, prev=0;
+        for(const r of rows){ const n=parseInt(r[0]); if(!n || !r[1] || !String(r[2]).includes(',')) continue;
+          if(n<=prev) round++; prev=n;
+          const [player,pos,nfl] = String(r[2]).split(',').map(x=>x.trim());
+          picks.push({pick:`${round}.${String(n).padStart(2,'0')}`, nick:NAME2NICK[norm(r[1])]||r[1].trim(), team:r[1].trim(), player, pos:pos||'', nfl:nfl||''}); }
+        if(picks.length>=3) DRAFTS.byYear[y]=picks;
+      }catch(e){}
+    }));
+  }catch(e){ DRAFTS.err = e.message; }
+  DRAFTS.loaded = true;
+}
+function viewDrafts(){
+  if(!DRAFTS.loaded){ loadDrafts().then(render); return '<div class="msg">Loading drafts…</div>'; }
+  const years = Object.keys(DRAFTS.byYear).map(Number).sort((a,b)=>b-a);
+  if(!years.length) return `<div class="msg err">Couldn't load drafts${DRAFTS.err?': '+esc(DRAFTS.err):''}.</div>`;
+  STATE.draftYear ??= years[0];
+  const picks = DRAFTS.byYear[STATE.draftYear]||[];
+  let html = `<div class="controls">${yearSelect('draftYear', years)}</div><p class="note">${STATE.draftYear<=CONFIG.sheetDraftsThrough?'From the history sheet\'s RAW Drafts tab.':`From the "${STATE.draftYear} Draft Order" tab of the pick tracker — enter new rookie drafts there and they appear here.`}</p>`;
+  delete TABLES.draft;
+  html += table('draft', [
+    {k:'pick',label:'#',ns:1},{k:'nick',label:'Team',l:1,ns:1,fmt:(v,r)=>team(v)},{k:'player',label:'Player',l:1,ns:1},{k:'pos',label:'Pos',ns:1},{k:'nfl',label:'NFL',ns:1}
+  ], picks, null);
+  return html;
+}
+
+/* ---- Future draft picks (tracker sheet, live) ---- */
+const PICKS = { loaded:false, data:null, err:null };
+async function loadPicks(){
+  try{
+    const rows = await sheet(CONFIG.trackerSheet, 'Draft Picks');
+    const head = rows[0]||[], rnd = rows[1]||[];
+    const cols=[]; let yr='';
+    for(let c=2;c<Math.max(head.length,rnd.length);c++){ const m=String(head[c]||'').match(/(\d{4})/); if(m) yr=m[1]; if(rnd[c]) cols.push({c,label:`${yr} ${rnd[c]}`,yr}); }
+    const teams = rows.slice(2).filter(r=>r[0]&&r[0].trim()).map(r=>({team:r[0].replace(/\s+/g,' ').trim(), cap:r[1], picks:cols.map(c=>r[c.c]||'')}));
+    PICKS.data = {cols, teams};
+  }catch(e){ PICKS.err=e.message; }
+  PICKS.loaded = true;
+}
+function viewPicks(){
+  if(!PICKS.loaded){ loadPicks().then(render); return '<div class="msg">Loading draft pick tracker…</div>'; }
+  if(!PICKS.data) return `<div class="msg err">Couldn't load the pick tracker: ${esc(PICKS.err)}</div>`;
+  const {cols, teams} = PICKS.data;
+  const yrs = [...new Set(cols.map(c=>c.yr))];
+  let html = `<p class="note">Read live from the "Draft Picks" tab of the pick tracker sheet (ESPN doesn't track traded future picks). Each cell lists whose original pick(s) that team holds.</p>`;
+  for(const y of yrs){
+    const cs = cols.map((c,i)=>({...c,i})).filter(c=>c.yr===y);
+    html += `<h2>${esc(y)} Picks</h2><div class="tw"><table><thead><tr><th class="l ns">Team</th>${y===yrs[0]?'<th class="ns">Capital</th>':''}${cs.map(c=>`<th class="ns">${esc(c.label.replace(y+' ',''))}</th>`).join('')}</tr></thead><tbody>${
+      teams.map(t=>`<tr><td class="l">${esc(t.team)}</td>${y===yrs[0]?`<td>${esc(t.cap)}</td>`:''}${cs.map(c=>{const v=t.picks[c.i]; return `<td class="${v?'':'mut'}">${v?esc(v):'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  return html;
+}
+
+/* ---- Trades (ESPN, per season) ---- */
+const TRADES = {};
+async function loadTrades(y){
+  if(TRADES[y]) return;
+  TRADES[y] = {loading:true};
+  try{
+    const s = DB.seasons[y]; const maxSp = (s?.reg||14) + 4;
+    const sps=[]; for(let i=0;i<=maxSp;i++) sps.push(i);
+    const res = await Promise.all(sps.map(sp=>espn(y,['mTransactions2'],'&scoringPeriodId='+sp).catch(()=>({}))));
+    const seen=new Set(), trades=[];
+    for(const j of res) for(const t of (j.transactions||[])){
+      if(t.type!=='TRADE_ACCEPT' || t.status!=='EXECUTED' || !t.items?.length || seen.has(t.id)) continue;
+      seen.add(t.id);
+      trades.push({id:t.id, date:t.processDate||t.proposedDate, items:t.items.filter(i=>i.type==='TRADE')});
+    }
+    const ids=[...new Set(trades.flatMap(t=>t.items.map(i=>i.playerId)))];
+    const players={};
+    if(ids.length){
+      const r = await fetch(`${API}${y}/players?scoringPeriodId=0&view=players_wl`, {headers:{'X-Fantasy-Filter':JSON.stringify({filterIds:{value:ids}})}});
+      if(r.ok) for(const p of await r.json()) players[p.id]=`${p.fullName}, ${POS[p.defaultPositionId]||''} ${PRO[p.proTeamId]||''}`.trim();
+    }
+    TRADES[y] = {trades:trades.sort((a,b)=>b.date-a.date), players};
+  }catch(e){ TRADES[y]={err:e.message}; }
+}
+function viewTrades(){
+  const years = []; for(let y=DB.cur;y>=CONFIG.espnFrom;y--) years.push(y);
+  STATE.tradeYear ??= DB.cur;
+  const y = +STATE.tradeYear, T = TRADES[y];
+  let html = `<div class="controls">${yearSelect('tradeYear', years)}</div><p class="note">Player trades pulled from ESPN. Draft-pick swaps aren't recorded by ESPN — see Draft Picks.</p>`;
+  if(!T){ loadTrades(y).then(render); return html+'<div class="msg">Loading trades…</div>'; }
+  if(T.loading) return html+'<div class="msg">Loading trades…</div>';
+  if(T.err) return html+`<div class="msg err">${esc(T.err)}</div>`;
+  if(!T.trades.length) html += `<div class="msg">No player trades on ESPN for ${y}.</div>`;
+  const s = DB.seasons[y];
+  for(const t of T.trades){
+    const byTeam={}; for(const i of t.items) (byTeam[i.toTeamId] ??= []).push(T.players[i.playerId]||('Player '+i.playerId));
+    const sides = Object.entries(byTeam);
+    html += `<div class="card"><div class="mut" style="font-size:12px">${new Date(t.date).toLocaleDateString()}</div><div class="trade">${sides.map(([tid,ps])=>{const tm=s?.teams[tid];
+      return `<div>${tm?team(tm.nick,tm.name):'Team '+tid}<div class="mut" style="font-size:12px;margin-top:4px">receives</div><ul>${ps.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`}).join('')}</div></div>`;
+  }
+  html += `<h2>Archive (league sheet)</h2>` + ARCHIVE_TRADES.map(t=>`<div class="card"><div class="mut" style="font-size:12px">${esc(t.date)}</div><div class="trade">
+    <div>${team(t.a)}<ul>${t.aSends.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+    <div>${team(t.b)}<ul>${t.bSends.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div></div>`).join('');
+  return html;
+}
+
+function viewTeams(){
+  const {reg, po} = allTime();
+  const R = Object.fromEntries(reg.map(r=>[r.nick,r])), P = Object.fromEntries(po.map(r=>[r.nick,r]));
+  const s = DB.seasons[DB.cur];
+  const current = s ? Object.values(s.teams).sort((a,b)=>a.name.localeCompare(b.name)) : [];
+  const meta = Object.fromEntries(TEAMS.filter(t=>t.current).map(t=>[t.nick,t]));
+  let html = `<h2>Current Teams</h2><div class="grid">${current.map(t=>{ const r=R[t.nick]||{w:0,l:0}, p=P[t.nick]||{cw:0,w:0,l:0}, m=meta[t.nick];
+    return `<div class="card"><div class="tm">${logo(t.nick,'lg')}<div><b>${esc(t.name)}</b><div class="mut">${esc(t.nick)}${m?` · ${esc(m.years)}`:''}</div></div></div>
+      <div style="margin-top:10px;font-size:13px">All-time ${r.w}-${r.l} · Playoffs ${p.w}-${p.l}${p.cw?` · <span class="champ">${p.cw}× champ</span>`:''}</div>
+      ${m?.former?`<div class="mut" style="font-size:12px">Formerly: ${esc(m.former)}</div>`:''}</div>`; }).join('')}</div>`;
+  html += `<h2>Defunct Teams</h2>` + table('defunct', [
+    {k:'name',label:'Name',l:1},{k:'nick',label:'Owner',l:1},{k:'years',label:'Years'},{k:'rec',label:'Record',ns:1},{k:'former',label:'Former',l:1,fmt:v=>v?esc(v):'<span class="mut">—</span>'}
+  ], TEAMS.filter(t=>!t.current).map(t=>({...t,rec:R[t.nick]?`${R[t.nick].w}-${R[t.nick].l}`:'—'})), null);
+  return html;
+}
+
+/* ================= SHELL ================= */
+function setStatus(msg){
+  const el = $('#status');
+  if(msg){ el.textContent = msg; return; }
+  const s = DB.seasons[DB.cur];
+  const wk = s?.status?.currentMatchupPeriod;
+  el.innerHTML = `<span>${DB.cur} season${wk?` · Week ${wk}`:''}</span><span>Updated ${DB.loadedAt?.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</span><button id="refresh">Refresh</button>`;
+  $('#refresh').onclick = async()=>{ await loadAll(true); render(); };
+}
+function render(){
+  $('#nav').innerHTML = Object.entries(VIEWS).map(([k,v])=>`<button data-v="${k}" class="${STATE.view===k?'on':''}">${v.label}</button>`).join('');
+  try { $('#view').innerHTML = VIEWS[STATE.view].fn(); }
+  catch(e){ console.error(e); $('#view').innerHTML = `<div class="msg err">Something went wrong: ${esc(e.message)}</div>`; }
+}
+$('#nav').addEventListener('click', e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; STATE.view=b.dataset.v; location.hash=b.dataset.v; render(); window.scrollTo(0,0); });
+window.addEventListener('hashchange', ()=>{ const v=location.hash.slice(1); if(VIEWS[v]&&v!==STATE.view){ STATE.view=v; render(); } });
+
+(async function init(){
+  $('#lid').textContent = CONFIG.leagueId;
+  const h = location.hash.slice(1); if(VIEWS[h]) STATE.view = h;
+  try { await loadAll(); render(); }
+  catch(e){ $('#view').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; setStatus('Offline'); return; }
+  // keep live scores fresh while a week is in progress
+  setInterval(async()=>{
+    if(document.hidden) return;
+    const s = DB.seasons[DB.cur]; if(!s) return;
+    const mp = s.status?.currentMatchupPeriod;
+    if(s.games.some(g=>g.week===mp && g.winner==='UNDECIDED')){
+      await loadSeason(DB.cur, true); await loadLive(); DB.loadedAt=new Date(); setStatus();
+      if(STATE.view==='home') render();
+    }
+  }, CONFIG.refreshSeconds*1000);
+})();
+</script>
+</body>
+</html>
