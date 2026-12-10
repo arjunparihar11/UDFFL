@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-02T19:18:56.656Z",
+ "updated": "2026-12-10T21:17:06.919Z",
  "source": "#trades",
  "trades": [
+  {
+   "id": "1580278184077959299",
+   "date": "2026-12-09T17:41:19.233000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Peyton",
+    "Bk"
+   ],
+   "sides": [
+    {
+     "team": "Peyton",
+     "label": "receives",
+     "items": [
+      "Billy 2027 4th",
+      "CB DJ Reed"
+     ]
+    },
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "TE Travis Kelce"
+     ]
+    }
+   ],
+   "text": "@Peyton **Trades:**\nTE Travis Kelce\n\n@Bk **Trades:**\nBilly 2027 4th\nCB DJ Reed",
+   "edited": false,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1580278184077959299",
+   "images": []
+  },
+  {
+   "id": "1580273102787707031",
+   "date": "2026-12-09T17:21:07.759000+00:00",
+   "author": "Bk",
+   "teams": [
+    "Bk",
+    "Toasty"
+   ],
+   "sides": [
+    {
+     "team": "Bk",
+     "label": "receives",
+     "items": [
+      "LB Foye Oluokun",
+      "==================≈========"
+     ]
+    },
+    {
+     "team": "Toasty",
+     "label": "receives",
+     "items": [
+      "WR Terry McLaurin",
+      "2028 6th"
+     ]
+    }
+   ],
+   "text": "@Bk **Trades:**\nWR Terry McLaurin\n2028 6th \n\n@Toasty **Trades:**\nLB Foye Oluokun\n==================≈========",
+   "edited": true,
+   "link": "https://discord.com/channels/136684291361996800/328241570346172416/1580273102787707031",
+   "images": []
+  },
   {
    "id": "1572744618758512641",
    "date": "2026-11-18T22:45:37.294000+00:00",
