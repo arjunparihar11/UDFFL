@@ -975,9 +975,16 @@ function viewPlayers(){
   const order = ['QB','RB','WR','TE','K','DE','DT','LB','CB','S','P','HC','D/ST'];
   html += `<h2>Season Leaders by Position</h2><div class="controls">${yearSelect('lyear', yrs)}</div><div class="grid">${Object.keys(byPos).sort((a,b)=>((order.indexOf(a)+99)%99)-((order.indexOf(b)+99)%99)).map(pos=>
     `<div class="card"><b>${esc(pos)}</b>${byPos[pos].sort((a,b)=>b.sp-a.sp).slice(0,5).map((x,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><span>${i+1}. ${plink(x.pid,x.n)} <span class="mut">${x.teams.map(t=>tlink(t.y,t.tid,esc(nickIn(t.y,t.tid)))).join('/')}</span></span><b>${f1(x.sp)}</b></div>`).join('')}</div>`).join('')}</div>`;
-  html += `<h2>Most Traveled</h2>` + table('pl-travel', [
-    {k:'n',label:'Player',l:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pos',label:'Pos',fmt:v=>POS[v]||''},{k:'owners',label:'Owners'},{k:'yrs',label:'Seasons'},{k:'list',label:'Teams',l:1,ns:1}
-  ], all.sort((a,b)=>b.owners-a.owners||b.yrs-a.yrs).slice(0,10).map(p=>({...p, list:[...new Set(p.s.map(s=>nickIn(s[0],s[1])))].join(' → ')})), null);
+  STATE.trPos ??= 'all';
+  const trPositions = [...new Set(all.map(p=>POS[p.pos]).filter(Boolean))].sort((a,b)=>posRank(a)-posRank(b));
+  const travel = all.filter(p=>STATE.trPos==='all' || POS[p.pos]===STATE.trPos)
+    .sort((a,b)=>b.owners-a.owners||b.yrs-a.yrs||a.n.localeCompare(b.n)).slice(0,10)
+    .map(p=>({...p, list:[...new Set(p.s.map(s=>nickIn(s[0],s[1])))].join(' \u2192 ')}));
+  delete TABLES['pl-travel'];
+  html += `<h2>Most Traveled</h2><div class="controls"><select data-state="trPos"><option value="all" ${STATE.trPos==='all'?'selected':''}>All positions</option>${trPositions.map(x=>`<option value="${esc(x)}" ${STATE.trPos===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+    <p class="note">Players who've been on the most different owners' rosters${STATE.trPos!=='all'?` (${esc(STATE.trPos)}s only)`:''}.</p>` + table('pl-travel', [
+    {k:'logo',label:'',ns:1,fmt:(v,r)=>teamBadge(r.pos,r.pro,r.pid)},{k:'n',label:'Player',l:1,ns:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pos',label:'Pos',ns:1,fmt:v=>POS[v]||''},{k:'owners',label:'Owners',ns:1},{k:'yrs',label:'Seasons',ns:1},{k:'list',label:'Teams',l:1,ns:1}
+  ], travel, null);
   return html;
 }
 function playerSearchResults(all){
