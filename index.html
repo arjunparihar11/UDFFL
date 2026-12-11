@@ -49,6 +49,7 @@ tbody tr:hover{background:rgba(14,176,73,.12)}
 .pos{color:var(--win)}.neg{color:var(--loss)}.mut{color:var(--muted)}
 .tm{display:inline-flex;align-items:center;gap:8px}
 .logo{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top center;background:var(--panel2);border:2px solid var(--green);flex:0 0 24px;display:inline-flex;align-items:center;justify-content:center;font:italic 900 9px Saira,system-ui,sans-serif;color:#fff}
+.logo.loc{background:#fff;object-fit:contain;padding:6%}
 .logo.lg{width:46px;height:46px;flex-basis:46px;font-size:14px;border-width:3px}
 .mu{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-left-color:var(--blue)}
 .mu .sc{font:italic 900 18px Saira,system-ui,sans-serif}
@@ -85,6 +86,9 @@ h1.pt{font:italic 900 28px Saira,system-ui,sans-serif;text-transform:uppercase;m
 a.pill{text-decoration:none}
 @media (max-width:560px){h1.pt{font-size:21px}.logo.xl{width:60px;height:60px;flex-basis:60px}}
 .tx{white-space:normal;word-break:break-word}
+.pks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pk{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:4px;padding:2px 8px;font-size:13px;white-space:nowrap}
+.pk.fut{border-left-color:var(--blue)}
 .shots{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .shot{max-height:220px;max-width:100%;border-radius:6px;border:1px solid var(--line);display:block}
 @media (max-width:560px){.hwrap img{width:64px;height:64px;flex-basis:64px}.wordmark{font-size:22px}.band{font-size:10px}}
@@ -369,11 +373,18 @@ function weeklyScores(){
 }
 
 /* ================= RENDER HELPERS ================= */
-function logo(nick, cls=''){
-  const src = DB.logos[nick];
-  const init = esc(String(nick).slice(0,2).toUpperCase());
-  return src ? `<img class="logo ${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;logo ${cls}&quot;>${init}</span>'">` : `<span class="logo ${cls}">${init}</span>`;
+/* league's own logo files, used when ESPN's logo is missing or broken */
+const LOCAL_LOGOS = { Kenny:'logos/kenny.png', Devaunte:'logos/devaunte.png', Qball:'logos/qball.png', King:'logos/king.png' };
+function logoImg(src, nick, cls=''){
+  const local = LOCAL_LOGOS[nick], init = esc(String(nick).slice(0,2).toUpperCase());
+  const initHtml = `<span class="logo ${cls}">${init}</span>`;
+  const toInit = `this.outerHTML='<span class=&quot;logo ${cls}&quot;>${init}</span>'`;
+  if(!src && !local) return initHtml;
+  if(!src) return `<img class="logo loc ${cls}" src="${local}" alt="" loading="lazy" onerror="${toInit}">`;
+  const onerr = local ? `this.onerror=function(){${toInit}};this.classList.add('loc');this.src='${local}'` : toInit;
+  return `<img class="logo ${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="${onerr}">`;
 }
+function logo(nick, cls=''){ return logoImg(DB.logos[nick], nick, cls); }
 const team = (nick, sub) => `<span class="tm">${logo(nick)}<span>${esc(nick)}${sub?` <span class="mut">${esc(sub)}</span>`:''}</span></span>`;
 
 /* sortable table: cols = [{k,label,l?,fmt?,ns?}], rows = objects */
@@ -571,7 +582,7 @@ function viewDrafts(){
 }
 
 /* ---- Future draft picks (tracker sheet, live) ---- */
-const PICKS = { loaded:false, data:null, err:null };
+const PICKS = { loaded:false, loading:false, data:null, err:null };
 async function loadPicks(){
   try{
     const rows = await sheet(CONFIG.trackerSheet, 'Draft Picks');
@@ -583,16 +594,64 @@ async function loadPicks(){
   }catch(e){ PICKS.err=e.message; }
   PICKS.loaded = true;
 }
+/* Draft capital: 1.01 = 100 points, each later pick ~5.3% less (1.12 = 55, 7.12 ~ 1).
+   Next year's picks use the projected slot from current standings (worst team picks first);
+   later years use that round's average value, discounted 15% per year out. */
+const PICK_K = Math.log(100/55)/11, FUTURE_DISCOUNT = 0.85;
+const pickValue = (round, slot, n=12) => 100*Math.exp(-PICK_K*((round-1)*n + slot - 1));
+const ordRound = r => r+(['th','st','nd','rd'][r]||'th');
+function projectedSlots(){
+  const rows = standingsFor(DB.cur), n = rows.length, out = {};
+  rows.forEach(r=>{ if(r.rank) out[r.nick] = n + 1 - r.rank; });
+  return {slots:out, n:n||12};
+}
+function pickModel(){
+  if(!PICKS.data) return null;
+  const {cols, teams} = PICKS.data;
+  const yrs = [...new Set(cols.map(c=>+c.yr))].sort((a,b)=>a-b), next = yrs[0];
+  const {slots, n} = projectedSlots();
+  const avg = r => { let t=0; for(let k=1;k<=n;k++) t+=pickValue(r,k,n); return t/n; };
+  const model = teams.map(t=>{
+    const name = t.team.replace(/\(([^)]+)\)\s*$/,'').trim(), code = (t.team.match(/\(([^)]+)\)\s*$/)||[])[1];
+    const nick = NAME2NICK[norm(name)] || (code ? nickOf(code) : null) || name;
+    const picks = [];
+    cols.forEach((c,i)=>{ const y=+c.yr, round=parseInt(String(c.label).split(' ')[1])||0; if(!round) return;
+      for(const tok of String(t.picks[i]||'').split(',').map(x=>x.trim()).filter(Boolean)){
+        const orig = nickOf(tok), slot = y===next ? slots[orig] : null;
+        const value = slot ? pickValue(round, slot, n) : avg(round)*Math.pow(FUTURE_DISCOUNT, y-next);
+        picks.push({y, round, tok, orig, slot, value, label: slot ? `${round}.${String(slot).padStart(2,'0')}` : ordRound(round)});
+      } });
+    return {team:t.team, name, code, nick, picks, capital: picks.reduce((a,p)=>a+p.value,0)};
+  });
+  [...model].sort((a,b)=>b.capital-a.capital).forEach((m,i)=>m.rank=i+1);
+  return {yrs, next, n, model};
+}
+function ensurePicks(){ if(!PICKS.loaded && !PICKS.loading){ PICKS.loading=true; loadPicks().then(()=>{PICKS.loading=false; render();}); } return PICKS.loaded; }
+const pickChip = p => `<span class="pk${p.slot?'':' fut'}" title="${esc(p.orig)}'s ${p.y} ${ordRound(p.round)} \u00b7 ${p.value.toFixed(1)} pts">${esc(p.label)} <span class="mut">${esc(p.tok)}</span></span>`;
+function picksSection(nick){
+  if(!ensurePicks()) return `<h2>Draft Picks Owned</h2>` + loadingMsg('draft picks');
+  const M = pickModel(); if(!M) return '';
+  const row = M.model.find(m=>m.nick===nick); if(!row) return '';
+  let html = `<h2>Draft Picks Owned</h2><div class="tiles"><div><span>Draft capital</span><b>${row.capital.toFixed(0)}</b><em>${ordinal(row.rank)} of ${M.model.length}</em></div><div><span>Picks</span><b>${row.picks.length}</b><em>${M.yrs.join('–')}</em></div></div>`;
+  for(const y of M.yrs){ const ps = row.picks.filter(p=>p.y===y).sort((a,b)=>a.round-b.round||(a.slot||99)-(b.slot||99));
+    html += `<div class="card"><b>${y}</b>${y===M.next?' <span class="mut" style="font-size:12px">projected slots from current standings</span>':''}<div class="pks">${ps.length?ps.map(pickChip).join(''):'<span class="mut">No picks</span>'}</div></div>`; }
+  return html + `<p class="note">Chips show the pick (projected slot for next year's draft, or round) and whose original pick it is. <a href="#picks">How capital is calculated</a>.</p>`;
+}
 function viewPicks(){
   if(!PICKS.loaded){ loadPicks().then(render); return '<div class="msg">Loading draft pick tracker…</div>'; }
   if(!PICKS.data) return `<div class="msg err">Couldn't load the pick tracker: ${esc(PICKS.err)}</div>`;
-  const {cols, teams} = PICKS.data;
-  const yrs = [...new Set(cols.map(c=>c.yr))];
-  let html = `<p class="note">Read live from the "Draft Picks" tab of the pick tracker sheet (ESPN doesn't track traded future picks). Each cell lists whose original pick(s) that team holds.</p>`;
-  for(const y of yrs){
-    const cs = cols.map((c,i)=>({...c,i})).filter(c=>c.yr===y);
-    html += `<h2>${esc(y)} Picks</h2><div class="tw"><table><thead><tr><th class="l ns">Team</th>${y===yrs[0]?'<th class="ns">Capital</th>':''}${cs.map(c=>`<th class="ns">${esc(c.label.replace(y+' ',''))}</th>`).join('')}</tr></thead><tbody>${
-      teams.map(t=>`<tr><td class="l">${esc(t.team)}</td>${y===yrs[0]?`<td>${esc(t.cap)}</td>`:''}${cs.map(c=>{const v=t.picks[c.i]; return `<td class="${v?'':'mut'}">${v?esc(v):'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const M = pickModel();
+  let html = `<p class="note">Read live from the "Draft Picks" tab of the pick tracker sheet (ESPN doesn't track traded future picks). Each cell lists whose original pick(s) that team holds; ${M.next} picks show their projected slot from current ${DB.cur} standings (worst record picks first).</p>`;
+  html += `<h2>Draft Capital</h2>` + table('capital', [
+    {k:'rank',label:'#'},{k:'nick',label:'Team',l:1,fmt:(v,r)=>flink(r.nick, team(r.nick, r.name))},{k:'cnt',label:'Picks'},
+    {k:'firsts',label:'1sts'},{k:'capital',label:'Capital',fmt:v=>`<b>${v.toFixed(0)}</b>`}
+  ], M.model.map(m=>({...m, cnt:m.picks.length, firsts:m.picks.filter(p=>p.round===1).length})), 'capital');
+  html += `<p class="note">Capital is the total value of a team's picks. Pick 1.01 is worth 100 points and every later pick is worth about 5% less (1.12 \u2248 55, 2.12 \u2248 30, last pick \u2248 1), so a pick from a team low in the standings is worth more. ${M.next} picks use their projected slot; later years use that round's average value, counted at 85% per year out.</p>`;
+  for(const y of M.yrs){
+    const rounds = [...new Set(M.model.flatMap(m=>m.picks.filter(p=>p.y===y).map(p=>p.round)))].sort((a,b)=>a-b);
+    html += `<h2>${y} Picks</h2><div class="tw"><table><thead><tr><th class="l ns">Team</th>${rounds.map(r=>`<th class="ns">${ordRound(r)}</th>`).join('')}</tr></thead><tbody>${
+      M.model.map(m=>`<tr><td class="l">${flink(m.nick, team(m.nick, m.name))}</td>${rounds.map(r=>{ const ps=m.picks.filter(p=>p.y===y&&p.round===r).sort((a,b)=>(a.slot||99)-(b.slot||99));
+        return `<td>${ps.length?ps.map(p=>`${esc(p.tok)}${p.slot?` <span class="mut">${p.label}</span>`:''}`).join('<br>'):'<span class="mut">\u2014</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
   return html;
 }
@@ -787,7 +846,7 @@ function viewTeamSeason(){
   const years = seasonsList().filter(yy => DB.seasons[yy] && Object.values(DB.seasons[yy].teams).some(x=>ownerNick(yy,x)===nick)).sort();
   const i = years.indexOf(y), prev = years[i-1], next = years[i+1];
   const prevNext = (yy, txt) => { if(!yy) return ''; const tt = Object.values(DB.seasons[yy].teams).find(x=>ownerNick(yy,x)===nick); return `<a class="pill" href="${teamHref(yy,tt.id)}">${txt}</a>`; };
-  let html = `<div class="hero">${lg?`<img class="logo xl" src="${esc(lg)}" alt="">`:`<span class="logo xl">${esc(nick.slice(0,2).toUpperCase())}</span>`}
+  let html = `<div class="hero">${logoImg(lg, nick, 'xl')}
     <div><div class="mut">${y} season · ${prevNext(prev,'◂ '+prev)} ${prevNext(next,next+' ▸')}</div>
     <h1 class="pt">${esc(t.name)}</h1>
     <div>Owner: ${flink(nick, `<b>${esc(nick)}</b>`)}</div></div></div>`;
@@ -812,6 +871,8 @@ function viewTeamSeason(){
     {k:'res',label:'',ns:1,fmt:v=>v?`<b class="${v==='W'?'pos':v==='L'?'neg':''}">${v}</b>`:'<span class="mut">—</span>'},
     {k:'pf',label:'PF',ns:1,fmt:f1},{k:'pa',label:'PA',ns:1,fmt:f1},{k:'rec',label:'Rec',ns:1}
   ], sched, null);
+
+  if(y===DB.cur) html += picksSection(nick);
 
   // roster
   const D = seasonData(y);
@@ -869,6 +930,7 @@ function viewFranchise(){
     <div><span>Playoffs</span><b>${P.w}-${P.l}</b><em>${seasons.filter(x=>x.result!=='Missed playoffs'&&x.result!=='—').length} appearances</em></div>
     <div><span>Titles</span><b>${titles.length?'🏆'.repeat(titles.length):'0'}</b><em>${titles.join(', ')}</em></div>
     <div><span>Points/Game</span><b>${f1(R.pf/(R.g||1))}</b><em>${f1(R.pa/(R.g||1))} against</em></div></div>`;
+  if(seasons[0].y===DB.cur) html += picksSection(nick);
   html += `<h2>Season by Season</h2>` + table('fr-seasons', [
     {k:'y',label:'Year',fmt:(v,r)=>tlink(v,r.tid,`<b>${v}</b>`)},{k:'name',label:'Team',l:1,fmt:(v,r)=>tlink(r.y,r.tid,esc(v))},
     {k:'w',label:'W-L',fmt:(v,r)=>`${r.w}-${r.l}${r.t?'-'+r.t:''}`},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},
@@ -945,23 +1007,27 @@ function viewPlayers(){
   const ldTeams = [...new Set(all.flatMap(p=>p.s.filter(s=>s[4]!=null).map(s=>nickIn(s[0],s[1]))))].sort();
   const ldPositions = [...new Set(all.map(p=>POS[p.pos]).filter(Boolean))].sort((a,b)=>posRank(a)-posRank(b));
   const opt = (key, val, label) => `<option value="${esc(val)}" ${String(STATE[key])===String(val)?'selected':''}>${esc(label)}</option>`;
-  const leaders = all.map(p=>{
+  const leadersAll = all.map(p=>{
     if(STATE.ldPos!=='all' && POS[p.pos]!==STATE.ldPos) return null;
     const rs = p.s.filter(s=>s[4]!=null && (STATE.ldYear==='all'||s[0]===+STATE.ldYear) && (STATE.ldTeam==='all'||nickIn(s[0],s[1])===STATE.ldTeam));
     if(!rs.length) return null;
     const sp = rs.reduce((a,s)=>a+s[4],0), gs = rs.reduce((a,s)=>a+s[3],0);
     return sp>0 ? {pid:p.pid, n:p.n, pos:p.pos, pro:p.pro, sp, gs, ppg:gs?sp/gs:0, teams:[...new Set(rs.map(s=>nickIn(s[0],s[1])))].join(', ')} : null;
-  }).filter(Boolean).sort((a,b)=>b.sp-a.sp).slice(0,25);
+  }).filter(Boolean);
+  const ldSt = TABLES['pl-leaders'] ??= {k:'sp', d:true};
+  const minStarts = STATE.ldYear==='all' ? 10 : 4;
+  const leadersSorted = (ldSt.k==='ppg' ? leadersAll.filter(r=>r.gs>=minStarts) : leadersAll)
+    .sort((a,b)=>{ const c=(a[ldSt.k]??0)-(b[ldSt.k]??0); return ldSt.d?-c:c; }).slice(0,25);
+  const leaders = leadersSorted;
   const scope = [STATE.ldPos!=='all'?STATE.ldPos+'s':'', STATE.ldTeam!=='all'?`for ${STATE.ldTeam}`:'', STATE.ldYear!=='all'?`in ${STATE.ldYear}`:'(all-time)'].filter(Boolean).join(' ');
-  delete TABLES['pl-leaders'];
   html += `<h2>Leaders</h2><div class="controls">
       <select data-state="ldPos">${opt('ldPos','all','All positions')}${ldPositions.map(x=>opt('ldPos',x,x)).join('')}</select>
       <select data-state="ldTeam">${opt('ldTeam','all','All teams')}${ldTeams.map(x=>opt('ldTeam',x,x)).join('')}</select>
       <select data-state="ldYear">${opt('ldYear','all','All-time')}${ldYears.map(x=>opt('ldYear',x,x)).join('')}</select></div>
-    <p class="note">Points scored in UDFFL starting lineups ${esc(scope)} · 2018–present (earlier seasons have no weekly lineups).</p>` + table('pl-leaders', [
+    <p class="note">Points scored in UDFFL starting lineups ${esc(scope)} · 2018–present (earlier seasons have no weekly lineups). Tap Starts, Pts or PPG to sort${ldSt.k==='ppg'?` \u00b7 PPG needs at least ${minStarts} starts`:''}.</p>` + table('pl-leaders', [
     {k:'rk',label:'#',ns:1,fmt:(v,r,i)=>i+1},{k:'logo',label:'',ns:1,fmt:(v,r)=>teamBadge(r.pos,r.pro,r.pid)},{k:'n',label:'Player',l:1,ns:1,fmt:(v,r)=>plink(r.pid,v)},{k:'posL',label:'Pos',ns:1,fmt:(v,r)=>POS[r.pos]||''},
-    {k:'gs',label:'Starts',ns:1},{k:'sp',label:'Pts',ns:1,fmt:v=>`<b>${f1(v)}</b>`},{k:'ppg',label:'PPG',ns:1,fmt:v=>v?f1(v):'—'},{k:'teams',label:STATE.ldTeam==='all'?'Teams':'Team',l:1,ns:1}
-  ], leaders, null) + (leaders.length?'':'<div class="msg">No players match those filters.</div>');
+    {k:'gs',label:'Starts'},{k:'sp',label:'Pts',fmt:v=>`<b>${f1(v)}</b>`},{k:'ppg',label:'PPG',fmt:v=>v?f1(v):'—'},{k:'teams',label:STATE.ldTeam==='all'?'Teams':'Team',l:1,ns:1}
+  ], leaders, 'sp') + (leaders.length?'':'<div class="msg">No players match those filters.</div>');
   html += `<h2>Best Single Games</h2>` + table('pl-top', [
     {k:'rk',label:'#',ns:1,fmt:(v,r,i)=>i+1},{k:'logo',label:'',ns:1,fmt:(v,r)=>teamBadge(PD.p[r.pid]?.pos,PD.p[r.pid]?.pro,r.pid)},{k:'name',label:'Player',l:1,ns:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pts',label:'Pts',ns:1,fmt:v=>`<b>${f1(v)}</b>`},
     {k:'when',label:'When',ns:1},{k:'nick',label:'For',l:1,ns:1,fmt:(v,r)=>tlink(r.y,r.tid,esc(v))}
