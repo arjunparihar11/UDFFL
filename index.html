@@ -374,7 +374,7 @@ function weeklyScores(){
 
 /* ================= RENDER HELPERS ================= */
 /* league's own logo files, used when ESPN's logo is missing or broken */
-const LOCAL_LOGOS = { Kenny:'logos/kenny.png', Devaunte:'logos/devaunte.png', Qball:'logos/qball.png', King:'logos/king.png' };
+const LOCAL_LOGOS = { Kenny:'logos/kenny.png', Devaunte:'logos/devaunte.png', Qball:'logos/qball.png', King:'logos/king.png', Vivek:'logos/vivek.png' };
 function logoImg(src, nick, cls=''){
   const local = LOCAL_LOGOS[nick], init = esc(String(nick).slice(0,2).toUpperCase());
   const initHtml = `<span class="logo ${cls}">${init}</span>`;
