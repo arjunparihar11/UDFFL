@@ -68,6 +68,17 @@ select:focus{outline:2px solid var(--blue)}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px 40px;border-top:3px solid var(--green);background:var(--black);margin-top:20px}
 footer img{width:44px;height:44px;display:block;margin:0 auto 8px;opacity:.9}
 a{color:var(--link)}
+a.tl{color:inherit;text-decoration:none}a.tl:hover{color:var(--green);text-decoration:underline}
+a.cardlink{display:block;color:inherit;text-decoration:none;transition:transform .1s,border-color .1s}a.cardlink:hover{border-left-color:var(--blue);transform:translateY(-2px)}
+.go{color:var(--link);cursor:pointer}
+.hero{display:flex;gap:16px;align-items:center;margin:4px 0 14px}
+.logo.xl{width:84px;height:84px;flex:0 0 84px;font-size:20px;border-width:3px}
+h1.pt{font:italic 900 28px Saira,system-ui,sans-serif;text-transform:uppercase;margin:2px 0 4px;line-height:1.1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tiles>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
+.tiles span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.tiles b{font:italic 900 22px Saira,system-ui,sans-serif}.tiles b.sm{font-size:15px}.tiles em{color:var(--muted);font-style:normal;font-size:12px}
+a.pill{text-decoration:none}
+@media (max-width:560px){h1.pt{font-size:21px}.logo.xl{width:60px;height:60px;flex-basis:60px}}
 .tx{white-space:normal;word-break:break-word}
 .shots{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .shot{max-height:220px;max-width:100%;border-radius:6px;border:1px solid var(--line);display:block}
@@ -379,9 +390,10 @@ document.addEventListener('click', e=>{
 const VIEWS = {
   home:{label:'Home', fn:viewHome}, standings:{label:'Standings', fn:viewStandings}, records:{label:'All-Time Records', fn:viewRecords},
   scores:{label:'Top Scores', fn:viewScores}, h2h:{label:'Head-to-Head', fn:viewH2H}, champs:{label:'Champions', fn:viewChamps},
-  drafts:{label:'Drafts', fn:viewDrafts}, picks:{label:'Draft Picks', fn:viewPicks}, trades:{label:'Trades', fn:viewTrades}, teams:{label:'Teams', fn:viewTeams}
+  drafts:{label:'Drafts', fn:viewDrafts}, picks:{label:'Draft Picks', fn:viewPicks}, trades:{label:'Trades', fn:viewTrades}, teams:{label:'Teams', fn:viewTeams}, players:{label:'Players', fn:()=>viewPlayers()},
+  team:{hidden:1, tab:'teams', fn:()=>viewTeamSeason()}, franchise:{hidden:1, tab:'teams', fn:()=>viewFranchise()}, player:{hidden:1, tab:'players', fn:()=>viewPlayer()}
 };
-let STATE = { view:'home', year:null, scoreYear:'all', scoreOwner:'all', scoreSort:'high', scoreType:'all', draftYear:null, tradeYear:null };
+let STATE = { args:[], pq:'', view:'home', year:null, scoreYear:'all', scoreOwner:'all', scoreSort:'high', scoreType:'all', draftYear:null, tradeYear:null };
 
 function viewHome(){
   const s = DB.seasons[DB.cur];
@@ -413,7 +425,7 @@ function viewHome(){
   for(const d of divs){
     const rows = st.filter(r=>d.id===null || r.div===d.id).sort((a,b)=>(a.rank||99)-(b.rank||99));
     html += `<div class="mut" style="margin:6px 0">${esc(d.name)}</div>` + table('home-'+d.id, [
-      {k:'rank',label:s.complete?'Finish':'Seed'},{k:'name',label:'Team',l:1,fmt:(v,r)=>team(r.nick,r.name)},
+      {k:'rank',label:s.complete?'Finish':'Seed'},{k:'name',label:'Team',l:1,fmt:(v,r)=>tlink(DB.cur,r.tid,team(r.nick,r.name))},
       {k:'w',label:'W'},{k:'l',label:'L'},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},{k:'dif',label:'DIF',fmt:sgn}
     ], rows.map(r=>({...r,dif:r.pf-r.pa})), 'rank', false);
   }
@@ -435,7 +447,7 @@ function viewStandings(){
   if(!rows.length) return html + `<div class="msg">No data for ${y}.</div>`;
   html += `<p class="note">${y<CONFIG.espnFrom?'From ESPN league history. ':''}Rank is final finish${s&&!s.complete?' (season in progress: ESPN playoff seed)':''}.</p>`;
   html += table('standings', [
-    {k:'rank',label:'RK'},{k:'nick',label:'Team',l:1,fmt:(v,r)=>team(r.nick,r.name)},{k:'w',label:'W'},{k:'l',label:'L'},
+    {k:'rank',label:'RK'},{k:'nick',label:'Team',l:1,fmt:(v,r)=>tlink(y,r.tid,team(r.nick,r.name))},{k:'w',label:'W'},{k:'l',label:'L'},
     {k:'p',label:'%',fmt:(v,r)=>pct(r.w,r.l,r.t)},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},
     {k:'pfg',label:'PF/G',fmt:f1},{k:'pag',label:'PA/G',fmt:f1},{k:'dif',label:'DIF',fmt:sgn}
   ], rows.map(r=>({...r,p:(r.w+(r.t||0)/2)/(r.g||1),pfg:r.pf/(r.g||1),pag:r.pa/(r.g||1),dif:r.pf-r.pa})), 'rank', false);
@@ -666,14 +678,255 @@ function viewTeams(){
   const current = s ? Object.values(s.teams).sort((a,b)=>a.name.localeCompare(b.name)) : [];
   const meta = Object.fromEntries(TEAMS.filter(t=>t.current).map(t=>[t.nick,t]));
   let html = `<h2>Current Teams</h2><div class="grid">${current.map(t=>{ const r=R[t.nick]||{w:0,l:0}, p=P[t.nick]||{cw:0,w:0,l:0}, m=meta[t.nick];
-    return `<div class="card"><div class="tm">${logo(t.nick,'lg')}<div><b>${esc(t.name)}</b><div class="mut">${esc(t.nick)}${m?` · ${esc(m.years)}`:''}</div></div></div>
+    return `<a class="card cardlink" href="#franchise/${encodeURIComponent(t.nick)}"><div class="tm">${logo(t.nick,'lg')}<div><b>${esc(t.name)}</b><div class="mut">${esc(t.nick)}${m?` · ${esc(m.years)}`:''}</div></div></div>
       <div style="margin-top:10px;font-size:13px">All-time ${r.w}-${r.l} · Playoffs ${p.w}-${p.l}${p.cw?` · <span class="champ">${p.cw}× champ</span>`:''}</div>
-      ${m?.former?`<div class="mut" style="font-size:12px">Formerly: ${esc(m.former)}</div>`:''}</div>`; }).join('')}</div>`;
-  html += `<h2>Defunct Teams</h2>` + table('defunct', [
-    {k:'name',label:'Name',l:1},{k:'nick',label:'Owner',l:1},{k:'years',label:'Years'},{k:'rec',label:'Record',ns:1},{k:'former',label:'Former',l:1,fmt:v=>v?esc(v):'<span class="mut">—</span>'}
+      ${m?.former?`<div class="mut" style="font-size:12px">Formerly: ${esc(m.former)}</div>`:''}<div class="mut" style="font-size:12px;margin-top:6px">${esc(String(DB.cur))} season ▸ <span class="go" data-href="#team/${DB.cur}/${t.id}">roster &amp; stats</span></div></a>`; }).join('')}</div>`;
+  html = `<p class="note">Tap a team for its franchise page: every season, records, and its best players. Each season links to a full roster with stats.</p>` + html + `<h2>Defunct Teams</h2>` + table('defunct', [
+    {k:'name',label:'Name',l:1,fmt:(v,r)=>flink(r.nick,esc(v))},{k:'nick',label:'Owner',l:1,fmt:v=>flink(v)},{k:'years',label:'Years'},{k:'rec',label:'Record',ns:1},{k:'former',label:'Former',l:1,fmt:v=>v?esc(v):'<span class="mut">—</span>'}
   ], TEAMS.filter(t=>!t.current).map(t=>({...t,rec:R[t.nick]?`${R[t.nick].w}-${R[t.nick].l}`:'—'})), null);
   return html;
 }
+
+
+/* ================= HISTORY DATA (data/*.json, built by the league bot) ================= */
+const SLOT = {0:'QB',1:'TQB',2:'RB',3:'RB/WR',4:'WR',5:'WR/TE',6:'TE',7:'SFLEX',8:'DT',9:'DE',10:'LB',11:'DL',12:'CB',13:'S',14:'DB',15:'DP',16:'D/ST',17:'K',18:'P',19:'HC',20:'Bench',21:'IR',23:'FLEX',24:'ER'};
+const BENCH = new Set([20,21]);
+const HIST = { seasons:{}, players:null, pending:{} };
+function need(key, url, store){
+  if(store() !== undefined || HIST.pending[key]) return;
+  HIST.pending[key] = fetch(url, {cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
+    .then(j=>{ if(key==='players') HIST.players = j||false; else HIST.seasons[key] = j||false; delete HIST.pending[key]; render(); });
+}
+const seasonData = y => { const v = HIST.seasons[y]; if(v===undefined) need(y, `data/${y}.json`, ()=>HIST.seasons[y]); return v; };
+const playersData = () => { const v = HIST.players; if(v===null) { HIST.players = undefined; } if(HIST.players===undefined) need('players','data/players.json',()=>HIST.players); return HIST.players; };
+const loadingMsg = what => `<div class="msg">Loading ${what}…</div>`;
+const noData = `<div class="msg">Player data isn't published yet. The league bot creates the <b>data/</b> folder (see the bot README).</div>`;
+
+const nickIn = (y, tid, wk) => { const s=DB.seasons[y]; const t=s?.teams[tid]; return t ? ownerNick(y, t, wk) : '?'; };
+const teamHref = (y, tid) => `#team/${y}/${tid}`;
+const tlink = (y, tid, label) => `<a class="tl" href="${teamHref(y,tid)}">${label}</a>`;
+const plink = (pid, name) => `<a class="tl" href="#player/${pid}">${esc(name)}</a>`;
+const flink = (nick, label) => `<a class="tl" href="#franchise/${encodeURIComponent(nick)}">${label ?? esc(nick)}</a>`;
+const pyth = (pf, pa, g) => { const e=2.37; return pf+pa ? g * Math.pow(pf,e)/(Math.pow(pf,e)+Math.pow(pa,e)) : 0; };
+const ordinal = n => n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+
+/* stat line from a stats object */
+function statLine(st){
+  if(!st) return '';
+  const p=[], v=k=>st[k]||0;
+  if(st.pa||st.py) p.push(`${v('pc')}/${v('pa')}, ${v('py')} yds, ${v('ptd')} TD${st.int?`, ${st.int} INT`:''}`);
+  if(st.ra||st.ry) p.push(`${v('ra')}-${v('ry')} rush${st.rtd?`, ${st.rtd} TD`:''}`);
+  if(st.rec||st.rey||st.tg) p.push(`${v('rec')}/${v('tg')} for ${v('rey')} rec${st.retd?`, ${st.retd} TD`:''}`);
+  const d=[]; if(st.tk) d.push(`${st.tk} tkl`); if(st.sk) d.push(`${st.sk} sck`); if(st.di) d.push(`${st.di} INT`); if(st.ff) d.push(`${st.ff} FF`); if(st.fr) d.push(`${st.fr} FR`); if(st.pd) d.push(`${st.pd} PD`);
+  if(d.length) p.push(d.join(', '));
+  if(st.fgm||st.fga||st.xpm) p.push(`${v('fgm')}/${v('fga')} FG, ${v('xpm')} XP`);
+  if(st.fl) p.push(`${st.fl} fum lost`);
+  return p.join(' · ');
+}
+const addStats = (a, st) => { if(st) for(const [k,v] of Object.entries(st)) a[k]=(a[k]||0)+v; return a; };
+
+/* season summary for one team (record, ranks, playoff result) */
+function teamSeasonSummary(y, tid){
+  const s = DB.seasons[y]; if(!s) return null;
+  const rows = standingsFor(y), r = rows.find(x=>x.tid===tid); if(!r) return null;
+  const pfRank = [...rows].sort((a,b)=>b.pf-a.pf).findIndex(x=>x.tid===tid)+1;
+  const paRank = [...rows].sort((a,b)=>a.pa-b.pa).findIndex(x=>x.tid===tid)+1;
+  const po = s.games.filter(g=>g.type==='po'&&g.away&&(g.home.tid===tid||g.away.tid===tid));
+  const doneG = g => g.winner && g.winner!=='UNDECIDED';
+  const lost = po.find(g=>doneG(g)&&((g.winner==='HOME')!==(g.home.tid===tid)));
+  const won = po.find(g=>g.stage===0&&doneG(g)&&((g.winner==='HOME')===(g.home.tid===tid)));
+  const stageName = st => ['Championship','Round 2','Round 1'][st]||'Playoffs';
+  let result = won ? '🏆 League Champion' : lost ? (lost.stage===0 ? 'Lost Championship' : `Lost in ${stageName(lost.stage)}`) : po.length ? 'In the playoffs' : (s.complete ? 'Missed playoffs' : '—');
+  if(!po.length && s.games.some(g=>g.type==='po'&&(g.home?.tid===tid)&&!g.away)) result = lost ? result : 'Bye, then playoffs';
+  const xw = pyth(r.pf, r.pa, r.g);
+  return {...r, pfRank, paRank, result, xw, xl:r.g-xw, n:rows.length};
+}
+
+function viewTeamSeason(){
+  const [y, tid] = STATE.args.map(Number);
+  const s = DB.seasons[y];
+  if(!s || !s.teams[tid]) return `<div class="msg">No team ${tid} in ${y}.</div>`;
+  const t = s.teams[tid], nick = ownerNick(y, t), sum = teamSeasonSummary(y, tid);
+  const lg = t.logo || DB.logos[nick];
+  const years = seasonsList().filter(yy => DB.seasons[yy] && Object.values(DB.seasons[yy].teams).some(x=>ownerNick(yy,x)===nick)).sort();
+  const i = years.indexOf(y), prev = years[i-1], next = years[i+1];
+  const prevNext = (yy, txt) => { if(!yy) return ''; const tt = Object.values(DB.seasons[yy].teams).find(x=>ownerNick(yy,x)===nick); return `<a class="pill" href="${teamHref(yy,tt.id)}">${txt}</a>`; };
+  let html = `<div class="hero">${lg?`<img class="logo xl" src="${esc(lg)}" alt="">`:`<span class="logo xl">${esc(nick.slice(0,2).toUpperCase())}</span>`}
+    <div><div class="mut">${y} season · ${prevNext(prev,'◂ '+prev)} ${prevNext(next,next+' ▸')}</div>
+    <h1 class="pt">${esc(t.name)}</h1>
+    <div>Owner: ${flink(nick, `<b>${esc(nick)}</b>`)}</div></div></div>`;
+  if(sum) html += `<div class="tiles">
+      <div><span>Record</span><b>${sum.w}-${sum.l}${sum.t?'-'+sum.t:''}</b><em>${sum.rank?`${ordinal(sum.rank)} of ${sum.n}`:''}</em></div>
+      <div><span>Points For</span><b>${f1(sum.pf)}</b><em>${ordinal(sum.pfRank)} · ${f1(sum.pf/(sum.g||1))}/g</em></div>
+      <div><span>Points Against</span><b>${f1(sum.pa)}</b><em>${ordinal(sum.paRank)} fewest · ${f1(sum.pa/(sum.g||1))}/g</em></div>
+      <div><span>Expected W-L</span><b>${sum.xw.toFixed(1)}-${sum.xl.toFixed(1)}</b><em>${(sum.w-sum.xw)>=0?'+':''}${(sum.w-sum.xw).toFixed(1)} luck</em></div>
+      <div><span>Playoffs</span><b class="sm">${esc(sum.result)}</b></div></div>
+    <p class="note">Expected W-L is the Pythagorean record: what the team "should" be from points for and against (exponent 2.37). Luck = actual wins minus expected.</p>`;
+
+  // schedule & results
+  const games = s.games.filter(g=>g.away && (g.home.tid===tid || g.away.tid===tid)).sort((a,b)=>a.week-b.week);
+  let w=0,l=0,tt=0;
+  const sched = games.map(g=>{ const home=g.home.tid===tid, me=home?g.home:g.away, op=home?g.away:g.home;
+    const fin = g.winner && g.winner!=='UNDECIDED'; const res = !fin?'':g.winner==='TIE'?'T':((g.winner==='HOME')===home?'W':'L');
+    if(g.type==='reg'&&fin){ if(res==='W')w++; else if(res==='L')l++; else tt++; }
+    return {week:g.week, type:g.type, opp:op.tid, oppNick:nickIn(y,op.tid,g.week), res, pf:me.live??me.pts, pa:op.live??op.pts, rec:g.type==='reg'&&fin?`${w}-${l}${tt?'-'+tt:''}`:''}; });
+  html += `<h2>Schedule &amp; Results</h2>` + table('ts-sched', [
+    {k:'week',label:'Wk',ns:1,fmt:(v,r)=>`${v}${r.type!=='reg'?` <span class="pill">${r.type==='po'?'PO':'Cons'}</span>`:''}`},
+    {k:'oppNick',label:'Opponent',l:1,ns:1,fmt:(v,r)=>tlink(y,r.opp,team(v, s.teams[r.opp]?.name))},
+    {k:'res',label:'',ns:1,fmt:v=>v?`<b class="${v==='W'?'pos':v==='L'?'neg':''}">${v}</b>`:'<span class="mut">—</span>'},
+    {k:'pf',label:'PF',ns:1,fmt:f1},{k:'pa',label:'PA',ns:1,fmt:f1},{k:'rec',label:'Rec',ns:1}
+  ], sched, null);
+
+  // roster
+  const D = seasonData(y);
+  html += `<h2>Roster &amp; Stats</h2>`;
+  if(D===undefined) return html + loadingMsg('roster');
+  if(!D) return html + noData;
+  if(D.final){
+    const rows = D.final.filter(r=>r[0]===tid).map(([,pid,pts,st])=>{ const p=D.players[pid]||[]; return {pid, name:p[0]||pid, pos:POS[p[1]]||'', pts, line:statLine(st)}; });
+    html += `<p class="note">ESPN only kept end-of-season rosters for ${y}: this is the final roster with each player's full-season stats.</p>` + table('ts-final', [
+      {k:'name',label:'Player',l:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pos',label:'Pos'},{k:'pts',label:'Season Pts',fmt:f1},{k:'line',label:'Season stats',l:1,ns:1}
+    ], rows, 'pts');
+    return html;
+  }
+  const per = {}; const weeks = Object.keys(D.w).map(Number).sort((a,b)=>a-b); const topW=[]; let bench=0;
+  for(const wk of weeks) for(const [ti,slot,pid,pts,st] of D.w[wk]){ if(ti!==tid) continue;
+    const p = per[pid] ??= {pid, wks:[], gs:0, sp:0, tp:0, st:{}};
+    p.wks.push(wk); p.tp += pts||0; addStats(p.st, st);
+    if(BENCH.has(slot)) bench += slot===20 ? (pts||0) : 0; else { p.gs++; p.sp += pts||0; if(pts) topW.push({pid, wk, pts, st}); }
+  }
+  const span = wks => { const r=[]; let a=wks[0], b=wks[0]; for(const x of wks.slice(1)){ if(x===b+1) b=x; else { r.push(a===b?a:`${a}–${b}`); a=b=x; } } r.push(a===b?a:`${a}–${b}`); return r.join(', '); };
+  const rows = Object.values(per).map(p=>{ const info=D.players[p.pid]||[]; return {...p, name:info[0]||p.pid, pos:POS[info[1]]||'', nfl:PRO[info[2]]??'', span:span(p.wks), ppg:p.gs?p.sp/p.gs:0, line:statLine(p.st)}; });
+  html += `<p class="note">Built week by week from ESPN lineups, so players who came and went mid-season are included. "Weeks" shows when they were on the roster; points count only weeks they started. Bench points left: <b>${f1(bench)}</b>.</p>` + table('ts-roster', [
+    {k:'name',label:'Player',l:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pos',label:'Pos'},{k:'nfl',label:'NFL'},{k:'span',label:'Weeks',ns:1},
+    {k:'gs',label:'GS'},{k:'sp',label:'Pts',fmt:f1},{k:'ppg',label:'PPG',fmt:v=>v?f1(v):'—'},{k:'tp',label:'All Pts',fmt:f1},{k:'line',label:'Stats while on team',l:1,ns:1}
+  ], rows, 'sp');
+  html += `<h2>Top Performances</h2>` + table('ts-top', [
+    {k:'name',label:'Player',l:1,ns:1,fmt:(v,r)=>plink(r.pid,v)},{k:'wk',label:'Wk',ns:1},{k:'pts',label:'Pts',ns:1,fmt:v=>`<b>${f1(v)}</b>`},{k:'line',label:'Line',l:1,ns:1}
+  ], topW.sort((a,b)=>b.pts-a.pts).slice(0,8).map(x=>({...x, name:(D.players[x.pid]||[])[0]||x.pid, line:statLine(x.st)})), null);
+  return html;
+}
+
+function viewFranchise(){
+  const nick = decodeURIComponent(STATE.args[0]||'');
+  const seasons = seasonsList().map(y=>{ const s=DB.seasons[y]; const t=s&&Object.values(s.teams).find(x=>ownerNick(y,x)===nick); if(!t) return null;
+    const sum = teamSeasonSummary(y, t.id); return sum ? {y, tid:t.id, name:t.name, ...sum} : null; }).filter(Boolean);
+  if(!seasons.length) return `<div class="msg">No seasons found for ${esc(nick)}.</div>`;
+  const {reg, po} = allTime(); const R = reg.find(x=>x.nick===nick)||{w:0,l:0,t:0,pf:0,pa:0,g:0}, P = po.find(x=>x.nick===nick)||{w:0,l:0,cw:0};
+  const titles = seasons.filter(x=>x.result.startsWith('🏆')).map(x=>x.y);
+  const meta = TEAMS.find(t=>t.nick===nick);
+  const xw = seasons.reduce((a,x)=>a+x.xw,0);
+  let html = `<div class="hero">${logo(nick,'xl')}<div><div class="mut">Franchise · ${esc(meta?.years||`${seasons.at(-1).y}–${seasons[0].y}`)}</div><h1 class="pt">${esc(seasons[0].name)}</h1><div>Owner <b>${esc(nick)}</b>${meta?.former?` · formerly ${esc(meta.former)}`:''}</div></div></div>
+  <div class="tiles"><div><span>Record</span><b>${R.w}-${R.l}${R.t?'-'+R.t:''}</b><em>${pct(R.w,R.l,R.t)}</em></div>
+    <div><span>Expected</span><b>${xw.toFixed(0)}-${(R.g-xw).toFixed(0)}</b><em>${R.w-xw>=0?'+':''}${(R.w-xw).toFixed(1)} luck</em></div>
+    <div><span>Playoffs</span><b>${P.w}-${P.l}</b><em>${seasons.filter(x=>x.result!=='Missed playoffs'&&x.result!=='—').length} appearances</em></div>
+    <div><span>Titles</span><b>${titles.length?'🏆'.repeat(titles.length):'0'}</b><em>${titles.join(', ')}</em></div>
+    <div><span>Points/Game</span><b>${f1(R.pf/(R.g||1))}</b><em>${f1(R.pa/(R.g||1))} against</em></div></div>`;
+  html += `<h2>Season by Season</h2>` + table('fr-seasons', [
+    {k:'y',label:'Year',fmt:(v,r)=>tlink(v,r.tid,`<b>${v}</b>`)},{k:'name',label:'Team',l:1,fmt:(v,r)=>tlink(r.y,r.tid,esc(v))},
+    {k:'w',label:'W-L',fmt:(v,r)=>`${r.w}-${r.l}${r.t?'-'+r.t:''}`},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},
+    {k:'xw',label:'xW-L',fmt:(v,r)=>`${v.toFixed(1)}-${r.xl.toFixed(1)}`},{k:'rank',label:'Finish',fmt:(v,r)=>v?ordinal(v):'—'},{k:'result',label:'Playoffs',l:1,ns:1}
+  ], seasons, 'y');
+  const PD = playersData();
+  if(PD){
+    const legends = {};
+    for(const [pid,p] of Object.entries(PD.p)) for(const r of p.s){ if(nickIn(r[0],r[1])!==nick) continue; const L = legends[pid] ??= {pid, name:p.n, pos:POS[p.pos]||'', sp:0, gs:0, ys:new Set()}; L.sp += r[4]||0; L.gs += r[3]||0; L.ys.add(r[0]); }
+    html += `<h2>Franchise Leaders</h2><p class="note">Most points scored in this owner's starting lineups (2018–present; earlier seasons have no weekly lineups).</p>` + table('fr-legends', [
+      {k:'name',label:'Player',l:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pos',label:'Pos'},{k:'gs',label:'Starts'},{k:'sp',label:'Pts',fmt:f1},{k:'yrs',label:'Seasons',l:1,ns:1}
+    ], Object.values(legends).map(L=>({...L, yrs:[...L.ys].sort().join(', ')})).sort((a,b)=>b.sp-a.sp).slice(0,15), 'sp');
+  }
+  return html;
+}
+
+function viewPlayer(){
+  const pid = STATE.args[0], PD = playersData();
+  if(PD===undefined) return loadingMsg('player');
+  if(!PD) return noData;
+  const p = PD.p[pid]; if(!p) return `<div class="msg">Player not found.</div>`;
+  const rows = p.s.map(([y,tid,gp,gs,sp,tp,fo])=>({y, tid, nick:nickIn(y,tid), name:DB.seasons[y]?.teams[tid]?.name||'', gp, gs, sp, tp, fo, ppg: gs ? sp/gs : null}));
+  const owners = [...new Set(rows.map(r=>r.nick))];
+  const tot = rows.reduce((a,r)=>({gs:a.gs+(r.gs||0), sp:a.sp+(r.sp||0)}),{gs:0,sp:0});
+  const best = PD.top.filter(t=>String(t[3])===String(pid));
+  let html = `<div class="hero"><span class="logo xl">${esc(POS[p.pos]||'?')}</span><div><div class="mut">${esc(POS[p.pos]||'')} · ${esc(PRO[p.pro]??'')}</div><h1 class="pt">${esc(p.n)}</h1>
+    <div>UDFFL teams: ${owners.map(n=>flink(n)).join(', ')}</div></div></div>
+    <div class="tiles"><div><span>Seasons</span><b>${new Set(rows.map(r=>r.y)).size}</b><em>${rows[0].y}–${rows.at(-1).y}</em></div>
+    <div><span>Starts</span><b>${tot.gs}</b><em>2018–present</em></div><div><span>Points as starter</span><b>${f1(tot.sp)}</b><em>${tot.gs?f1(tot.sp/tot.gs)+' per start':''}</em></div>
+    <div><span>Owners</span><b>${owners.length}</b><em>${owners.length>1?'well traveled':'one-team player'}</em></div></div>`;
+  html += `<h2>Season by Season</h2>` + table('pl-seasons', [
+    {k:'y',label:'Year',fmt:(v,r)=>tlink(v,r.tid,`<b>${v}</b>`)},{k:'nick',label:'UDFFL Team',l:1,fmt:(v,r)=>tlink(r.y,r.tid,team(v,r.name))},
+    {k:'gp',label:'Wks',fmt:(v,r)=>r.fo?'<span class="mut">final</span>':v},{k:'gs',label:'GS',fmt:v=>v??'—'},{k:'sp',label:'Pts',fmt:v=>v==null?'—':f1(v)},
+    {k:'ppg',label:'PPG',fmt:v=>v==null?'—':f1(v)},{k:'tp',label:'All Pts',fmt:(v,r)=>f1(v)+(r.fo?' <span class="mut">season</span>':'')}
+  ], rows, null);
+  // game log
+  const logYears = [...new Set(rows.filter(r=>!r.fo).map(r=>r.y))].sort((a,b)=>b-a);
+  if(logYears.length){
+    if(!logYears.includes(+STATE.plYear)) STATE.plYear = logYears[0];
+    const y = +STATE.plYear, D = seasonData(y);
+    html += `<h2>Game Log</h2><div class="controls">${yearSelect('plYear', logYears)}</div>`;
+    if(D===undefined) html += loadingMsg('game log');
+    else if(D){
+      const s = DB.seasons[y]; const log=[];
+      for(const wk of Object.keys(D.w).map(Number).sort((a,b)=>a-b)) for(const [tid,slot,id,pts,st] of D.w[wk]){ if(String(id)!==String(pid)) continue;
+        const g = s?.games.find(g=>g.week===wk && g.away && (g.home.tid===tid||g.away.tid===tid));
+        const home = g?.home.tid===tid, op = g ? (home?g.away:g.home) : null;
+        const res = !g||!g.winner||g.winner==='UNDECIDED' ? '' : g.winner==='TIE' ? 'T' : ((g.winner==='HOME')===home?'W':'L');
+        log.push({wk, tid, nick:nickIn(y,tid,wk), slot, started:!BENCH.has(slot), pts, line:statLine(st), opp:op?.tid, oppNick:op?nickIn(y,op.tid,wk):'', res, score:g?`${f1(home?g.home.pts:g.away.pts)}–${f1(home?g.away.pts:g.home.pts)}`:''}); }
+      html += table('pl-log', [
+        {k:'wk',label:'Wk',ns:1},{k:'nick',label:'Team',l:1,ns:1,fmt:(v,r)=>tlink(y,r.tid,esc(v))},
+        {k:'oppNick',label:'Opp',l:1,ns:1,fmt:(v,r)=>r.opp?tlink(y,r.opp,esc(v)):'<span class="mut">—</span>'},
+        {k:'res',label:'Result',ns:1,fmt:(v,r)=>v?`<b class="${v==='W'?'pos':v==='L'?'neg':''}">${v}</b> ${r.score}`:''},
+        {k:'slot',label:'Slot',ns:1,fmt:(v,r)=>r.started?esc(SLOT[v]||v):`<span class="mut">${esc(SLOT[v]||'Bench')}</span>`},
+        {k:'pts',label:'Pts',ns:1,fmt:(v,r)=>v==null?'<span class="mut">—</span>':(r.started?`<b>${f1(v)}</b>`:`<span class="mut">${f1(v)}</span>`)},{k:'line',label:'Stats',l:1,ns:1}
+      ], log, null);
+    }
+  }
+  if(best.length) html += `<h2>League Top-150 Games</h2>` + best.map(([pts,y,wk,,tid])=>`<div class="card">${y} Week ${wk}: <b>${f1(pts)}</b> for ${tlink(y,tid,esc(nickIn(y,tid,wk)))} — #${PD.top.findIndex(t=>t[0]===pts&&t[1]===y&&t[2]===wk&&String(t[3])===String(pid))+1} all-time</div>`).join('');
+  return html;
+}
+
+/* Players tab: search + leaders */
+function viewPlayers(){
+  const PD = playersData();
+  if(PD===undefined) return loadingMsg('players');
+  if(!PD) return noData;
+  const all = Object.entries(PD.p).map(([pid,p])=>({pid, ...p, sp:p.s.reduce((a,s)=>a+(s[4]||0),0), gs:p.s.reduce((a,s)=>a+(s[3]||0),0), owners:new Set(p.s.map(s=>nickIn(s[0],s[1]))).size, yrs:new Set(p.s.map(s=>s[0])).size}));
+  STATE.lyear ??= DB.cur;
+  let html = `<div class="controls"><input id="psearch" type="search" placeholder="Search ${all.length.toLocaleString()} players…" value="${esc(STATE.pq||'')}" style="flex:1;min-width:220px" autocomplete="off"></div><div id="presults">${playerSearchResults(all)}</div>`;
+  html += `<h2>All-Time Leaders</h2><p class="note">Points scored in UDFFL starting lineups, 2018–present.</p>` + table('pl-leaders', [
+    {k:'rk',label:'#',ns:1,fmt:(v,r,i)=>i+1},{k:'n',label:'Player',l:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pos',label:'Pos',fmt:v=>POS[v]||''},{k:'gs',label:'Starts'},{k:'sp',label:'Pts',fmt:f1},{k:'owners',label:'Owners'}
+  ], all.filter(p=>p.sp>0).sort((a,b)=>b.sp-a.sp).slice(0,25), 'sp');
+  html += `<h2>Best Single Games</h2>` + table('pl-top', [
+    {k:'rk',label:'#',ns:1,fmt:(v,r,i)=>i+1},{k:'name',label:'Player',l:1,ns:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pts',label:'Pts',ns:1,fmt:v=>`<b>${f1(v)}</b>`},
+    {k:'when',label:'When',ns:1},{k:'nick',label:'For',l:1,ns:1,fmt:(v,r)=>tlink(r.y,r.tid,esc(v))}
+  ], PD.top.slice(0,25).map(([pts,y,wk,pid,tid])=>({pts,y,wk,pid,tid,name:PD.p[pid]?.n||pid,when:`${y} Wk ${wk}`,nick:nickIn(y,tid,wk)})), null);
+  // season leaders by position
+  const yrs = [...new Set(all.flatMap(p=>p.s.filter(s=>s[4]!=null).map(s=>s[0])))].sort((a,b)=>b-a);
+  if(!yrs.includes(+STATE.lyear)) STATE.lyear = yrs[0];
+  const y = +STATE.lyear, byPos = {};
+  for(const p of all) { const rs = p.s.filter(s=>s[0]===y&&s[4]); if(!rs.length) continue; const sp = rs.reduce((a,s)=>a+s[4],0);
+    (byPos[POS[p.pos]||'Other'] ??= []).push({pid:p.pid, n:p.n, sp, gs:rs.reduce((a,s)=>a+s[3],0), teams:rs.map(s=>({y,tid:s[1]}))}); }
+  const order = ['QB','RB','WR','TE','K','DE','DT','LB','CB','S','P','HC','D/ST'];
+  html += `<h2>Season Leaders by Position</h2><div class="controls">${yearSelect('lyear', yrs)}</div><div class="grid">${Object.keys(byPos).sort((a,b)=>((order.indexOf(a)+99)%99)-((order.indexOf(b)+99)%99)).map(pos=>
+    `<div class="card"><b>${esc(pos)}</b>${byPos[pos].sort((a,b)=>b.sp-a.sp).slice(0,5).map((x,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><span>${i+1}. ${plink(x.pid,x.n)} <span class="mut">${x.teams.map(t=>tlink(t.y,t.tid,esc(nickIn(t.y,t.tid)))).join('/')}</span></span><b>${f1(x.sp)}</b></div>`).join('')}</div>`).join('')}</div>`;
+  html += `<h2>Most Traveled</h2>` + table('pl-travel', [
+    {k:'n',label:'Player',l:1,fmt:(v,r)=>plink(r.pid,v)},{k:'pos',label:'Pos',fmt:v=>POS[v]||''},{k:'owners',label:'Owners'},{k:'yrs',label:'Seasons'},{k:'list',label:'Teams',l:1,ns:1}
+  ], all.sort((a,b)=>b.owners-a.owners||b.yrs-a.yrs).slice(0,10).map(p=>({...p, list:[...new Set(p.s.map(s=>nickIn(s[0],s[1])))].join(' → ')})), null);
+  return html;
+}
+function playerSearchResults(all){
+  const q = (STATE.pq||'').trim().toLowerCase(); if(q.length<2) return '';
+  const hits = all.filter(p=>p.n?.toLowerCase().includes(q)).sort((a,b)=>b.sp-a.sp||b.yrs-a.yrs).slice(0,20);
+  if(!hits.length) return '<div class="msg">No players match.</div>';
+  return `<div class="card">${hits.map(p=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0"><span>${plink(p.pid,p.n)} <span class="mut">${esc(POS[p.pos]||'')} · ${p.s[0][0]}–${p.s.at(-1)[0]}</span></span><span class="mut">${[...new Set(p.s.map(s=>nickIn(s[0],s[1])))].join(', ')}</span></div>`).join('')}</div>`;
+}
+document.addEventListener('click', e=>{ const g=e.target.closest('.go[data-href]'); if(g){ e.preventDefault(); location.hash=g.dataset.href.slice(1); } });
+document.addEventListener('input', e=>{
+  if(e.target.id!=='psearch') return;
+  STATE.pq = e.target.value;
+  const PD = HIST.players; if(!PD) return;
+  const all = Object.entries(PD.p).map(([pid,p])=>({pid, ...p, sp:p.s.reduce((a,s)=>a+(s[4]||0),0), yrs:new Set(p.s.map(s=>s[0])).size}));
+  $('#presults').innerHTML = playerSearchResults(all);
+});
 
 /* ================= SHELL ================= */
 function setStatus(msg){
@@ -685,16 +938,18 @@ function setStatus(msg){
   $('#refresh').onclick = async()=>{ await loadAll(true); render(); };
 }
 function render(){
-  $('#nav').innerHTML = Object.entries(VIEWS).map(([k,v])=>`<button data-v="${k}" class="${STATE.view===k?'on':''}">${v.label}</button>`).join('');
+  const tab = VIEWS[STATE.view]?.tab || STATE.view;
+  $('#nav').innerHTML = Object.entries(VIEWS).filter(([,v])=>!v.hidden).map(([k,v])=>`<button data-v="${k}" class="${tab===k?'on':''}">${v.label}</button>`).join('');
   try { $('#view').innerHTML = VIEWS[STATE.view].fn(); }
   catch(e){ console.error(e); $('#view').innerHTML = `<div class="msg err">Something went wrong: ${esc(e.message)}</div>`; }
 }
-$('#nav').addEventListener('click', e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; STATE.view=b.dataset.v; location.hash=b.dataset.v; render(); window.scrollTo(0,0); });
-window.addEventListener('hashchange', ()=>{ const v=location.hash.slice(1); if(VIEWS[v]&&v!==STATE.view){ STATE.view=v; render(); } });
+$('#nav').addEventListener('click', e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; location.hash=b.dataset.v; });
+function route(){ const [v, ...args] = location.hash.slice(1).split('/'); if(!VIEWS[v]) return false; const changed = v!==STATE.view || args.join('/')!==STATE.args.join('/'); STATE.view=v; STATE.args=args; return changed; }
+window.addEventListener('hashchange', ()=>{ if(route()){ render(); window.scrollTo(0,0); } });
 
 (async function init(){
   $('#lid').textContent = CONFIG.leagueId;
-  const h = location.hash.slice(1); if(VIEWS[h]) STATE.view = h;
+  route();
   try { await loadAll(); render(); }
   catch(e){ $('#view').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; setStatus('Offline'); return; }
   // keep live scores fresh while a week is in progress
