@@ -48,7 +48,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
 tbody tr:hover{background:rgba(14,176,73,.12)}
 .pos{color:var(--win)}.neg{color:var(--loss)}.mut{color:var(--muted)}
 .tm{display:inline-flex;align-items:center;gap:8px}
-.logo{width:24px;height:24px;border-radius:50%;object-fit:cover;background:var(--black);border:2px solid var(--green);flex:0 0 24px;display:inline-flex;align-items:center;justify-content:center;font:italic 900 9px Saira,system-ui,sans-serif;color:#fff}
+.logo{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:top center;background:var(--panel2);border:2px solid var(--green);flex:0 0 24px;display:inline-flex;align-items:center;justify-content:center;font:italic 900 9px Saira,system-ui,sans-serif;color:#fff}
 .logo.lg{width:46px;height:46px;flex-basis:46px;font-size:14px;border-width:3px}
 .mu{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-left-color:var(--blue)}
 .mu .sc{font:italic 900 18px Saira,system-ui,sans-serif}
@@ -73,6 +73,10 @@ a.cardlink{display:block;color:inherit;text-decoration:none;transition:transform
 .go{color:var(--link);cursor:pointer}
 .hero{display:flex;gap:16px;align-items:center;margin:4px 0 14px}
 .logo.xl{width:84px;height:84px;flex:0 0 84px;font-size:20px;border-width:3px}
+.ph{position:relative;display:inline-flex;flex:0 0 auto}
+.logo.nfl{background:#fff;object-fit:contain;padding:8%}
+.posb{position:absolute;right:-4px;bottom:-2px;background:var(--blue);color:#fff;font:italic 900 11px Saira,system-ui,sans-serif;padding:1px 6px;border-radius:4px;border:2px solid var(--bg);transform:skewX(-10deg)}
+.ph.sm .posb{display:none}.logo.sm{width:26px;height:26px;flex:0 0 26px;font-size:8px;border-width:2px}
 h1.pt{font:italic 900 28px Saira,system-ui,sans-serif;text-transform:uppercase;margin:2px 0 4px;line-height:1.1}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .tiles>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
@@ -691,6 +695,29 @@ function viewTeams(){
 /* ================= HISTORY DATA (data/*.json, built by the league bot) ================= */
 const SLOT = {0:'QB',1:'TQB',2:'RB',3:'RB/WR',4:'WR',5:'WR/TE',6:'TE',7:'SFLEX',8:'DT',9:'DE',10:'LB',11:'DL',12:'CB',13:'S',14:'DB',15:'DP',16:'D/ST',17:'K',18:'P',19:'HC',20:'Bench',21:'IR',23:'FLEX',24:'ER'};
 const BENCH = new Set([20,21]);
+/* NFL team logo (ESPN's CDN) for the player's current team; free agents get a plain badge */
+const nflLogo = pro => pro && PRO[pro] && PRO[pro]!=='FA' ? `https://a.espncdn.com/i/teamlogos/nfl/500/${PRO[pro].toLowerCase()}.png` : '';
+function playerPhoto(p, cls='xl'){
+  const pos = POS[p.pos] || '?';
+  const id = p.pid || p.id;
+  const teamSrc = nflLogo(p.pro);
+  const badge = `<span class="logo ${cls}">${esc(pos)}</span>`;
+  const posTag = p.pos === 14 ? '' : `<span class="posb">${esc(pos)}</span>`;
+
+  const headshot = (id && Number(id) > 0 && p.pos !== 16)
+    ? `https://a.espncdn.com/i/headshots/nfl/players/full/${encodeURIComponent(id)}.png`
+    : '';
+
+  if (!headshot && !teamSrc) return badge;
+
+  const src = headshot || teamSrc;
+  const imgCls = headshot ? `logo ${cls}` : `logo ${cls} nfl`;
+  const fallback = (headshot && teamSrc)
+    ? `this.onerror=function(){this.parentNode.outerHTML='${badge.replace(/"/g,'&quot;')}'};this.classList.add('nfl');this.src='${teamSrc}';`
+    : `this.parentNode.outerHTML='${badge.replace(/"/g,'&quot;')}'`;
+
+  return `<span class="ph ${cls}"><img class="${imgCls}" src="${src}" alt="${esc(p.n || pos)}" loading="lazy" onerror="${fallback}">${posTag}</span>`;
+}
 const HIST = { seasons:{}, players:null, pending:{} };
 function need(key, url, store){
   if(store() !== undefined || HIST.pending[key]) return;
@@ -847,7 +874,7 @@ function viewPlayer(){
   const owners = [...new Set(rows.map(r=>r.nick))];
   const tot = rows.reduce((a,r)=>({gs:a.gs+(r.gs||0), sp:a.sp+(r.sp||0)}),{gs:0,sp:0});
   const best = PD.top.filter(t=>String(t[3])===String(pid));
-  let html = `<div class="hero"><span class="logo xl">${esc(POS[p.pos]||'?')}</span><div><div class="mut">${esc(POS[p.pos]||'')} · ${esc(PRO[p.pro]??'')}</div><h1 class="pt">${esc(p.n)}</h1>
+  let html = `<div class="hero">${playerPhoto({...p, pid})}<div><div class="mut">${esc(POS[p.pos]===`HC`?'Head Coach':(POS[p.pos]||''))} · ${esc(PRO[p.pro]??'')}</div><h1 class="pt">${esc(p.n)}</h1>
     <div>UDFFL teams: ${owners.map(n=>flink(n)).join(', ')}</div></div></div>
     <div class="tiles"><div><span>Seasons</span><b>${new Set(rows.map(r=>r.y)).size}</b><em>${rows[0].y}–${rows.at(-1).y}</em></div>
     <div><span>Starts</span><b>${tot.gs}</b><em>2018–present</em></div><div><span>Points as starter</span><b>${f1(tot.sp)}</b><em>${tot.gs?f1(tot.sp/tot.gs)+' per start':''}</em></div>
@@ -917,7 +944,7 @@ function playerSearchResults(all){
   const q = (STATE.pq||'').trim().toLowerCase(); if(q.length<2) return '';
   const hits = all.filter(p=>p.n?.toLowerCase().includes(q)).sort((a,b)=>b.sp-a.sp||b.yrs-a.yrs).slice(0,20);
   if(!hits.length) return '<div class="msg">No players match.</div>';
-  return `<div class="card">${hits.map(p=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0"><span>${plink(p.pid,p.n)} <span class="mut">${esc(POS[p.pos]||'')} · ${p.s[0][0]}–${p.s.at(-1)[0]}</span></span><span class="mut">${[...new Set(p.s.map(s=>nickIn(s[0],s[1])))].join(', ')}</span></div>`).join('')}</div>`;
+  return `<div class="card">${hits.map(p=>`<div class="tm" style="padding:5px 0;align-items:flex-start">${playerPhoto(p,'sm')}<div><div>${plink(p.pid,p.n)} <span class="mut">${esc(POS[p.pos]||'')} · ${p.s[0][0]}–${p.s.at(-1)[0]}</span></div><div class="mut" style="font-size:12px">${[...new Set(p.s.map(s=>nickIn(s[0],s[1])))].join(', ')}</div></div></div>`).join('')}</div>`;
 }
 document.addEventListener('click', e=>{ const g=e.target.closest('.go[data-href]'); if(g){ e.preventDefault(); location.hash=g.dataset.href.slice(1); } });
 document.addEventListener('input', e=>{
