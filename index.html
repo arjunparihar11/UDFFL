@@ -356,7 +356,7 @@ function champions(){
   const out=[];
   for(const g of allGames().filter(g=>g.type==='po'&&g.stage===0&&g.away&&g.done)){
     const hw = g.winner==='HOME';
-    out.push({y:g.y, champ:hw?g.hn:g.an, cs:hw?g.home.pts:g.away.pts, ru:hw?g.an:g.hn, rs:hw?g.away.pts:g.home.pts});
+    out.push({y:g.y, champ:hw?g.hn:g.an, ctid:hw?g.home.tid:g.away.tid, cs:hw?g.home.pts:g.away.pts, ru:hw?g.an:g.hn, rtid:hw?g.away.tid:g.home.tid, rs:hw?g.away.pts:g.home.pts});
   }
   return out.sort((a,b)=>b.y-a.y);
 }
@@ -480,12 +480,12 @@ function viewRecords(){
   const {reg, po} = allTime();
   let html = `<h2>Regular Season</h2><p class="note">All seasons 2015–${DB.cur}, including completed games of the current season.</p>`;
   html += table('rec-reg', [
-    {k:'rk',label:'RK',ns:1,fmt:(v,r,i)=>i+1},{k:'nick',label:'Owner',l:1,fmt:v=>team(v)},{k:'ns',label:'Yrs'},{k:'g',label:'G'},{k:'w',label:'W'},{k:'l',label:'L'},
+    {k:'rk',label:'RK',ns:1,fmt:(v,r,i)=>i+1},{k:'nick',label:'Owner',l:1,fmt:v=>flink(v, team(v))},{k:'ns',label:'Yrs'},{k:'g',label:'G'},{k:'w',label:'W'},{k:'l',label:'L'},
     {k:'p',label:'%',fmt:v=>v.toFixed(3).replace(/^0/,'')},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},{k:'pfg',label:'PF/G',fmt:f1},{k:'pag',label:'PA/G',fmt:f1},{k:'dif',label:'DIF',fmt:sgn}
   ], reg.map(r=>({...r,ns:r.seasons.size,p:(r.w+r.t/2)/(r.g||1),pfg:r.pf/(r.g||1),pag:r.pa/(r.g||1),dif:r.pf-r.pa})), 'w');
   html += `<h2>Playoffs</h2><p class="note">Winners bracket only. Champ / R2 / R1 columns are W-L in that round.</p>`;
   html += table('rec-po', [
-    {k:'rk',label:'RK',ns:1,fmt:(v,r,i)=>i+1},{k:'nick',label:'Owner',l:1,fmt:v=>team(v)},{k:'cw',label:'Titles',fmt:v=>v?`<span class="champ">${v}</span>`:'0'},{k:'g',label:'G'},{k:'w',label:'W'},{k:'l',label:'L'},
+    {k:'rk',label:'RK',ns:1,fmt:(v,r,i)=>i+1},{k:'nick',label:'Owner',l:1,fmt:v=>flink(v, team(v))},{k:'cw',label:'Titles',fmt:v=>v?`<span class="champ">${v}</span>`:'0'},{k:'g',label:'G'},{k:'w',label:'W'},{k:'l',label:'L'},
     {k:'p',label:'%',fmt:v=>v.toFixed(3).replace(/^0/,'')},{k:'pf',label:'PF',fmt:f1},{k:'pa',label:'PA',fmt:f1},{k:'pfg',label:'PF/G',fmt:f1},{k:'dif',label:'DIF',fmt:sgn},
     {k:'c',label:'Champ',ns:1},{k:'r2',label:'R2',ns:1},{k:'r1',label:'R1',ns:1}
   ], po.map(r=>({...r,p:r.w/(r.g||1),pfg:r.pf/(r.g||1),dif:r.pf-r.pa,c:`${r.cw}-${r.cl}`,r2:`${r.r2w}-${r.r2l}`,r1:`${r.r1w}-${r.r1l}`})), 'cw');
@@ -507,9 +507,9 @@ function viewScores(){
     <p class="note">Every weekly score (top 100 shown). "% vs avg" compares to that season's average score${STATE.scoreYear!=='all'&&avg[STATE.scoreYear]?` (${f1(avg[STATE.scoreYear])} in ${STATE.scoreYear})`:''}.</p>`;
   delete TABLES.scores;
   html += table('scores', [
-    {k:'rk',label:'RK',ns:1},{k:'nick',label:'Owner',l:1,ns:1,fmt:v=>team(v)},{k:'pts',label:'Score',ns:1,fmt:v=>`<b>${f1(v)}</b>`},
+    {k:'rk',label:'RK',ns:1},{k:'nick',label:'Owner',l:1,ns:1,fmt:v=>flink(v, team(v))},{k:'pts',label:'Score',ns:1,fmt:v=>`<b>${f1(v)}</b>`},
     {k:'week',label:'Week',ns:1,fmt:(v,r)=>`Wk ${v}${r.type==='po'?' <span class="pill">PO</span>':''}`},{k:'y',label:'Season',ns:1},
-    {k:'opp',label:'Opponent',l:1,ns:1,fmt:(v,r)=>v?`${esc(v)} <span class="mut">${f1(r.oppPts)}</span>`:'<span class="mut">—</span>'},
+    {k:'opp',label:'Opponent',l:1,ns:1,fmt:(v,r)=>v?`${flink(v)} <span class="mut">${f1(r.oppPts)}</span>`:'<span class="mut">—</span>'},
     {k:'vsAvg',label:'% vs avg',ns:1,fmt:v=>`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(2)}%</span>`}
   ], f, null);
   return html;
@@ -527,8 +527,8 @@ function viewH2H(){
   const cur = new Set(Object.values(DB.seasons[DB.cur]?.teams||{}).map(t=>t.nick));
   const list = [...nicks].sort((a,b)=>(cur.has(b)-cur.has(a))||a.localeCompare(b));
   let html = `<p class="note">Row owner's record against column owner, regular season + playoffs, 2015–${DB.cur}.</p>`;
-  html += `<div class="tw"><table class="h2h"><thead><tr><th class="l ns">vs.</th>${list.map(n=>`<th class="ns">${esc(n)}</th>`).join('')}</tr></thead><tbody>${
-    list.map(a=>`<tr><td class="l">${team(a)}</td>${list.map(b=>{ if(a===b) return '<td class="mut">—</td>'; const r=rec[a+'|'+b]; if(!r) return '<td class="mut">·</td>';
+  html += `<div class="tw"><table class="h2h"><thead><tr><th class="l ns">vs.</th>${list.map(n=>`<th class="ns">${flink(n)}</th>`).join('')}</tr></thead><tbody>${
+    list.map(a=>`<tr><td class="l">${flink(a, team(a))}</td>${list.map(b=>{ if(a===b) return '<td class="mut">—</td>'; const r=rec[a+'|'+b]; if(!r) return '<td class="mut">·</td>';
       return `<td class="${r[0]>r[1]?'pos':r[0]<r[1]?'neg':''}">${r[0]}-${r[1]}${r[2]?'-'+r[2]:''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
   return html;
 }
@@ -536,10 +536,10 @@ function viewH2H(){
 function viewChamps(){
   const ch = champions();
   const count = {}; ch.forEach(c=>count[c.champ]=(count[c.champ]||0)+1);
-  let html = `<h2>Title Count</h2><div class="card">${Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<span style="margin-right:16px;display:inline-block">${team(n)} <b class="champ">×${c}</b></span>`).join('')}</div>`;
+  let html = `<h2>Title Count</h2><div class="card">${Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<span style="margin-right:16px;display:inline-block">${flink(n, team(n))} <b class="champ">×${c}</b></span>`).join('')}</div>`;
   html += table('champs', [
-    {k:'y',label:'Season'},{k:'champ',label:'Champion',l:1,fmt:v=>`<span class="champ">${team(v)}</span>`},{k:'cs',label:'Score',fmt:f1},
-    {k:'ru',label:'Runner-up',l:1,fmt:v=>team(v)},{k:'rs',label:'Score',fmt:f1}
+    {k:'y',label:'Season'},{k:'champ',label:'Champion',l:1,fmt:(v,r)=>`<span class="champ">${tlink(r.y, r.ctid, team(v))}</span>`},{k:'cs',label:'Score',fmt:f1},
+    {k:'ru',label:'Runner-up',l:1,fmt:(v,r)=>tlink(r.y, r.rtid, team(v))},{k:'rs',label:'Score',fmt:f1}
   ], ch, 'y');
   return html;
 }
