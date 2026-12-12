@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:17:06.919Z",
+ "updated": "2026-12-12T04:17:08.043Z",
  "source": "#trades",
  "trades": [
   {
@@ -45,8 +45,7 @@
      "team": "Bk",
      "label": "receives",
      "items": [
-      "LB Foye Oluokun",
-      "==================≈========"
+      "LB Foye Oluokun"
      ]
     },
     {
@@ -58,7 +57,7 @@
      ]
     }
    ],
-   "text": "@Bk **Trades:**\nWR Terry McLaurin\n2028 6th \n\n@Toasty **Trades:**\nLB Foye Oluokun\n==================≈========",
+   "text": "@Bk **Trades:**\nWR Terry McLaurin\n2028 6th \n\n@Toasty **Trades:**\nLB Foye Oluokun",
    "edited": true,
    "link": "https://discord.com/channels/136684291361996800/328241570346172416/1580273102787707031",
    "images": []
