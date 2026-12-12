@@ -839,57 +839,71 @@ function matchPlayer(text, year){
   if(!hit && k.length>=6){ let best=null, bd=3; for(const key of I.keys){ const d=lev(k,key,2); if(d<bd){ const c=pick(I.full[key]); if(c && active(c)){ bd=d; best=c; } } } hit=best; }
   return hit ? {pid:hit, clean} : null;
 }
-function parsePickItem(text){
+/* "2027 1st (Kenny)", "Kenny's 2028 2nd", and during a draft "1.07" / "2026 1.07" / "Pick 2.11".
+   The exact pick (1.07) is only shown when the post states it -- never estimated. */
+function parsePickItem(text, tradeYear){
+  const sl = text.match(/(?:^|[\s(#])([1-7])\.(\d{1,2})(?=$|[\s),])/);
   const y = text.match(/\b(20\d\d)\b/), r = text.match(/\b([1-7])\s*(?:st|nd|rd|th)\b/i) || text.match(/\bround\s*([1-7])\b/i);
-  if(!y || !r) return null;
-  const rest = text.replace(y[0],' ').replace(r[0],' ').replace(/\b(round|rd|pick|picks|rookie|draft|'s|own|their)\b/gi,' ').replace(/[()[\]{},.#:'"]/g,' ').replace(/\s+/g,' ').trim();
-  return { year:+y[1], round:+r[1], ownerText: rest || null };
+  const slot = sl && +sl[2]>=1 && +sl[2]<=14 ? +sl[2] : null;
+  if(!(y && r) && !slot) return null;
+  if(slot && r && +r[1]!==+sl[1]) return null;              // "2nd ... 1.07" contradicts itself: treat as text
+  let rest = text; for(const m of [y,r,slot?sl:null]) if(m) rest = rest.replace(m[0],' ');
+  rest = rest.replace(/\b(round|rd|pick|picks|rookie|draft|'s|own|their|overall|no)\b/gi,' ').replace(/[()[\]{},.#:'"]/g,' ').replace(/\s+/g,' ').trim();
+  return { year: y ? +y[1] : tradeYear, round: r ? +r[1] : +sl[1], slot, ownerText: rest || null };
 }
+const isDivider = l => { const t = String(l||'').replace(/\s/g,''); if(t.length<3) return false; const d=(t.match(/[=\-_~*\u2014\u2013+#.]/g)||[]).length; return d>=3 && d/t.length>=0.6; };
 const TVALS = { v:null, loading:false };
 function tradeValues(){ if(CALC.vals) return CALC.vals; if(!TVALS.loading){ TVALS.loading=true; fetch('data/values.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{ if(j){ CALC.vals=j; render(); } }).catch(()=>{}); } return null; }
 /** one trade item -> {html, v, note} */
 function tradeItem(text, side, trade, ctx){
   const y = new Date(trade.date).getFullYear();
-  const pk = parsePickItem(text);
+  const pk = parsePickItem(text, y);
   if(pk){
     let orig = pk.ownerText ? nickOf(pk.ownerText) : null;
     if(!orig && trade.sides.length===2) orig = trade.sides.find(s=>s!==side).team;
-    const label = `${pk.year} ${ordRound(pk.round)}${orig?` (${orig})`:''}`;
+    const slotTxt = pk.slot ? `${pk.round}.${String(pk.slot).padStart(2,'0')}` : '';
+    const label = `${pk.year} ${ordRound(pk.round)}${slotTxt?` \u00b7 ${slotTxt}`:''}${orig?` (${orig})`:''}`;
     let v = null, note = '';
     if(ctx.vals){
       const drafted = DRAFTS.byYear[pk.year];
       if(drafted?.length){                                    // pick already used: value the player(s) it became
-        const mine = drafted.filter(d=>d.nick===side.team && String(d.pick).startsWith(pk.round+'.'));
+        const exact = slotTxt ? drafted.filter(d=>String(d.pick)===slotTxt) : [];
+        const mine = exact.length ? exact : drafted.filter(d=>d.nick===side.team && String(d.pick).startsWith(pk.round+'.'));
         const used = (mine.length?mine:drafted.filter(d=>String(d.pick).startsWith(pk.round+'.')));
         const vs = used.map(d=>{ const m=matchPlayer(d.player, pk.year); return m ? (ctx.vals.players[m.pid]?.v||0) : 0; });
         if(vs.length){ v = Math.round(vs.reduce((a,b)=>a+b,0)/vs.length); note = mine.length===1 ? `became ${mine[0].player}` : mine.length ? `${side.team}'s ${ordRound(pk.round)}s that year (avg)` : `avg of that round`; }
       } else if(pk.year < (ctx.next ?? DB.cur+1)){
         note = 'draft results unavailable';
       } else {
-        const slot = pk.year===ctx.next ? ctx.slots[orig] : null;
-        v = calcPickValue(pk.year, pk.round, slot); note = slot ? `projected ${pk.round}.${String(slot).padStart(2,'0')}` : 'future pick';
+        const slot = pk.slot || (pk.year===ctx.next ? ctx.slots[orig] : null);
+        v = calcPickValue(pk.year, pk.round, slot); note = pk.slot ? `pick ${slotTxt}` : slot ? `valued at its projected slot (${pk.round}.${String(slot).padStart(2,'0')})` : 'future pick';
       }
     }
-    return { html:`<a class="tl" href="#picks" title="${esc(text)}">${esc(label)}</a>`, v, note };
+    return { html:`<a class="tl" href="#picks" title="${esc(text)}">${esc(label)}</a>`, v, note, pick:true, label };
   }
   const mp = matchPlayer(text, y), pid = mp?.pid;
   if(pid){
     const PD = playersData(), n = PD.p[pid].n, val = ctx.vals ? (ctx.vals.players[pid]?.v ?? 0) : null;
     return { html:`${plink(pid, n)}${pkey(n)!==pkey(mp.clean)?` <span class="mut" title="Posted as">“${esc(text)}”</span>`:''}`, v:val, note: ctx.vals && !ctx.vals.players[pid] ? 'not on a roster now' : '' };
   }
-  return { html: esc(text), v: null, note: 'not matched' };
+  return { html: esc(text), v: null, note: 'not matched', unmatched:true, label:text };
 }
 const GRADES = [[.25,'A+'],[.15,'A'],[.08,'A-'],[.03,'B+'],[-.03,'B'],[-.08,'B-'],[-.15,'C+'],[-.25,'C'],[-.35,'C-'],[-.5,'D']];
 const gradeOf = d => (GRADES.find(([t])=>d>=t)||[0,'F'])[1];
-function tradeGrades(rows, trade){
+function tradeScores(rows){
+  if(rows.some(r=>r.items.some(i=>i.pick && i.v==null))) return null;       // a pick we can't value: no grade rather than a wrong one
   const adj = rows.map(r=>calcAdj(r.items.map(i=>i.v||0)));
-  if(!adj.some(x=>x>0)) return '';
+  if(!adj.some(x=>x>0)) return null;
   const avg = adj.reduce((a,b)=>a+b,0)/adj.length;
-  const cells = rows.map((r,i)=>{
-    const give = rows.length===2 ? adj[1-i] : avg, d = Math.max(adj[i],give) ? (adj[i]-give)/Math.max(adj[i],give) : 0, g = gradeOf(d);
+  return rows.map((r,i)=>{ const give = rows.length===2 ? adj[1-i] : avg, d = Math.max(adj[i],give) ? (adj[i]-give)/Math.max(adj[i],give) : 0; return {team:r.team, adj:adj[i], give, d, g:gradeOf(d)}; });
+}
+function tradeGrades(rows, sc){
+  if(!sc) return '';
+  const cells = sc.map((x,i)=>{ const r=rows[i], g=x.g, adj=sc.map(z=>z.adj), give=x.give;
     return `<div class="tg"><span class="gr gr-${g[0]}">${g}</span><div>${tradeTeam(r.team)}<div class="mut" style="font-size:12px">gets ${Math.round(adj[i]).toLocaleString()}${rows.length===2?` · gives ${Math.round(give).toLocaleString()}`:''}</div></div></div>`;
   }).join('');
-  return `<div class="tgrades"><div class="tgh">Trade grades <span class="mut" title="Graded with today's Trade Calc values: current player values, drafted players for picks already used, projected values for future picks">ⓘ today's values</span></div><div class="tgrow">${cells}</div></div>`;
+  const miss = rows.flatMap(r=>r.items).filter(i=>i.unmatched).map(i=>i.label);
+  return `<div class="tgrades"><div class="tgh">Trade grades <span class="mut" title="Graded with today's Trade Calc values: current player values, drafted players for picks already used, projected values for future picks">ⓘ today's values</span></div><div class="tgrow">${cells}</div>${miss.length?`<div class="mut" style="font-size:12px;margin-top:6px">\u26a0 Counted as 0 (couldn't match to a player): ${miss.map(esc).join(', ')}</div>`:''}</div>`;
 }
 
 function tradeTeam(n){ const nm = DB.teamNames[n]; return team(n, nm && nm!==n ? nm : ''); }
@@ -904,12 +918,13 @@ function viewLog(src){
   const all = LOG.data.trades||[];
   const years = [...new Set(all.map(t=>new Date(t.date).getFullYear()))].sort((a,b)=>b-a);
   const owners = [...new Set(all.flatMap(t=>t.teams))].sort();
-  STATE.logYear ??= 'all'; STATE.logTeam ??= 'all';
+  STATE.logYear ??= 'all'; STATE.logTeam ??= 'all'; STATE.logSort ??= 'new';
   let list = all;
   if(STATE.logYear!=='all') list = list.filter(t=>new Date(t.date).getFullYear()===+STATE.logYear);
   if(STATE.logTeam!=='all') list = list.filter(t=>t.teams.includes(STATE.logTeam));
   let html = `<div class="controls">${src}${yearSelect('logYear', years, '<option value="all">All years</option>')}
-    <select data-state="logTeam"><option value="all">All teams</option>${owners.map(o=>`<option ${STATE.logTeam===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>
+    <select data-state="logTeam"><option value="all">All teams</option>${owners.map(o=>`<option ${STATE.logTeam===o?'selected':''}>${esc(o)}</option>`).join('')}</select>
+    <select data-state="logSort">${[['new','Most recent'],['old','Oldest'],['best','Best grade'],['worst','Worst grade'],['even','Most even']].map(([v,l])=>`<option value="${v}" ${STATE.logSort===v?'selected':''}>${l}</option>`).join('')}</select></div>
     <p class="note">${list.length} of ${all.length} posts from ${esc(LOG.data.source||'#trades')}, synced by the league bot${LOG.data.updated?` · updated ${new Date(LOG.data.updated).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`:''}. React 🚫 to a Discord post to hide it here.</p>`;
   if(!list.length) html += '<div class="msg">No trades match.</div>';
   // context for names, links and grades
@@ -918,11 +933,25 @@ function viewLog(src){
   const ctx = { vals: ready ? vals : null, next: null, slots: {} };
   if(ready && PICKS.data){ const M = pickModel(); ctx.next = M?.next; if(M) ctx.slots = projectedSlots().slots; }
   if(!ready) html += `<p class="note">Loading player names and trade grades…</p>`;
-  for(const t of list){
+  // build every trade's items and grades once, then sort
+  const built = list.map(t=>{
+    const sides = t.sides?.map(sd=>({...sd, items: sd.items.filter(i=>!isDivider(i))})).filter(sd=>sd.items.length);
+    const tt = sides && sides.length>=2 ? {...t, sides} : {...t, sides:null};
+    const rows = tt.sides ? tt.sides.map(sd=>({ team: sd.team, items: sd.items.map(i=>tradeItem(i, sd, tt, ctx)) })) : null;
+    const sc = ctx.vals && rows ? tradeScores(rows) : null;
+    const why = ctx.vals && rows && !sc ? rows.flatMap(r=>r.items).filter(i=>i.pick && i.v==null).map(i=>i.label) : [];
+    const mine = sc && STATE.logTeam!=='all' ? sc.find(x=>x.team===STATE.logTeam) : null;
+    return { t: tt, rows, sc, why, hi: mine ? mine.d : sc ? Math.max(...sc.map(x=>x.d)) : null, lo: mine ? mine.d : sc ? Math.min(...sc.map(x=>x.d)) : null };
+  });
+  const byDate = (a,b)=>new Date(b.t.date)-new Date(a.t.date), nul = (v,f)=>v==null?f:v;
+  const sorters = { new: byDate, old: (a,b)=>-byDate(a,b), best: (a,b)=>nul(b.hi,-9)-nul(a.hi,-9)||byDate(a,b), worst: (a,b)=>nul(a.lo,9)-nul(b.lo,9)||byDate(a,b),
+    even: (a,b)=>nul(a.sc?Math.max(...a.sc.map(x=>Math.abs(x.d))):null,9)-nul(b.sc?Math.max(...b.sc.map(x=>Math.abs(x.d))):null,9)||byDate(a,b) };
+  built.sort(sorters[STATE.logSort]||byDate);
+  if(['best','worst','even'].includes(STATE.logSort)) html += `<p class="note">${STATE.logTeam==='all' ? 'Sorted by the highest (best) or lowest (worst) grade any team got. Pick a team to sort by that team\'s grades.' : `Sorted by ${esc(STATE.logTeam)}'s grade.`}${ctx.vals?'':' Grades are still loading.'} Trades without grades go last.</p>`;
+  for(const {t, rows, sc, why} of built){
     const d = new Date(t.date).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'});
-    const rows = t.sides ? t.sides.map(sd=>({ team: sd.team, items: sd.items.map(i=>tradeItem(i, sd, t, ctx)) })) : null;
     const body = t.sides
-      ? `<div class="trade">${t.sides.map((sd,si)=>`<div>${tradeTeam(sd.team)}${sd.label?`<div class="mut" style="font-size:12px;margin-top:4px">${esc(sd.label)}</div>`:''}<ul>${rows[si].items.map(i=>`<li>${i.html}${i.v!=null?` <span class="tiv" title="${esc(i.note||'Trade Calc value today')}">${i.v.toLocaleString()}</span>`:''}</li>`).join('')}</ul></div>`).join('')}</div>${ctx.vals ? tradeGrades(rows, t) : ''}`
+      ? `<div class="trade">${t.sides.map((sd,si)=>`<div>${tradeTeam(sd.team)}${sd.label?`<div class="mut" style="font-size:12px;margin-top:4px">${esc(sd.label)}</div>`:''}<ul>${rows[si].items.map(i=>`<li>${i.html}${i.v!=null?` <span class="tiv" title="${esc(i.note||'Trade Calc value today')}">${i.v.toLocaleString()}</span>`:''}</li>`).join('')}</ul></div>`).join('')}</div>${ctx.vals ? (sc ? tradeGrades(rows, sc) : why?.length ? `<div class="tgrades mut" style="font-size:12px">No grade: can't value ${why.map(esc).join(', ')} (draft results not found)</div>` : '') : ''}`
       : `${t.teams.length?`<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px">${t.teams.map(tradeTeam).join('')}</div>`:''}${t.text?`<div class="tx">${esc(t.text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</div>`:''}`;
     const imgs = (t.images||[]).map(src=>`<a href="${esc(src)}" target="_blank" rel="noopener"><img class="shot" src="${esc(src)}" alt="Trade screenshot" loading="lazy"></a>`).join('');
     html += `<div class="card"><div class="mut" style="font-size:12px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px"><span>${d} · posted by ${esc(t.author)}${t.edited?' (edited)':''}</span>${t.link?`<a href="${esc(t.link)}" target="_blank" rel="noopener">Discord ↗</a>`:''}</div>${body}${imgs?`<div class="shots">${imgs}</div>`:''}</div>`;
