@@ -54,6 +54,23 @@ tbody tr:hover{background:rgba(14,176,73,.12)}
 .mu{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-left-color:var(--blue)}
 .mu .sc{font:italic 900 18px Saira,system-ui,sans-serif}
 .mu .w{color:var(--win)}
+.tcgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:760px){.tcgrid{grid-template-columns:1fr}}
+.tcgrid select{width:100%;margin-bottom:8px}
+.tclist{background:var(--panel);border:1px solid var(--line);border-radius:8px;max-height:560px;overflow:auto}
+.tcr{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.tcr:hover{background:var(--panel2)}.tcr.on{background:rgba(14,176,73,.14)}
+.tcr input{accent-color:var(--green);flex:0 0 auto}.tcn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcv{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.tch{padding:6px 10px;font:italic 800 12px Saira,system-ui,sans-serif;text-transform:uppercase;color:var(--muted);background:var(--panel2)}
+.tcpick{width:26px;text-align:center;flex:0 0 26px}
+.tcb{display:inline-block;min-width:34px;text-align:center;padding:1px 5px;border-radius:3px;font:700 10px Saira,system-ui,sans-serif;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.tcb-ktc{background:#1d4ed8;color:#fff;border-color:#1d4ed8}.tcb-idp{background:var(--green);color:#000;border-color:var(--green)}.tcb-prod{background:#6b7280;color:#fff;border-color:#6b7280}.tcb-pick{background:#a16207;color:#fff;border-color:#a16207}
+.tcsum{margin:8px 0;font-size:14px}.tcsum div{display:flex;justify-content:space-between;padding:2px 0}.tcsum span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.tctot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+.tcends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+.tcbar{height:10px;border-radius:5px;background:var(--blue);overflow:hidden}.tcbar span{display:block;height:100%;background:var(--green)}
+.tcverdict{margin-top:8px;font:italic 800 18px Saira,system-ui,sans-serif}.tcverdict.fair{color:var(--green)}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}.btn:hover{border-color:var(--green)}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 select,input{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
 select:focus{outline:2px solid var(--blue)}
@@ -374,7 +391,7 @@ function weeklyScores(){
 
 /* ================= RENDER HELPERS ================= */
 /* league's own logo files, used when ESPN's logo is missing or broken */
-const LOCAL_LOGOS = { Kenny:'logos/kenny.png', Devaunte:'logos/devaunte.png', Qball:'logos/qball.png', King:'logos/king.png', Vivek:'logos/vivek.png' };
+const LOCAL_LOGOS = { Kenny:'logos/kenny.png', Devaunte:'logos/devaunte.png', Qball:'logos/qball.png', King:'logos/king.png' };
 function logoImg(src, nick, cls=''){
   const local = LOCAL_LOGOS[nick], init = esc(String(nick).slice(0,2).toUpperCase());
   const initHtml = `<span class="logo ${cls}">${init}</span>`;
@@ -406,7 +423,7 @@ document.addEventListener('click', e=>{
 const VIEWS = {
   home:{label:'Home', fn:viewHome}, standings:{label:'Standings', fn:viewStandings}, records:{label:'All-Time Records', fn:viewRecords},
   scores:{label:'Top Scores', fn:viewScores}, h2h:{label:'Head-to-Head', fn:viewH2H}, champs:{label:'Champions', fn:viewChamps},
-  drafts:{label:'Drafts', fn:viewDrafts}, picks:{label:'Draft Picks', fn:viewPicks}, trades:{label:'Trades', fn:viewTrades}, teams:{label:'Teams', fn:viewTeams}, players:{label:'Players', fn:()=>viewPlayers()},
+  drafts:{label:'Drafts', fn:viewDrafts}, picks:{label:'Draft Picks', fn:viewPicks}, calc:{label:'Trade Calc', fn:viewCalc}, trades:{label:'Trades', fn:viewTrades}, teams:{label:'Teams', fn:viewTeams}, players:{label:'Players', fn:()=>viewPlayers()},
   team:{hidden:1, tab:'teams', fn:()=>viewTeamSeason()}, franchise:{hidden:1, tab:'teams', fn:()=>viewFranchise()}, player:{hidden:1, tab:'players', fn:()=>viewPlayer()}
 };
 let STATE = { args:[], pq:'', view:'home', year:null, scoreYear:'all', scoreOwner:'all', scoreSort:'high', scoreType:'all', draftYear:null, tradeYear:null };
@@ -655,6 +672,103 @@ function viewPicks(){
   }
   return html;
 }
+
+/* ---- Trade calculator: KTC values for offense & picks, league model for IDP / K / P / HC (bot writes data/values.json) ---- */
+const CALC = { vals:null, valsErr:null, ros:null, rosErr:null, loading:false };
+async function loadCalc(){
+  CALC.loading = true;
+  await Promise.all([
+    fetch('data/values.json?t='+Date.now()).then(r=>{ if(!r.ok) throw new Error('not published yet'); return r.json(); }).then(j=>CALC.vals=j).catch(e=>CALC.valsErr=e.message),
+    espn(DB.cur, ['mRoster']).then(j=>{ const out={}; for(const t of j.teams||[]) out[t.id]=(t.roster?.entries||[]).map(e=>e.playerPoolEntry?.player).filter(Boolean).map(p=>({pid:String(p.id), n:p.fullName, pos:p.defaultPositionId, pro:p.proTeamId})); CALC.ros=out; }).catch(e=>CALC.rosErr=e.message)
+  ]);
+  CALC.loading = false;
+}
+const CALC_P = 1.3;                         // depth adjustment: (sum v^p)^(1/p) -- one great piece beats several good ones
+const calcAdj = vs => vs.length ? Math.pow(vs.reduce((a,v)=>a+Math.pow(Math.max(v,0),CALC_P),0), 1/CALC_P) : 0;
+function calcPickValue(y, round, slot){
+  const P = CALC.vals?.picks || {}, ys = Object.keys(P).map(Number).sort((a,b)=>a-b);
+  if(!ys.length) return 0;
+  let yr = ys.includes(y) ? y : ys.filter(x=>x<=y).pop() ?? ys[0], disc = y>yr ? Math.pow(0.9, y-yr) : 1;
+  const t = P[yr]?.[round]; if(!t) return 0;
+  if(!slot) return Math.round(t[1]*disc);
+  const xs=[2.5,6.5,10.5]; let v;                       // early / mid / late, interpolated by slot
+  if(slot<=xs[1]) v = t[0] + (slot-xs[0])*(t[1]-t[0])/(xs[1]-xs[0]); else v = t[1] + (slot-xs[1])*(t[2]-t[1])/(xs[2]-xs[1]);
+  return Math.max(1, Math.round(v*disc));
+}
+function calcAssets(tid){
+  const s = DB.seasons[DB.cur], nick = s?.teams[tid]?.nick, V = CALC.vals?.players || {};
+  const players = (CALC.ros?.[tid]||[]).map(p=>{ const x=V[p.pid]; return {key:'p'+p.pid, kind:'player', pid:p.pid, n:p.n, pos:POS[p.pos]||'', pro:p.pro, posId:p.pos, v:x?.v||0, s:x?.s||'', d:x?.d||'No value available'}; })
+    .sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n));
+  const M = PICKS.data ? pickModel() : null, row = M?.model.find(m=>m.nick===nick);
+  const picks = (row?.picks||[]).map((p,i)=>({key:`k${tid}_${p.y}_${p.round}_${p.orig}_${i}`, kind:'pick', n:`${p.y} ${p.slot?p.label:ordRound(p.round)}`, sub:p.orig===nick?'own':`via ${p.orig}`, v:calcPickValue(p.y,p.round,p.slot), s:'pick', d:p.slot?`Projected slot from current standings`:`Slot unknown — valued as a mid-round pick`}))
+    .sort((a,b)=>b.v-a.v);
+  return {nick, players, picks};
+}
+const CALC_BADGE = {ktc:['KTC','KeepTradeCut value'], idp:['IDP','UDFFL IDP model'], prod:['Stats','From UDFFL production'], pick:['Pick','KTC rookie pick value']};
+function viewCalc(){
+  if(!CALC.vals && !CALC.valsErr || !CALC.ros && !CALC.rosErr){ if(!CALC.loading) loadCalc().then(render); ensurePicks(); return loadingMsg('trade values and rosters'); }
+  ensurePicks();
+  if(!CALC.vals) return `<div class="msg">Trade values haven't been published yet. The league bot creates <b>data/values.json</b> each morning (<code>node src/bot.js values</code>).</div>`;
+  if(!CALC.ros) return `<div class="msg err">Couldn't load current rosters from ESPN: ${esc(CALC.rosErr)}</div>`;
+  const s = DB.seasons[DB.cur], tids = Object.values(s.teams).sort((a,b)=>a.nick.localeCompare(b.nick));
+  STATE.tcA ??= String(tids.find(t=>t.nick==='Rapid')?.id ?? tids[0].id); STATE.tcB ??= String(tids.find(t=>String(t.id)!==STATE.tcA).id);
+  STATE.tcSel ??= [];
+  const sides = [STATE.tcA, STATE.tcB].map(tid=>({tid, ...calcAssets(tid)}));
+  const sel = new Set(STATE.tcSel);
+  const chosen = sides.map(sd=>[...sd.players, ...sd.picks].filter(a=>sel.has(a.key)));
+  const recv = [chosen[1], chosen[0]];                           // team A receives what B gives, and vice versa
+  const raw = recv.map(l=>l.reduce((a,x)=>a+x.v,0)), adj = recv.map(l=>calcAdj(l.map(x=>x.v)));
+  const any = chosen[0].length || chosen[1].length;
+  const teamSel = (key, other) => `<select data-state="${key}">${tids.filter(t=>String(t.id)!==other).map(t=>`<option value="${t.id}" ${String(t.id)===STATE[key]?'selected':''}>${esc(t.nick)} — ${esc(t.name)}</option>`).join('')}</select>`;
+  const badge = a => { const b=CALC_BADGE[a.s]; return b?`<span class="tcb tcb-${a.s}" title="${esc(b[1]+' · '+a.d)}">${b[0]}</span>`:'<span class="tcb" title="No value">—</span>'; };
+  const row = a => `<label class="tcr${sel.has(a.key)?' on':''}"><input type="checkbox" data-tc="${a.key}" ${sel.has(a.key)?'checked':''}>
+      ${a.kind==='player'?teamBadge(a.posId,a.pro,a.pid):'<span class="tcpick">🎫</span>'}
+      <span class="tcn">${a.kind==='player'?plink(a.pid,a.n):`<b>${esc(a.n)}</b>`} <span class="mut">${esc(a.kind==='player'?a.pos:a.sub)}</span></span>${badge(a)}<b class="tcv">${a.v?a.v.toLocaleString():'—'}</b></label>`;
+  const filt = (STATE.tcq||'').toLowerCase();
+  const list = sd => { const ps = sd.players.filter(p=>!filt || p.n.toLowerCase().includes(filt) || sel.has(p.key));
+    return `<div class="tclist">${ps.map(row).join('')}${sd.picks.length?`<div class="tch">Draft picks</div>${sd.picks.map(row).join('')}`:''}</div>`; };
+
+  // verdict
+  let verdict = '<div class="mut">Tick players or picks on either side to build a trade.</div>';
+  if(any){
+    const [a,b] = adj, hi = Math.max(a,b), gap = hi ? Math.abs(a-b)/hi : 0;
+    const winner = a>b ? sides[0].nick : sides[1].nick, loserIdx = a>b ? 1 : 0;
+    const pctA = a+b ? a/(a+b)*100 : 50;
+    verdict = `<div class="tcends"><span>${esc(sides[0].nick)} gets ${Math.round(a).toLocaleString()}</span><span>${esc(sides[1].nick)} gets ${Math.round(b).toLocaleString()}</span></div><div class="tcbar"><span style="width:${pctA}%"></span></div>
+      <div class="tcverdict ${gap<0.05?'fair':''}">${gap<0.05?'⚖️ Fair trade':`📈 Favors <b>${esc(winner)}</b> by ${(gap*100).toFixed(0)}%`}</div>`;
+    if(gap>=0.05){                                                 // what would even it out
+      const need = Math.abs(a-b), giver = sides[1-loserIdx], pool = [...giver.players, ...giver.picks].filter(x=>!sel.has(x.key) && x.v>0);
+      const sug = pool.sort((x,y)=>Math.abs(x.v-need)-Math.abs(y.v-need)).slice(0,3);
+      if(sug.length) verdict += `<div class="mut" style="margin-top:6px">To balance it, <b>${esc(sides[loserIdx].nick)}</b> could also ask for: ${sug.map(x=>`${esc(x.n)} (${x.v.toLocaleString()})`).join(', ')}</div>`;
+    }
+  }
+  const summary = i => `<div class="card"><div class="tm">${logo(sides[i].nick)}<b>${esc(sides[i].nick)} receives</b></div>
+      <div class="tcsum">${recv[i].length?recv[i].map(x=>`<div>${esc(x.n)}<span>${x.v.toLocaleString()}</span></div>`).join(''):'<div class="mut">Nothing yet</div>'}</div>
+      <div class="tctot"><span>Total</span><b>${Math.round(raw[i]).toLocaleString()}</b></div>
+      ${recv[i].length>1?`<div class="tctot mut"><span>Adjusted for depth</span><span>${Math.round(adj[i]).toLocaleString()}</span></div>`:''}</div>`;
+  const upd = new Date(CALC.vals.updated);
+  let html = `<div class="controls"><input type="search" id="tcq" placeholder="Filter players…" value="${esc(STATE.tcq||'')}" autocomplete="off" style="flex:1;min-width:180px">
+      <button class="btn" data-tcclear>Clear trade</button></div>
+    <div class="tcgrid">${summary(0)}${summary(1)}</div><div class="card">${verdict}</div>
+    <div class="tcgrid">
+      <div><h2>${esc(sides[0].nick)} gives</h2>${teamSel('tcA', STATE.tcB)}${list(sides[0])}</div>
+      <div><h2>${esc(sides[1].nick)} gives</h2>${teamSel('tcB', STATE.tcA)}${list(sides[1])}</div></div>`;
+  const m = CALC.vals.method || {}, f = m.factors || {};
+  html += `<h2>How values work</h2><div class="card note" style="font-size:13px;line-height:1.55">
+    <p><span class="tcb tcb-ktc">KTC</span> Offense and rookie picks use <a href="https://keeptradecut.com/dynasty-rankings" target="_blank" rel="noopener">KeepTradeCut</a>'s superflex dynasty values. ${s.year+1} picks use their projected slot from the current standings; later years are valued as mid-round picks.</p>
+    <p><span class="tcb tcb-idp">IDP</span> KTC has no defenders, so IDPs are put on the same scale using UDFFL's own data:
+      (1) points per game in our scoring this season and last; (2) value over replacement, where replacement is set by how many of each position teams actually start (e.g. ${m.demand?.LB?.toFixed?.(1) ?? '~3.7'} LBs per team); (3) that's converted to KTC points by lining up offensive players' value over replacement against their KTC values;
+      (4) the <a href="https://www.fantasypros.com/nfl/rankings/dynasty-idp.php" target="_blank" rel="noopener">FantasyPros dynasty IDP</a> consensus rank (60%) is blended with production (40%) for the long-term outlook;
+      (5) production counts less where it's less predictable from one season to the next in our league since 2018 (LB ${pctf(f.LB)}, DT ${pctf(f.DT)}, DE ${pctf(f.DE)}, CB ${pctf(f.CB)}, S ${pctf(f.S)} of an offensive player's); (6) value is measured above the deepest rostered player at the position, since IDP depth is on waivers.</p>
+    <p><span class="tcb tcb-prod">Stats</span> Kickers, punters, head coaches and players missing from the rankings are valued from production alone (K ${pctf(f.K)}, P ${pctf(f.P)}, HC ${pctf(f.HC)} predictability).</p>
+    <p>"Adjusted for depth" makes one great piece worth more than several good ones that add up to the same total, the way real trades work. The verdict uses the adjusted numbers. Hover a badge to see where a value came from.</p>
+    <p class="mut">Values updated ${upd.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} ${upd.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}. Rosters are live from ESPN.</p></div>`;
+  return html;
+}
+const pctf = x => x!=null ? Math.round(x*100)+'%' : '—';
+document.addEventListener('change', e=>{ const k=e.target.dataset.tc; if(!k) return; const s=new Set(STATE.tcSel||[]); e.target.checked?s.add(k):s.delete(k); STATE.tcSel=[...s]; render(); });
+document.addEventListener('click', e=>{ if(e.target.closest('[data-tcclear]')){ STATE.tcSel=[]; STATE.tcq=''; render(); } });
+document.addEventListener('input', e=>{ if(e.target.id!=='tcq') return; STATE.tcq=e.target.value; const pos=e.target.selectionStart; render(); const el=$('#tcq'); if(el){ el.focus(); el.setSelectionRange(pos,pos); } });
 
 /* ---- Trades (ESPN, per season) ---- */
 const TRADES = {};
